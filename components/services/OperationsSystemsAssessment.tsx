@@ -4,8 +4,46 @@ import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { FadeInView } from "@/components/shared/FadeInView";
-import { ASSESSMENT_STEPS, TALLY_FORM_URL } from "@/data/services";
+import {
+  HOW_YOU_GET_YOUR_SYSTEM,
+  OPERATIONS_SYSTEM_EXAMPLES,
+  TALLY_FORM_URL,
+  type ServiceCard,
+} from "@/data/services";
 import { VIEWPORT_ONCE, fadeUp } from "@/lib/animations";
+
+function CardRow({ items }: { items: ServiceCard[] }) {
+  return (
+    <motion.ol
+      className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6"
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_ONCE}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.12 } },
+      }}
+    >
+      {items.map((item) => (
+        <motion.li
+          key={`${item.step}-${item.title}`}
+          variants={fadeUp}
+          className="rounded-3xl bg-white/[0.04] border border-white/10 p-8 sm:p-9"
+        >
+          <span className="font-display text-4xl text-amber/80 leading-none">
+            {item.step}
+          </span>
+          <h3 className="mt-5 font-display text-2xl sm:text-3xl text-white text-balance">
+            {item.title}
+          </h3>
+          <p className="mt-4 text-white/65 text-base leading-relaxed">
+            {item.description}
+          </p>
+        </motion.li>
+      ))}
+    </motion.ol>
+  );
+}
 
 export function OperationsSystemsAssessment() {
   return (
@@ -32,7 +70,7 @@ export function OperationsSystemsAssessment() {
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
         >
-          Free Operations Systems Assessment Call
+          Operations System
         </motion.h2>
 
         <motion.p
@@ -43,38 +81,31 @@ export function OperationsSystemsAssessment() {
           viewport={VIEWPORT_ONCE}
           transition={{ delay: 0.1 }}
         >
-          A <strong className="text-amber/100">free 15 to 30 minute call</strong> where I learn about the specific
-          operational constraints in your business including bottlenecks, manual admin, lead handling gaps, follow-up gaps, whatever is costing you time or money. After the call, I build a full written report mapping exactly what needs to be implemented or reviewed to <strong className="text-amber/100">make your operations more effective, efficient or of a higher quality</strong>. I deliver and walk through that report on a follow-up call. The <strong className="text-amber/100">report itself is a real, standalone deliverable</strong> which is valuable on its own, whether or not we build anything together afterwards.
+          An{" "}
+          <strong className="text-amber/100">Operations System</strong> is a
+          custom automation built around how your business actually runs, not an
+          off the shelf tool you have to bend around. I map out where enquiries,
+          quotes, jobs, and follow ups fall through the cracks, then build a
+          system that catches them automatically. Below are a few examples of
+          the systems I build most, and the{" "}
+          <strong className="text-amber/100">problems they solve</strong>.
         </motion.p>
 
-        <motion.ol
-          className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6"
+        <div className="mt-16">
+          <CardRow items={OPERATIONS_SYSTEM_EXAMPLES} />
+        </div>
+
+        <motion.h3
+          className="mt-20 font-display text-3xl sm:text-4xl text-white leading-tight text-balance"
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.12 } },
-          }}
         >
-          {ASSESSMENT_STEPS.map((item) => (
-            <motion.li
-              key={item.step}
-              variants={fadeUp}
-              className="rounded-3xl bg-white/[0.04] border border-white/10 p-8 sm:p-9"
-            >
-              <span className="font-display text-4xl text-amber/80 leading-none">
-                {item.step}
-              </span>
-              <h3 className="mt-5 font-display text-2xl sm:text-3xl text-white text-balance">
-                {item.title}
-              </h3>
-              <p className="mt-4 text-white/65 text-base leading-relaxed">
-                {item.description}
-              </p>
-            </motion.li>
-          ))}
-        </motion.ol>
+          How You Get Your System
+        </motion.h3>
+
+        <CardRow items={HOW_YOU_GET_YOUR_SYSTEM} />
 
         <motion.div
           className="mt-12"

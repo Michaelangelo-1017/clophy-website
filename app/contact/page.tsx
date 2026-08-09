@@ -8,7 +8,7 @@ import { Container } from "@/components/shared/Container";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Clophy — phone, email, WhatsApp, contact form, or book a call with Calendly.",
+    "Get in touch with Clophy — phone, email, WhatsApp, contact form, or book a call with Google Calendar.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact | Clophy",

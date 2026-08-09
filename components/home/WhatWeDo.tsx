@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, ClipboardList, ShieldCheck, Globe } from "lucide-react";
+import { ArrowUpRight, ClipboardList, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import {
@@ -30,15 +30,6 @@ const CARDS = [
     cta: "Explore CarePath360",
     href: "/services#carepath360",
   },
-  {
-    title: "Website Design and Build",
-    description:
-      "Clean, fast, modern websites built to represent your business properly and convert visitors into customers.",
-    tone: "navy" as const,
-    icon: Globe,
-    cta: "See the build offer",
-    href: "/services#website-build",
-  },
 ];
 
 export function WhatWeDo() {
@@ -51,7 +42,7 @@ export function WhatWeDo() {
         />
 
         <motion.div
-          className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8"
+          className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"

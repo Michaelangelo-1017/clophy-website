@@ -6,26 +6,26 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 import { fetchLatestVideos } from "@/lib/youtube";
 
 export const metadata: Metadata = {
-  title: "Content",
+  title: "Founder Line",
   description:
-    "Follow the Clophy journey on YouTube and LinkedIn — cold calls, installs, lessons, and builds documented as they happen.",
-  alternates: { canonical: "/content" },
+    "Founder Line — follow the Clophy journey on YouTube and LinkedIn. Cold calls, installs, lessons, and builds documented as they happen.",
+  alternates: { canonical: "/founder-line" },
   openGraph: {
-    title: "Content | Clophy",
+    title: "Founder Line | Clophy",
     description:
-      "The journey in public — latest videos from Michaelangelo Builds plus founder updates on LinkedIn.",
-    url: "/content",
+      "The journey in public — latest videos from The Founder Line plus founder updates on LinkedIn.",
+    url: "/founder-line",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Content | Clophy",
+    title: "Founder Line | Clophy",
     description:
       "Latest from YouTube and updates on LinkedIn — building Clophy in public.",
   },
 };
 
-export default async function ContentPage() {
+export default async function FounderLinePage() {
   const videos = await fetchLatestVideos(6);
 
   return (

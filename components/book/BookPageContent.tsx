@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
 import { WordStaggerHeading } from "@/components/shared/WordStaggerHeading";
-import { CalendlyEmbed } from "@/components/contact/CalendlyEmbed";
+import { BookingEmbed } from "@/components/contact/BookingEmbed";
 
 export function BookPageContent() {
   return (
@@ -55,10 +55,10 @@ export function BookPageContent() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <CalendlyEmbed
+          <BookingEmbed
             variant="full"
-            title="Book a free 30-minute call — Calendly"
-            className="border-white/10 shadow-card-lg"
+            title="Book a free assessment call"
+            className="shadow-card-lg"
           />
         </motion.div>
       </Container>

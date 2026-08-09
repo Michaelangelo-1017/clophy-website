@@ -1,16 +1,40 @@
 /**
  * Services page content.
  *
- * To update website pricing:
- *   - Edit WEBSITE_BUILD.priceFrom.
- *
  * To update the assessment CTA form:
  *   - Edit TALLY_FORM_URL.
  */
 
 export const TALLY_FORM_URL = "https://tally.so/r/A7O4pN";
 
-export const ASSESSMENT_STEPS: { step: string; title: string; description: string }[] = [
+export type ServiceCard = {
+  step: string;
+  title: string;
+  description: string;
+};
+
+export const OPERATIONS_SYSTEM_EXAMPLES: ServiceCard[] = [
+  {
+    step: "01",
+    title: "Missed Call & Enquiry Capture",
+    description:
+      "Every missed call is a lead your competitor picks up first. This system catches missed calls and website enquiries, replies instantly, and logs the lead automatically.",
+  },
+  {
+    step: "02",
+    title: "Quote Follow Up Automation",
+    description:
+      "A quote sent and forgotten is a booking lost. This system chases unanswered quotes on a set schedule, until the customer books or says no.",
+  },
+  {
+    step: "03",
+    title: "Job Complete Review Request",
+    description:
+      "Happy customers rarely leave a review unless asked at the right moment. This system requests a Google review automatically once a job is marked complete.",
+  },
+];
+
+export const HOW_YOU_GET_YOUR_SYSTEM: ServiceCard[] = [
   {
     step: "01",
     title: "Apply",
@@ -19,15 +43,15 @@ export const ASSESSMENT_STEPS: { step: string; title: string; description: strin
   },
   {
     step: "02",
-    title: "Assessment Call",
+    title: "Assessment Call & Report",
     description:
-      "A free 15 to 30 minute call to map the operational bottlenecks costing you time or money.",
+      "A free 30 minute call to map your bottlenecks, followed by a full written report showing exactly what should be built.",
   },
   {
     step: "03",
-    title: "Your Report and Walkthrough",
+    title: "Build & Install",
     description:
-      "A full written report delivered and explained on a follow-up call which is a standalone deliverable you can act on.",
+      "Once we agree scope, your system is built, tested, and installed in 7 to 14 working days, with full documentation and a video walkthrough.",
   },
 ];
 
@@ -40,8 +64,4 @@ export const CAREPATH360 = {
     "Built for UK care providers with small admin teams who need a reliable way to stay compliant without adding headcount.",
   pricingLabel: "Custom pricing",
   pricingNote: "Book a call to discuss what fits your organisation.",
-};
-
-export const WEBSITE_BUILD = {
-  priceFrom: "£300",
 };

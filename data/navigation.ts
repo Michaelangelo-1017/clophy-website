@@ -8,7 +8,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "Content", href: "/content" },
+  { label: "Founder Line", href: "/founder-line" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -31,13 +31,16 @@ export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
         href: "/services#operations-systems-assessment",
       },
       { label: "CarePath360", href: "/services#carepath360" },
-      { label: "Website Build", href: "/services#website-build" },
       { label: "Book a Call", href: "/book" },
     ],
   },
   {
-    heading: "Content",
+    heading: "Founder Line",
     links: [
+      {
+        label: "Founder Line",
+        href: "/founder-line",
+      },
       {
         label: "YouTube channel",
         href: "https://www.youtube.com/@thefounderline",
@@ -55,7 +58,7 @@ export const CONTACT_DETAILS = {
   phoneInternational: "+447448022179",
   email: "michael@clophy.com",
   whatsapp: "https://wa.me/447448022179",
-  calendly: "https://calendly.com/michael-michaelangelo-digital/30min",
+  googleCalendar: "https://calendar.app.google/ADr4Swhy5GZa7UV67",
   youtube: "https://www.youtube.com/@thefounderline",
   linkedin: "https://www.linkedin.com/in/michaelangelo-agbodike-a91466263",
 };

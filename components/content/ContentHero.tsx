@@ -24,7 +24,7 @@ export function ContentHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          Content
+          Founder Line
         </motion.p>
 
         <WordStaggerHeading

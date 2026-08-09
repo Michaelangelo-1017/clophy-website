@@ -9,6 +9,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/content",
+        destination: "/founder-line",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, Phone } from "lucide-react";
-import { CalendlyEmbed } from "@/components/contact/CalendlyEmbed";
+import { BookingEmbed } from "@/components/contact/BookingEmbed";
 import { CONTACT_DETAILS } from "@/data/navigation";
 import { fadeUp } from "@/lib/animations";
 import Image from "next/image";
@@ -87,7 +87,7 @@ export function ContactDetailsPanel() {
         <p className="mb-4 text-xs font-semibold uppercase tracking-label text-muted">
           Book online
         </p>
-        <CalendlyEmbed title="Schedule a call — Clophy" />
+        <BookingEmbed title="Schedule a call with Clophy" />
       </motion.div>
     </motion.div>
   );

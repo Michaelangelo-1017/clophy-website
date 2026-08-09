@@ -31,8 +31,7 @@ export function OriginStory() {
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="text-amber not-italic">“</span>It started with
-              a spreadsheet.<span className="text-amber not-italic">”</span>
+              <span className="text-amber not-italic">“</span>I lost my nights and weekends.<span className="text-amber not-italic">”</span>
             </motion.p>
 
             <motion.div
@@ -46,16 +45,16 @@ export function OriginStory() {
               }}
             >
               <motion.p variants={fadeUp}>
-              I was building my first company and had no real system in place. Every enquiry that came in had to be handled by me, personally, in real time. Every follow-up email was written from scratch. Every piece of data lived in my head or in a tab I was hoping I would not accidentally close.
+              When I started my first business, I was excited to deliver high quality work to my clients and help them grow their businesses. But I quickly realised that I was spending so much time on the admin that I was not able to focus on delivering that premium service I promised. 
               </motion.p>
               <motion.p variants={fadeUp}>
-              At some point I stopped and thought, if I am spending this much time just keeping up with the admin, how much am I actually losing? How many messages had gone unanswered for too long? How many potential customers had moved on because I was too slow?
+              At some point I stopped and thought, why am I doing this? Why am I spending so much time on the admin when I could be doing something more valuable? Why am I not able to focus on delivering the premium service I promised?
               </motion.p>
               <motion.p variants={fadeUp}>
               That question is what led to Clophy. Because when I looked around, I realised I was not the only one doing this. Most small business owners are running their companies the same way, buried in the repetitive stuff, doing manually what could easily be done automatically, and losing time and money because of it.
               </motion.p>
               <motion.p variants={fadeUp} className="text-white">
-              We build the systems that fix that. The ones that handle the enquiries, the follow-ups, and the admin, so that the people running these businesses can get back to the work they actually started the business to do.
+              I decided to share these systems I built for myself with other entrepreneurs to help them avoid suffering the same fate I was.
               </motion.p>
             </motion.div>
           </div>

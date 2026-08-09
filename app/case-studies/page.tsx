@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CaseStudiesHero } from "@/components/case-studies/CaseStudiesHero";
 import { CaseStudiesGrid } from "@/components/case-studies/CaseStudiesGrid";
+import { Testimonials } from "@/components/home/Testimonials";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function CaseStudiesPage() {
     <>
       <CaseStudiesHero />
       <CaseStudiesGrid />
+      <Testimonials />
       <FinalCTA />
     </>
   );

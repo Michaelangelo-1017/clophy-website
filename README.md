@@ -16,8 +16,8 @@ What each route delivers:
 | **[Case Studies](app/case-studies/page.tsx)** (`/case-studies`) | Index of live client stories linking through to editorial detail pages. |
 | **[Komiklean](app/case-studies/komiklean/page.tsx)** (`/case-studies/komiklean`) | Enquiry automation install — problem solved + placeholders awaiting permission. |
 | **[AMPSAC](app/case-studies/ampsac/page.tsx)** (`/case-studies/ampsac`) | Website rebuild — detailed outcome paragraph plus onboarding placeholder. |
-| **[Contact](app/contact/page.tsx)** (`/contact`) | n8n-backed contact form + phone/email/WhatsApp + Calendly embed. |
-| **[Book](app/book/page.tsx)** (`/book`) | Full-height Calendly booking focused entirely on scheduling a free call. |
+| **[Contact](app/contact/page.tsx)** (`/contact`) | n8n-backed contact form + phone/email/WhatsApp + Google Calendar booking embed. |
+| **[Book](app/book/page.tsx)** (`/book`) | Full-height Google Calendar booking focused entirely on scheduling a free call. |
 | **[Content](app/content/page.tsx)** (`/content`) | Latest YouTube uploads grid (`@MichaelangeloBuilds`) and LinkedIn call-to-action section.
 
 Shared chrome (**Navbar**, **Footer**, session-aware loading splash, cross-route fades) wraps every page from [`app/layout.tsx`](app/layout.tsx).
@@ -37,7 +37,7 @@ Shared chrome (**Navbar**, **Footer**, session-aware loading splash, cross-route
 | **next/font** | built-in | Fraunces + Inter loaded from Google Fonts via [`app/layout.tsx`](app/layout.tsx). |
 | **YouTube Data API v3** | HTTP REST | [`lib/youtube.ts`](lib/youtube.ts) resolves `@MichaelangeloBuilds`, pulls six newest uploads (ISR cache ~6h). |
 | **n8n** | webhook | [`/api/contact`](app/api/contact/route.ts) validates and forwards contact payloads server-side. |
-| **Calendly** | hosted scheduler | Inline iframe embed via [`CalendlyEmbed`](components/contact/CalendlyEmbed.tsx). |
+| **Google Calendar** | hosted scheduler | Inline iframe embed via [`BookingEmbed`](components/contact/BookingEmbed.tsx). |
 | **Vercel** | platform | Recommended hosting & CI/CD for Next.js (Edge-friendly builds). |
 
 Other notable libraries: `@radix-ui/react-slot`, `@radix-ui/react-label`, `@radix-ui/react-dialog` (mobile drawer), `lucide-react` icons, `clsx` + `tailwind-merge`, `tailwindcss-animate`.
@@ -84,7 +84,7 @@ Annotated tree (everything currently committed — create `public/` locally when
 │   ├── about/                  # Founder story + milestones SVG artwork.
 │   ├── services/               # Pricing tables + feature grids.
 │   ├── case-studies/           # Listing grid + editorial detail layout.
-│   ├── contact/                # Hero, contact form, Calendly embed, contact rails.
+│   ├── contact/                # Hero, contact form, Google Calendar booking embed, contact rails.
 │   ├── content/                # Hero, YouTube grid + LinkedIn promo section.
 │   └── book/                   # Dedicated booking hero stack.
 ├── data/
@@ -150,15 +150,15 @@ Annotated tree (everything currently committed — create `public/` locally when
 ### Contact — [`app/contact/page.tsx`](app/contact/page.tsx)
 
 - **Route:** `/contact`
-- **Summary:** Split grid — server-proxied lead capture vs stacked contact channels + inline Calendly card.
-- **Components:** [`ContactHero`](components/contact/ContactHero.tsx), [`ContactForm`](components/contact/ContactForm.tsx), [`ContactDetailsPanel`](components/contact/ContactDetails.tsx) (includes [`CalendlyEmbed`](components/contact/CalendlyEmbed.tsx)), [`Container`](components/shared/Container.tsx), [`FinalCTA`](components/home/FinalCTA.tsx).
-- **Data / APIs:** Client posts to [`/api/contact`](app/api/contact/route.ts), which forwards to n8n via `N8N_CONTACT_WEBHOOK_URL`. Calendly iframe uses `CONTACT_DETAILS.calendly`.
+- **Summary:** Split grid — server-proxied lead capture vs stacked contact channels + inline Google Calendar booking card.
+- **Components:** [`ContactHero`](components/contact/ContactHero.tsx), [`ContactForm`](components/contact/ContactForm.tsx), [`ContactDetailsPanel`](components/contact/ContactDetails.tsx) (includes [`BookingEmbed`](components/contact/BookingEmbed.tsx)), [`Container`](components/shared/Container.tsx), [`FinalCTA`](components/home/FinalCTA.tsx).
+- **Data / APIs:** Client posts to [`/api/contact`](app/api/contact/route.ts), which forwards to n8n via `N8N_CONTACT_WEBHOOK_URL`. Google Calendar iframe uses `CONTACT_DETAILS.googleCalendar`.
 
 ### Book — [`app/book/page.tsx`](app/book/page.tsx)
 
 - **Route:** `/book`
-- **Summary:** Session-start friendly hero text above **full-height** Calendly iframe tuned for conversion.
-- **Components:** [`BookPageContent`](components/book/BookPageContent.tsx) → [`CalendlyEmbed`](components/contact/CalendlyEmbed.tsx) (`variant="full"`).
+- **Summary:** Session-start friendly hero text above **full-height** Google Calendar iframe tuned for conversion.
+- **Components:** [`BookPageContent`](components/book/BookPageContent.tsx) → [`BookingEmbed`](components/contact/BookingEmbed.tsx) (`variant="full"`).
 - **Data / APIs:** Pure embed — no server fetch.
 
 ### Content — [`app/content/page.tsx`](app/content/page.tsx)
@@ -202,7 +202,7 @@ Paths below are root-relative markdown links so you can jump straight into the s
 
 ### Contact & Book
 
-[`ContactHero`](components/contact/ContactHero.tsx), [`ContactForm`](components/contact/ContactForm.tsx), [`ContactDetailsPanel`](components/contact/ContactDetails.tsx), [`CalendlyEmbed`](components/contact/CalendlyEmbed.tsx) (`className?`, `title?`, `variant?: "default" | "full"`), [`BookPageContent`](components/book/BookPageContent.tsx).
+[`ContactHero`](components/contact/ContactHero.tsx), [`ContactForm`](components/contact/ContactForm.tsx), [`ContactDetailsPanel`](components/contact/ContactDetails.tsx), [`BookingEmbed`](components/contact/BookingEmbed.tsx) (`className?`, `title?`, `variant?: "default" | "full"`), [`BookPageContent`](components/book/BookPageContent.tsx).
 
 ### Content route
 
@@ -324,12 +324,12 @@ Change `CHANNEL_HANDLE` inside [`lib/youtube.ts`](lib/youtube.ts) (defaults to `
 - **Provisioning:** Create/open the n8n webhook workflow and paste the URL into Vercel env vars, then redeploy.
 - **Fallback:** Missing webhook returns 503; invalid fields return 400; delivery failures return 502 with inline form error text.
 
-### Calendly
+### Google Calendar booking
 
 - **Purpose:** Inline scheduling on `/contact` + immersive `/book`.
-- **Code:** [`CalendlyEmbed`](components/contact/CalendlyEmbed.tsx) reads `CONTACT_DETAILS.calendly` from [`data/navigation.ts`](data/navigation.ts).
-- **Credentials:** None — public embed URL.
-- **Fallback:** If Calendly is down, the iframe simply fails to render meaningful UI; mitigations include linking out via footer/nav CTAs.
+- **Code:** [`BookingEmbed`](components/contact/BookingEmbed.tsx) reads `CONTACT_DETAILS.googleCalendar` from [`data/navigation.ts`](data/navigation.ts).
+- **Credentials:** None — public booking URL ([calendar.app.google/…](https://calendar.app.google/ADr4Swhy5GZa7UV67)).
+- **Fallback:** If the embed is blank (some Google booking pages block iframes), open the booking URL in a new tab via nav/footer **Book a Call**.
 
 ---
 
@@ -423,7 +423,7 @@ SVG preferred for razor-sharp dark/light contexts.
 1. **Add a milestone:** Append to `COMPLETED_MILESTONES` in [`data/milestones.ts`](data/milestones.ts) with ISO-ish display strings; optionally prune `FUTURE_MILESTONES`.
 2. **Ship a real testimonial:** Edit [`data/testimonials.ts`](data/testimonials.ts), set `isPlaceholder: false`, update quote + attribution fields.
 3. **Refresh case study copy:** Modify the relevant object inside [`data/caseStudies.ts`](data/caseStudies.ts); cards + detail pages stay in sync automatically.
-4. **Change Calendly URLs:** Update the iframe `src` string inside [`components/contact/CalendlyEmbed.tsx`](components/contact/CalendlyEmbed.tsx) once — Contact + Book both inherit it.
+4. **Change Google Calendar booking URL:** Update the iframe `src` string inside [`components/contact/BookingEmbed.tsx`](components/contact/BookingEmbed.tsx) once — Contact + Book both inherit it.
 5. **Add a new marketing page:** Create `app/<slug>/page.tsx`, export `metadata`, compose sections, then append `{ label, href }` entries to `NAV_LINKS` / footer groups in [`data/navigation.ts`](data/navigation.ts).
 6. **Update phone/email/WA:** Edit [`CONTACT_DETAILS`](data/navigation.ts) — Navbar/footer/contact rails read from this single source.
 7. **Point YouTube at another channel:** Change `CHANNEL_HANDLE` in [`lib/youtube.ts`](lib/youtube.ts) (handle **without** `@`).

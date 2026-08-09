@@ -19,7 +19,7 @@ export function Testimonials() {
           label="What clients say"
           heading="Real businesses. Real outcomes."
           tone="dark"
-          description="Testimonials from the first wave of installs are on the way. These cards are placeholders styled exactly as the real ones will appear."
+          description="Testimonials from the installations I've done so far."
         />
 
         <motion.div

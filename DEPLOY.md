@@ -153,7 +153,7 @@ Environment variables are **not retroactive** — old deployments keep their sna
 Verify **each** item after DNS resolves:
 
 1. **Homepage loads** at `https://www.clophy.com/` without console errors (open DevTools → Console).
-2. **Calendly** renders inside `/contact` and `/book` — you should see time-slot UI, not a blank iframe.
+2. **Google Calendar** renders inside `/contact` and `/book` — you should see time-slot UI, not a blank iframe.
 3. **YouTube grid** on `/content` shows six videos **when `YOUTUBE_API_KEY` is set** in Vercel and redeployed.
 4. **Contact form** submits successfully **after** `N8N_CONTACT_WEBHOOK_URL` is set in Vercel and redeployed — confirm your n8n workflow receives the payload.
 5. Click **every navigation link** on desktop and repeat on a phone-width viewport (hamburger drawer opens, closes, links route correctly).
