@@ -19,6 +19,8 @@ export type CaseStudy = {
   onboarding: string;
   result: string;
   link: string;
+  /** When true, shows the "See The System In Action" button on the detail page. */
+  showSystemInAction: boolean;
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -37,6 +39,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Samuel was onboarded via an in-person meeting where we discussed his business and his needs. We then built a custom quote form that was integrated with his existing website.",
     result: "Samuel now has a fully automated quote pipeline that allows him to focus on growing his business rather than chasing enquiries.",
     link: "https://www.komiklean.com/contact",
+    showSystemInAction: true,
   },
   {
     slug: "ampsac",
@@ -54,6 +57,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     result:
       "The website was rebuilt while salvaging the existing content, redeployed for free, and the domain was reconnected successfully. The site is now live, faster than the original, and costs the client nothing in hosting.",
     link: "https://www.ampsaccleaning.com/",
+    showSystemInAction: true,
   },
   {
     slug: "ampsac-city",
@@ -71,6 +75,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     result:
       "Paul now has a fully automated quote pipeline so he can focus on growing the business rather than chasing enquiries.",
     link: "https://www.ampsaccleaning.com/contact",
+    showSystemInAction: true,
   },
   {
     slug: "gina-nastasa",
@@ -88,6 +93,41 @@ export const CASE_STUDIES: CaseStudy[] = [
     result:
       "Her generator is now up and running and she’s happy with the results as she can now increase her outreach on LinkedIn without spending any time writing and uploading the posts.",
     link: "https://www.linkedin.com/in/gina-cristina-n%C4%83stas%C4%83-3234a5416",
+    showSystemInAction: true,
+  },
+  {
+    slug: "chaz-horn-1",
+    number: 5,
+    clientName: "Chaz Horn",
+    status: "Live",
+    industry: "Sales",
+    serviceDelivered: "Documents Sorting System",
+    summary: "A documents sorting system was designed for Chaz that allows him to sort his documents into different folders based on the content of the document.",
+    problem:
+      "Chaz had a lot of documents that he needed to sort into different folders based on the content of the document which would have taken him weeks to do manually.",
+    onboarding:
+      "Chaz was onboarded via an in-person meeting where we discussed his business and his needs. We built the sorting system using his existing documents and his existing folder structure. We also built a custom AI agent that can sort the documents based on the content of the document.",
+    result:
+      "Chaz now has a fully automated documents sorting system that allows him to sort his documents into different folders based on the content of the document in a matter of minutes. It also auto-sorts any newly added documents into the correct folder.",
+    link: "https://www.linkedin.com/in/chaz-horn/",
+    showSystemInAction: false,
+  },
+  {
+    slug: "chaz-horn-2",
+    number: 6,
+    clientName: "Chaz Horn",
+    status: "Live",
+    industry: "Sales",
+    serviceDelivered: "Schedule + Document Signing System",
+    summary: "A schedule + document signing system was designed for Chaz that allows him to schedule meetings and sign documents with his clients without him having to do it manually.",
+    problem:
+      "Chaz's process was scheduling a meeting and then manually sending over the document to the client for signing. This was a time-consuming process that took him some time to complete and was not efficient.",
+    onboarding:
+      "Chaz was onboarded via an in-person meeting where we discussed his business and his needs. We built the scheduling and signing system using his existing documents and his existing folder structure.",
+    result:
+      "Chaz now has a fully automated schedule + document signing system that allows him to schedule meetings and auto-sends the documents to the clients for signing.",
+    link: "https://www.linkedin.com/in/chaz-horn/",
+    showSystemInAction: false,
   },
 ];
 

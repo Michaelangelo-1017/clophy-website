@@ -139,13 +139,13 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
-              className="relative z-10 w-full max-w-xl rounded-3xl border border-white/10 bg-navy p-8 sm:p-10 shadow-card-lg text-white"
+              className="relative z-10 flex w-full max-w-xl max-h-[min(85vh,40rem)] flex-col overflow-hidden rounded-3xl border border-white/10 bg-navy shadow-card-lg text-white"
               initial={{ opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 380, damping: 28 }}
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex shrink-0 items-start justify-between gap-4 px-8 pt-8 sm:px-10 sm:pt-10">
                 <p
                   id={titleId}
                   className="text-xs uppercase tracking-label font-semibold text-amber"
@@ -162,39 +162,41 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
                 </button>
               </div>
 
-              <blockquote className="mt-6 font-display text-2xl sm:text-3xl leading-snug text-balance">
-                <span>“{testimonial.body}”</span>
-              </blockquote>
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8 pb-8 pt-6 sm:px-10 sm:pb-10">
+                <blockquote className="font-display text-2xl sm:text-3xl leading-snug text-balance">
+                  <span>“{testimonial.body}”</span>
+                </blockquote>
 
-              <div className="mt-8 border-t border-white/10 pt-6">
-                <p className="text-sm font-semibold text-white">
-                  {testimonial.name}
-                </p>
-                <p className="mt-1 text-xs uppercase tracking-label text-white/55">
-                  {testimonial.company}
-                </p>
+                <div className="mt-8 border-t border-white/10 pt-6">
+                  <p className="text-sm font-semibold text-white">
+                    {testimonial.name}
+                  </p>
+                  <p className="mt-1 text-xs uppercase tracking-label text-white/55">
+                    {testimonial.company}
+                  </p>
+                </div>
+
+                {external ? (
+                  <a
+                    href={testimonial.reviewLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+                  >
+                    <GoogleIcon className="h-4 w-4" />
+                    View on Google
+                  </a>
+                ) : (
+                  <Link
+                    href={testimonial.reviewLink}
+                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+                    onClick={() => setOpen(false)}
+                  >
+                    <GoogleIcon className="h-4 w-4" />
+                    View on Google
+                  </Link>
+                )}
               </div>
-
-              {external ? (
-                <a
-                  href={testimonial.reviewLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
-                >
-                  <GoogleIcon className="h-4 w-4" />
-                  View on Google
-                </a>
-              ) : (
-                <Link
-                  href={testimonial.reviewLink}
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
-                  onClick={() => setOpen(false)}
-                >
-                  <GoogleIcon className="h-4 w-4" />
-                  View on Google
-                </Link>
-              )}
             </motion.div>
           </motion.div>
         ) : null}

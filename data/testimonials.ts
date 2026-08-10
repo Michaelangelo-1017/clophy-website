@@ -49,11 +49,11 @@ export const TESTIMONIALS: Testimonial[] = [
     isPlaceholder: false,
   },
   {
-    id: "placeholder-3",
-    body: "Testimonial coming soon.",
-    name: "Client name pending",
-    company: "Company name pending",
-    reviewLink: "/",
-    isPlaceholder: true,
+    id: "chaz-horn-3",
+    body: "Before connecting with Michelangelo at CLOPHY, I didn’t realize just how much time and energy I was wasting.\n\nImportant documents were scattered throughout Google Docs and Drive. Emails were difficult to keep organized, and my team and I were handling repetitive tasks manually—making sure NDAs and other critical information reached the right people at the right time.\n\nMichelangelo streamlined and automated the entire process. He saved me countless hours, eliminated a tremendous amount of frustration, and significantly reduced my mental workload.\n\nHe handled everything seamlessly and professionally, and I highly recommend Michelangelo to anyone looking to simplify their operations, eliminate repetitive work, and get more from AI.",
+    name: "Chaz Horn",
+    company: "Mastery of B2B Sales LLC",
+    reviewLink: "https://www.google.com/search?sca_esv=37d9874a1f73b5fd&hl=en-GB&authuser=0&sxsrf=APpeQnsDsFELHpybMN4yCkmal_tJigtpfA:1784792903930&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_4oR0GjyqUrg28SSA2JULyhvjLImQW6EAzO8XHjkURnQVcxYQlXlYgzhfkO2o9PcCZQVr43kmiH5dAU1V8Aa3bUuvyfP&q=Clophy+Reviews&sa=X&ved=2ahUKEwiH6qTYp-iVAxW2T0EAHbG0IrsQ0bkNegQIJhAF&biw=1920&bih=992&dpr=2",
+    isPlaceholder: false,
   },
 ];
