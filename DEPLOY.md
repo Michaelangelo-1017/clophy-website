@@ -220,7 +220,7 @@ Before publicly promoting the site, walk through this checklist:
 
 1. Verify API key restrictions allow Vercel egress IPs **or** temporarily loosen restrictions to diagnose.
 2. Confirm **YouTube Data API v3** is enabled for the GCP project tied to that key.
-3. Hit `/api/youtube` on your deployment — `{ "videos": null }` indicates lookup failure.
+3. Open `/founder-line` — if the key/lookup fails, the page shows the videos fallback message instead of the grid.
 
 ### Contact form never delivers
 

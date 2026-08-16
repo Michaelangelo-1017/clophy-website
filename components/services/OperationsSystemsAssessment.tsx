@@ -7,7 +7,6 @@ import { FadeInView } from "@/components/shared/FadeInView";
 import {
   HOW_YOU_GET_YOUR_SYSTEM,
   OPERATIONS_SYSTEM_EXAMPLES,
-  TALLY_FORM_URL,
   type ServiceCard,
 } from "@/data/services";
 import { VIEWPORT_ONCE, fadeUp } from "@/lib/animations";
@@ -83,8 +82,7 @@ export function OperationsSystemsAssessment() {
         >
           An{" "}
           <strong className="text-amber/100">Operations System</strong> is a
-          custom automation built around how your business actually runs, not an
-          off the shelf tool you have to bend around. I map out where enquiries,
+          custom automation built around your business and integrates with your existing systems. I map out where enquiries,
           quotes, jobs, and follow ups fall through the cracks, then build a
           system that catches them automatically. Below are a few examples of
           the systems I build most, and the{" "}
@@ -116,14 +114,14 @@ export function OperationsSystemsAssessment() {
           transition={{ delay: 0.15 }}
         >
           <CTAButton
-            href={TALLY_FORM_URL}
+            href="/book"
             external
             variant="amber"
             size="lg"
             withArrow
             className="w-full sm:w-auto"
           >
-            Apply for Your Free Operations Systems Assessment
+            Apply Here
           </CTAButton>
         </motion.div>
       </Container>

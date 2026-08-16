@@ -4,20 +4,20 @@ import { BookPageContent } from "@/components/book/BookPageContent";
 export const metadata: Metadata = {
   title: "Book",
   description:
-    "Book a free 30-minute call with Clophy. No pitch — just a conversation about what your business needs.",
+    "Qualify for a free discovery call with Clophy. Complete the short form, then book a time that works for you.",
   alternates: { canonical: "/book" },
   openGraph: {
-    title: "Book a Free Call | Clophy",
+    title: "Qualify for a Discovery Call | Clophy",
     description:
-      "Pick a time that works for you. No pitch. No pressure. Just a conversation.",
+      "Complete the short form to qualify, then pick a date and time for your discovery call.",
     url: "/book",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Book a Free Call | Clophy",
+    title: "Qualify for a Discovery Call | Clophy",
     description:
-      "Pick a time that works for you. No pitch. No pressure. Just a conversation.",
+      "Complete the short form to qualify, then pick a date and time for your discovery call.",
   },
 };
 

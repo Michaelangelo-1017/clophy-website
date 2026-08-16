@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
 import { WordStaggerHeading } from "@/components/shared/WordStaggerHeading";
-import { BookingEmbed } from "@/components/contact/BookingEmbed";
+import { TallyEmbed } from "@/components/book/TallyEmbed";
 
 export function BookPageContent() {
   return (
@@ -22,11 +22,11 @@ export function BookPageContent() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
         >
-          Book
+          Discovery call
         </motion.p>
 
         <WordStaggerHeading
-          text="Book a free call"
+          text="Qualify for a discovery call"
           className="max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl xl:text-[5rem]"
           as="h1"
         />
@@ -41,8 +41,8 @@ export function BookPageContent() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          Pick a time that works for you and we will figure out exactly what
-          your business needs. No pitch. No pressure. Just a conversation.
+          Fill in the short form below. If you qualify, you will be invited to
+          pick a date and time for your discovery call.
         </motion.p>
 
         <motion.div
@@ -55,11 +55,7 @@ export function BookPageContent() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <BookingEmbed
-            variant="full"
-            title="Book a free assessment call"
-            className="shadow-card-lg"
-          />
+          <TallyEmbed />
         </motion.div>
       </Container>
     </section>

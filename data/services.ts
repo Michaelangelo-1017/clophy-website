@@ -1,11 +1,13 @@
 /**
  * Services page content.
  *
- * To update the assessment CTA form:
- *   - Edit TALLY_FORM_URL.
+ * To update the assessment / discovery-call form:
+ *   - Edit TALLY_FORM_ID (used by /book embed and external links).
  */
 
-export const TALLY_FORM_URL = "https://tally.so/r/A7O4pN";
+export const TALLY_FORM_ID = "A7O4pN";
+export const TALLY_FORM_URL = `https://tally.so/r/${TALLY_FORM_ID}`;
+export const TALLY_EMBED_URL = `https://tally.so/embed/${TALLY_FORM_ID}?hideTitle=1&transparentBackground=1&dynamicHeight=1`;
 
 export type ServiceCard = {
   step: string;

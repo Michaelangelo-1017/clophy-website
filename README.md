@@ -74,7 +74,7 @@ Annotated tree (everything currently committed — create `public/` locally when
 │   │   ├── page.tsx            # `/case-studies`
 │   │   ├── komiklean/page.tsx  # `/case-studies/komiklean`
 │   │   └── ampsac/page.tsx     # `/case-studies/ampsac`
-│   └── api/youtube/route.ts    # Optional debugging endpoint `{ videos }` (dynamic route).
+│   └── api/contact/route.ts    # Contact form → n8n webhook.
 ├── components/
 │   ├── Logo.tsx                # Text-based Fraunces wordmark with swappable variants.
 │   ├── layout/                 # Navbar, Footer, LoadingScreen, MobileMenu, PageTransition.
@@ -166,7 +166,7 @@ Annotated tree (everything currently committed — create `public/` locally when
 - **Route:** `/content`
 - **Summary:** Public-build narrative hero, conditional YouTube masonry grid, LinkedIn promo panel, closing CTA band.
 - **Components:** [`ContentHero`](components/content/ContentHero.tsx), [`YouTubeFeed`](components/content/YouTubeFeed.tsx), [`VideoCard`](components/content/VideoCard.tsx), [`LinkedInSection`](components/content/LinkedInSection.tsx), [`FinalCTA`](components/home/FinalCTA.tsx).
-- **Data / APIs:** Async server invocation of [`fetchLatestVideos(6)`](lib/youtube.ts) guarded by `process.env.YOUTUBE_API_KEY`. Optional [`GET /api/youtube`](app/api/youtube/route.ts) mirrors the same helper for debugging.
+- **Data / APIs:** Async server invocation of [`fetchLatestVideos(6)`](lib/youtube.ts) guarded by `process.env.YOUTUBE_API_KEY`.
 
 ---
 
@@ -311,8 +311,8 @@ Change `CHANNEL_HANDLE` inside [`lib/youtube.ts`](lib/youtube.ts) (defaults to `
 
 ### YouTube Data API v3
 
-- **Purpose:** Pull six newest public uploads for `/content`.
-- **Code:** [`lib/youtube.ts`](lib/youtube.ts) (primary), optional [`app/api/youtube/route.ts`](app/api/youtube/route.ts).
+- **Purpose:** Pull six newest public long-form uploads for `/founder-line`.
+- **Code:** [`lib/youtube.ts`](lib/youtube.ts).
 - **Environment variable:** `YOUTUBE_API_KEY` (**server-only — never prefix with `NEXT_PUBLIC_`**).
 - **Provisioning:** Google Cloud Console → enable **YouTube Data API v3** → Credentials → API key → restrict by HTTP referrer / IP in production.
 - **Fallback:** When the key is missing or Google responds with an error, [`YouTubeFeed`](components/content/YouTubeFeed.tsx) shows **“Videos loading, check back soon”** and hides the grid.

@@ -1,6 +1,5 @@
 import { Calendar } from "lucide-react";
-import { CTAButton } from "@/components/shared/CTAButton";
-import { CONTACT_DETAILS } from "@/data/navigation";
+import { CTAButton } from "@/components/shared/CTAButton";  
 import { cn } from "@/lib/utils";
 
 export type BookingEmbedProps = {
@@ -56,20 +55,19 @@ export function BookingEmbed({
           isFull ? "text-white/70" : "text-muted",
         )}
       >
-        Choose a time that works for you. You will be taken to Google Calendar
-        to confirm your booking.
+        Complete the form to qualify for a discovery call.
       </p>
 
       <div className="mt-8">
         <CTAButton
-          href={CONTACT_DETAILS.googleCalendar}
+          href="/book"
           external
           variant="amber"
           size="lg"
           withArrow
           className="w-full sm:w-auto"
         >
-          Open Google Calendar
+          Book a Discovery Call
         </CTAButton>
       </div>
     </div>

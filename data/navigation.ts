@@ -14,6 +14,8 @@ export const NAV_LINKS: NavLink[] = [
 
 export const BOOK_LINK = { label: "Book a Call", href: "/book" };
 
+export const FOUNDER_LINE_LINK = { label: "Become a guest", href: "https://calendar.app.google/wCE65G1983abGV2K9" };
+
 export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
   {
     heading: "Company",
@@ -27,7 +29,7 @@ export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
     heading: "Services",
     links: [
       {
-        label: "Operations Systems Assessment",
+        label: "Operations Systems",
         href: "/services#operations-systems-assessment",
       },
       { label: "CarePath360", href: "/services#carepath360" },

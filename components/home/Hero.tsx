@@ -21,8 +21,8 @@ const VALUE_STACK = [
   },
   {
     icon: Receipt,
-    label: "Invoice & Payment Reminders",
-    description: "Get paid without the awkward follow-up call.",
+    label: "Review & Testimonial Reminders",
+    description: "Get reviews & testimonials without the awkward follow-up call.",
   },
 ] as const;
 
@@ -59,25 +59,25 @@ export function Hero() {
             aria-hidden="true"
           />
           <WordStaggerHeading
-            text="Get 8 Hours a Week Back. Worth £17,000 a Year."
+            text="Get 16 Hours a Month Back"
             className="relative z-[1] text-white text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] max-w-5xl"
             as="h1"
           />
         </div>
 
-        <motion.p
+        {/* <motion.p
           className="mt-8 max-w-2xl text-base sm:text-lg lg:text-xl text-white/95 leading-relaxed"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          The 8-Hour Recovery System automates the admin that eats trades and
+          The 16-Hour Recovery System automates the admin that eats trades and
           contractor businesses alive: missed calls, unanswered quotes, and
           invoice chasing. Built for you, installed and live in 7 to 14 working
           days. You get a free written report before you commit to anything, so
           you&apos;ll know exactly how many hours it could give back before you
           spend a penny.
-        </motion.p>
+        </motion.p> */}
 
         <motion.ul
           className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl"
@@ -106,14 +106,13 @@ export function Hero() {
         </motion.ul>
 
         <motion.p
-          className="mt-5 max-w-2xl text-xs sm:text-sm text-white leading-relaxed"
+          className="mt-5 max-w-5xl text-xs sm:text-sm text-white leading-relaxed"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <em className="font-semibold text-amber text-lg">What You Are Guaranteed:</em> if the free report doesn&apos;t show you real
-          hours back, there&apos;s no obligation to go further. If we build it,
-          I&apos;ll keep refining it until it does, at no extra charge.
+          <em className="font-semibold text-amber text-lg">Your Guarantee:</em> If we build it and you don&apos;t get the time back,
+          I&apos;ll keep refining it until it does, at NO EXTRA CHARGE.
         </motion.p>
 
         <motion.div
@@ -129,7 +128,7 @@ export function Hero() {
             withArrow
             className="shrink-0"
           >
-            Book Your Free Assessment Call
+            Book Your Free Discovery Call
           </CTAButton>
           <CTAButton
             href="/services"
@@ -137,7 +136,7 @@ export function Hero() {
             size="lg"
             className="shrink-0"
           >
-            See what&apos;s included
+            How It Works
           </CTAButton>
         </motion.div>
       </Container>
