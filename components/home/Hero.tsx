@@ -59,7 +59,7 @@ export function Hero() {
             aria-hidden="true"
           />
           <WordStaggerHeading
-            text="Get 16 Hours a Month Back"
+            text="Get 5-8 Hours a Week Back"
             className="relative z-[1] text-white text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] max-w-5xl"
             as="h1"
           />
