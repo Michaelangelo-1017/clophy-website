@@ -87,9 +87,28 @@ export function Footer() {
         </div>
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-white/50 text-xs">
-            © {year} Clophy. All rights reserved.
-          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <p className="text-white/50 text-xs">
+              © {year} Clophy. All rights reserved.
+            </p>
+            <nav
+              aria-label="Legal"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
+            >
+              <Link
+                href="/privacy"
+                className="text-white/50 transition hover:text-white"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="text-white/50 transition hover:text-white"
+              >
+                Terms of Service
+              </Link>
+            </nav>
+          </div>
           <p className="text-white/40 text-xs">
             Luton, England · Building in public
           </p>
