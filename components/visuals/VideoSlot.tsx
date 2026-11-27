@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Play } from "lucide-react";
 import { STORY_VIDEO_CAPTION, STORY_VIDEO_URL } from "@/data/visuals";
 import { cn } from "@/lib/utils";
@@ -8,6 +9,9 @@ import { cn } from "@/lib/utils";
 type VideoSlotProps = {
   caption?: string;
   className?: string;
+  /** Shown when no video URL — founder photo + pull quote */
+  fallbackPortraitSrc?: string | null;
+  pullQuote?: string;
 };
 
 function toEmbedUrl(url: string): string | null {
@@ -33,13 +37,15 @@ function toEmbedUrl(url: string): string | null {
 export function VideoSlot({
   caption = STORY_VIDEO_CAPTION,
   className,
+  fallbackPortraitSrc,
+  pullQuote = "They had the leads. They wanted the booked calls.",
 }: VideoSlotProps) {
   const embed = toEmbedUrl(STORY_VIDEO_URL);
   const [playing, setPlaying] = useState(false);
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-navy/60 shadow-card-lg">
+      <div className="relative aspect-video overflow-hidden rounded-[1.75rem] border border-border bg-navy/5 shadow-card">
         {embed && playing ? (
           <iframe
             src={`${embed}${embed.includes("?") ? "&" : "?"}autoplay=1`}
@@ -52,26 +58,44 @@ export function VideoSlot({
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="group absolute inset-0 flex items-center justify-center bg-gradient-to-br from-navy to-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-inset"
+            className="group absolute inset-0 flex items-center justify-center bg-navy/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-inset"
             aria-label="Play story video"
           >
-            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-amber text-ink shadow-[0_0_30px_rgba(232,168,56,0.55)] transition group-hover:scale-105">
+            {fallbackPortraitSrc ? (
+              <Image
+                src={fallbackPortraitSrc}
+                alt=""
+                fill
+                className="object-cover opacity-40"
+                sizes="(max-width: 768px) 100vw, 560px"
+              />
+            ) : null}
+            <span className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full bg-amber text-ink shadow-card">
               <Play className="h-7 w-7 fill-current" aria-hidden />
             </span>
           </button>
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-navy to-ink px-6 text-center">
-            <span className="text-[10px] font-semibold uppercase tracking-label text-amber">
-              Video coming soon
-            </span>
-            <span className="max-w-sm text-sm text-white/60">
-              Add your story link to <code className="text-amber/80">STORY_VIDEO_URL</code>.
-            </span>
+          <div className="absolute inset-0">
+            {fallbackPortraitSrc ? (
+              <Image
+                src={fallbackPortraitSrc}
+                alt=""
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 560px"
+              />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-br from-navy/15 to-amber/10" />
+            )}
+            <div className="absolute inset-0 bg-navy/45" />
+            <p className="absolute inset-x-6 bottom-6 font-tight text-xl font-semibold leading-snug text-white sm:text-2xl">
+              “{pullQuote}”
+            </p>
           </div>
         )}
       </div>
-      {caption ? (
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
+      {caption && embed ? (
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-navy/60">
           {caption}
         </p>
       ) : null}

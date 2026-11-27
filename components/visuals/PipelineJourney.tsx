@@ -1,23 +1,103 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
+import { SectionLabel } from "@/components/shared/SectionLabel";
 import {
   PIPELINE_HIGHLIGHT_EVENT,
   PIPELINE_NODES,
 } from "@/data/visuals";
-import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
+function SceneMock({ id }: { id: string }) {
+  switch (id) {
+    case "application":
+      return (
+        <div className="rounded-xl border border-white/15 bg-white/5 p-3">
+          <div className="h-2 w-16 rounded bg-white/20" />
+          <div className="mt-3 space-y-2">
+            <div className="h-2 w-full rounded bg-white/10" />
+            <div className="h-2 w-4/5 rounded bg-white/10" />
+          </div>
+          <div className="mt-3 inline-flex rounded-full bg-amber px-2 py-0.5 text-[10px] font-semibold text-ink">
+            Score 92
+          </div>
+        </div>
+      );
+    case "qualified":
+      return (
+        <div className="space-y-2 rounded-xl border border-white/15 bg-white/5 p-3">
+          {["Budget fit", "Timeline", "Decision maker"].map((item) => (
+            <div key={item} className="flex items-center gap-2 text-[11px] text-white/75">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-amber text-[8px] text-ink">
+                ✓
+              </span>
+              {item}
+            </div>
+          ))}
+        </div>
+      );
+    case "booked":
+      return (
+        <div className="rounded-xl border border-white/15 bg-white/5 p-3">
+          <div className="grid grid-cols-4 gap-1">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className={cn(
+                  "h-6 rounded",
+                  i === 5 ? "bg-amber text-[8px] font-semibold text-ink grid place-items-center" : "bg-white/10",
+                )}
+              >
+                {i === 5 ? "2pm" : ""}
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    case "reminded":
+      return (
+        <div className="rounded-xl border border-white/15 bg-white/5 p-3">
+          <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-amber px-3 py-2 text-[11px] font-medium text-ink">
+            Reminder: call tomorrow at 2pm
+          </div>
+        </div>
+      );
+    case "followed-up":
+      return (
+        <div className="space-y-2 rounded-xl border border-white/15 bg-white/5 p-3">
+          <div className="rounded-lg bg-white/10 px-2 py-1.5 text-[10px] text-white/70">
+            Re: next steps
+          </div>
+          <div className="rounded-lg bg-white/10 px-2 py-1.5 text-[10px] text-white/70">
+            Checking in…
+          </div>
+        </div>
+      );
+    default:
+      return (
+        <div className="rounded-xl border border-white/15 bg-white/5 p-3">
+          <div className="flex gap-2">
+            <div className="flex-1 rounded-lg border border-dashed border-white/20 p-2 text-[10px] text-white/45">
+              Lead
+            </div>
+            <div className="flex-1 rounded-lg border border-amber/50 bg-amber/20 p-2 text-[10px] font-semibold text-amber">
+              Client
+            </div>
+          </div>
+        </div>
+      );
+  }
+}
+
 type PipelineJourneyProps = {
-  heading?: string;
+  headingAccent?: string;
   className?: string;
   compact?: boolean;
 };
 
 export function PipelineJourney({
-  heading = "See where every lead goes.",
   className,
   compact = false,
 }: PipelineJourneyProps) {
@@ -30,7 +110,7 @@ export function PipelineJourney({
     if (paused || reduceMotion) return;
     const id = window.setInterval(() => {
       setActive((prev) => (prev + 1) % PIPELINE_NODES.length);
-    }, 2200);
+    }, 2600);
     return () => window.clearInterval(id);
   }, [paused, reduceMotion]);
 
@@ -56,142 +136,56 @@ export function PipelineJourney({
   return (
     <section
       className={cn(
-        "relative overflow-hidden bg-ink text-white",
+        "relative overflow-hidden bg-navy text-white",
         compact ? "py-16 sm:py-20" : "py-20 sm:py-24 lg:py-28",
         className,
       )}
       aria-labelledby={labelId}
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(232,168,56,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(232,168,56,0.06) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-        aria-hidden
-      />
-
-      <Container size="wide" className="relative">
-        <motion.h2
+      <Container size="wide" className="relative max-w-[1200px]">
+        <SectionLabel number="01" label="How it works" tone="dark" />
+        <h2
           id={labelId}
-          className="max-w-3xl font-display text-4xl leading-[1.05] text-balance sm:text-5xl lg:text-6xl"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
+          className="mt-4 font-tight text-3xl font-semibold leading-[1.05] text-balance text-white sm:text-4xl lg:text-5xl"
         >
-          {heading}
-        </motion.h2>
+          See where every{" "}
+          <span className="text-amber underline decoration-amber decoration-2 underline-offset-[0.18em]">
+            lead goes.
+          </span>
+        </h2>
 
-        {/* Desktop horizontal */}
-        <div className="mt-12 hidden md:block">
-          <ol className="relative flex items-start justify-between gap-2">
-            <div
-              className="absolute left-0 right-0 top-5 h-px bg-white/15"
-              aria-hidden
-            />
-            <motion.div
-              className="absolute left-0 top-5 h-px origin-left bg-amber shadow-[0_0_12px_rgba(232,168,56,0.8)]"
-              style={{
-                width: `${(active / (PIPELINE_NODES.length - 1)) * 100}%`,
-              }}
-              aria-hidden
-            />
-            {PIPELINE_NODES.map((node, index) => {
-              const isActive = index === active;
-              return (
-                <li key={node.id} className="relative z-10 flex-1">
-                  <button
-                    type="button"
-                    onClick={() => select(index)}
-                    onFocus={() => select(index)}
-                    aria-pressed={isActive}
-                    aria-describedby={isActive ? `${labelId}-detail` : undefined}
-                    className="group flex w-full flex-col items-center text-center focus-visible:outline-none"
-                  >
-                    <span
-                      className={cn(
-                        "flex h-10 w-10 items-center justify-center rounded-full border-2 transition duration-300",
-                        isActive
-                          ? "border-amber bg-amber text-ink shadow-[0_0_20px_rgba(232,168,56,0.65)]"
-                          : "border-white/25 bg-ink text-white/70 group-hover:border-amber/60 group-focus-visible:border-amber group-focus-visible:ring-2 group-focus-visible:ring-amber",
-                      )}
-                    >
-                      <span className="text-xs font-semibold">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </span>
-                    <span
-                      className={cn(
-                        "mt-3 text-xs font-semibold uppercase tracking-label",
-                        isActive ? "text-amber" : "text-white/55",
-                      )}
-                    >
-                      {node.label}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-
-        {/* Mobile vertical */}
-        <ol className="mt-10 space-y-3 md:hidden">
+        <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible lg:grid-cols-6">
           {PIPELINE_NODES.map((node, index) => {
             const isActive = index === active;
             return (
-              <li key={node.id}>
-                <button
-                  type="button"
-                  onClick={() => select(index)}
-                  aria-pressed={isActive}
-                  className={cn(
-                    "flex w-full items-center gap-4 rounded-2xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber",
-                    isActive
-                      ? "border-amber/50 bg-amber/10"
-                      : "border-white/10 bg-white/[0.03]",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
-                      isActive
-                        ? "border-amber bg-amber text-ink"
-                        : "border-white/20 text-white/70",
-                    )}
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold text-white">
-                      {node.label}
-                    </span>
-                    {isActive ? (
-                      <span className="mt-1 block text-sm text-white/65">
-                        {node.detail}
-                      </span>
-                    ) : null}
-                  </span>
-                </button>
-              </li>
+              <button
+                key={node.id}
+                type="button"
+                onClick={() => select(index)}
+                onFocus={() => select(index)}
+                aria-pressed={isActive}
+                className={cn(
+                  "w-[78%] shrink-0 snap-start rounded-3xl border p-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber md:w-auto",
+                  isActive
+                    ? "border-amber/50 bg-white/10 shadow-[0_0_30px_-12px_rgba(232,168,56,0.7)]"
+                    : "border-white/10 bg-white/[0.03] hover:border-white/25",
+                )}
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-label text-amber">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <div className="mt-3">
+                  <SceneMock id={node.id} />
+                </div>
+                <p className="mt-3 text-sm font-semibold text-white">
+                  {node.label}
+                </p>
+                <p className="mt-1 text-xs leading-snug text-white/60">
+                  {node.detail}
+                </p>
+              </button>
             );
           })}
-        </ol>
-
-        <div
-          id={`${labelId}-detail`}
-          className="mt-8 hidden rounded-2xl border border-amber/30 bg-amber/10 px-5 py-4 md:block"
-          role="status"
-          aria-live="polite"
-        >
-          <p className="text-xs font-semibold uppercase tracking-label text-amber">
-            {PIPELINE_NODES[active]?.label}
-          </p>
-          <p className="mt-2 max-w-xl text-base text-white/85">
-            {PIPELINE_NODES[active]?.detail}
-          </p>
         </div>
       </Container>
     </section>

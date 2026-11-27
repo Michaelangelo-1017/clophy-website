@@ -1,94 +1,114 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { Container } from "@/components/shared/Container";
-import { WordStaggerHeading } from "@/components/shared/WordStaggerHeading";
-import { IconChip } from "@/components/visuals/IconCard";
-import { MiniPipeline } from "@/components/visuals/MiniPipeline";
-import { getVisualIcon } from "@/components/visuals/icons";
+import { AccentHeading } from "@/components/shared/AccentHeading";
 import { BOOK_LINK } from "@/data/navigation";
-import { HERO_CHIPS } from "@/data/visuals";
+import { cn } from "@/lib/utils";
 
-export function Hero() {
+const NOTICES = [
+  "New application scored 92",
+  "Call booked, Thursday 2:00pm",
+  "Reminder sent",
+  "Client signed",
+] as const;
+
+type HeroProps = {
+  portraitSrc: string | null;
+};
+
+export function Hero({ portraitSrc }: HeroProps) {
+  const reduceMotion = useReducedMotion();
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const id = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % NOTICES.length);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [reduceMotion]);
+
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-white">
-      <div className="absolute inset-0 hero-gradient" aria-hidden="true" />
-      <div className="absolute inset-0 noise-overlay" aria-hidden="true" />
-
-      <Container
-        size="wide"
-        className="relative z-10 pb-20 pt-36 sm:pb-28 sm:pt-44 lg:pb-32 lg:pt-52"
-      >
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+    <section className="relative overflow-hidden bg-cream pb-16 pt-28 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
+      <Container size="wide" className="max-w-[1200px]">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <WordStaggerHeading
-              text="Stop Losing High-Ticket Leads Between the Application and the Call."
-              className="max-w-4xl text-4xl text-white sm:text-5xl lg:text-6xl xl:text-[4.25rem]"
+            <AccentHeading
               as="h1"
+              before="Stop Losing High-Ticket Leads"
+              accent="Between the Application and the Call."
+              className="text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.75rem]"
             />
-
-            <motion.p
-              className="mt-6 max-w-2xl text-base text-white/80 sm:text-lg"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.05 }}
-            >
+            <p className="mt-6 max-w-md text-base leading-relaxed text-navy/70 sm:text-lg">
               Done-for-you lead-to-call systems for coaches selling £3k+ programmes.
-            </motion.p>
-
-            <motion.div
-              className="mt-6"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 1.15 }}
-            >
-              <MiniPipeline />
-            </motion.div>
+            </p>
+            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <CTAButton href={BOOK_LINK.href} variant="amber" size="lg" withArrow>
+                Apply for Your Free Pipeline Assessment
+              </CTAButton>
+              <CTAButton href="/services" variant="secondary" size="lg">
+                How It Works
+              </CTAButton>
+            </div>
+            <p className="mt-5 text-sm text-navy/60">
+              <span className="font-semibold text-navy">Your Guarantee:</span>{" "}
+              Live as scoped, or I keep working free.
+            </p>
           </div>
 
-          <motion.div
-            className="grid gap-3"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.25 }}
-          >
-            {HERO_CHIPS.map((chip) => (
-              <IconChip
-                key={chip.id}
-                icon={getVisualIcon(chip.icon)}
-                title={chip.title}
-                line={chip.line}
-              />
-            ))}
-          </motion.div>
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div
+              className={cn(
+                "relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border bg-navy/5 shadow-card-lg",
+                !portraitSrc && "bg-gradient-to-br from-navy/10 to-amber/10",
+              )}
+            >
+              {portraitSrc ? (
+                <Image
+                  src={portraitSrc}
+                  alt="Michaelangelo Agbodike, founder of Clophy"
+                  fill
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 90vw, 480px"
+                  priority
+                />
+              ) : null}
+            </div>
+
+            <div className="pointer-events-none absolute inset-x-3 bottom-4 top-auto space-y-2 sm:inset-x-auto sm:bottom-8 sm:-left-4 sm:right-auto sm:w-56 lg:-left-8">
+              {NOTICES.map((notice, index) => (
+                <motion.div
+                  key={notice}
+                  className={cn(
+                    "rounded-2xl border border-border bg-white/95 px-3 py-2.5 shadow-card backdrop-blur",
+                    index !== active && "hidden sm:block sm:opacity-40",
+                  )}
+                  animate={
+                    reduceMotion
+                      ? undefined
+                      : {
+                          opacity: index === active ? 1 : 0.35,
+                          y: index === active ? 0 : 4,
+                        }
+                  }
+                  transition={{ duration: 0.35 }}
+                  aria-hidden={index !== active}
+                >
+                  <p className="text-[9px] font-semibold uppercase tracking-label text-amber">
+                    Example
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-navy">
+                    {notice}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
-
-        <motion.div
-          className="mt-8 inline-flex items-center rounded-full border border-amber/40 bg-amber/10 px-4 py-2 text-sm text-amber"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 1.35 }}
-        >
-          <span className="font-semibold">Your Guarantee:</span>
-          <span className="ml-2 text-white/80">
-            Live as scoped, or I keep working free.
-          </span>
-        </motion.div>
-
-        <motion.div
-          className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 1.45 }}
-        >
-          <CTAButton href={BOOK_LINK.href} variant="amber" size="lg" withArrow>
-            Apply for Your Free Pipeline Assessment
-          </CTAButton>
-          <CTAButton href="/services" variant="secondary" size="lg">
-            How It Works
-          </CTAButton>
-        </motion.div>
       </Container>
     </section>
   );

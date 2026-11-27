@@ -3,27 +3,16 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu } from "lucide-react";
 import { BOOK_LINK, NAV_LINKS } from "@/data/navigation";
 import { Logo } from "@/components/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { navbarDrop } from "@/lib/animations";
-import { cn } from "@/lib/utils";
-
-const SCROLL_THRESHOLD = 24;
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
 
   return (
     <>
@@ -31,17 +20,12 @@ export function Navbar() {
         variants={navbarDrop}
         initial="hidden"
         animate="visible"
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-          scrolled
-            ? "bg-cream/95 backdrop-blur border-b border-border"
-            : "bg-transparent border-b border-transparent",
-        )}
+        className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-cream/95 backdrop-blur"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8 h-16 sm:h-20">
-          <Logo variant={scrolled ? "dark" : "light"} />
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-8 px-5 sm:h-20 sm:px-6 lg:gap-12 lg:px-8">
+          <Logo variant="dark" className="shrink-0" />
 
-          <nav className="hidden lg:flex items-center gap-9">
+          <nav className="hidden items-center gap-8 lg:flex">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -52,12 +36,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   data-active={isActive ? "true" : undefined}
-                  className={cn(
-                    "nav-link-underline text-xs uppercase tracking-label font-semibold transition-colors",
-                    scrolled
-                      ? "text-ink/80 hover:text-ink"
-                      : "text-white/80 hover:text-white",
-                  )}
+                  className="nav-link-underline text-xs font-semibold uppercase tracking-label text-navy/70 transition-colors hover:text-navy"
                 >
                   {link.label}
                 </Link>
@@ -65,7 +44,7 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center">
+          <div className="ml-auto hidden lg:flex">
             <motion.div
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
@@ -73,7 +52,7 @@ export function Navbar() {
             >
               <Link
                 href={BOOK_LINK.href}
-                className="inline-flex items-center bg-amber text-ink hover:bg-amber-600 transition-colors px-5 py-2.5 rounded-full text-xs uppercase tracking-label font-semibold"
+                className="inline-flex items-center rounded-full bg-amber px-5 py-2.5 text-xs font-semibold uppercase tracking-label text-ink transition-colors hover:bg-amber-600"
               >
                 {BOOK_LINK.label}
               </Link>
@@ -82,12 +61,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className={cn(
-              "lg:hidden rounded-full p-2 transition",
-              scrolled
-                ? "text-ink hover:bg-ink/5"
-                : "text-white hover:bg-white/10",
-            )}
+            className="ml-auto rounded-full p-2 text-navy transition hover:bg-navy/5 lg:hidden"
             aria-label="Open menu"
             onClick={() => setMobileOpen(true)}
           >

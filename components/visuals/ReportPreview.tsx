@@ -1,10 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
+import { SectionLabel } from "@/components/shared/SectionLabel";
 import { REPORT_PAGES } from "@/data/visuals";
-import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
 type ReportPreviewProps = {
@@ -16,108 +15,104 @@ export function ReportPreview({
   showHeading = true,
   className,
 }: ReportPreviewProps) {
-  const [page, setPage] = useState(0);
+  const [active, setActive] = useState(1);
   const headingId = useId();
-  const current = REPORT_PAGES[page];
 
   return (
     <section
-      className={cn(
-        "relative overflow-hidden bg-ink py-20 text-white sm:py-24 lg:py-28",
-        className,
-      )}
+      className={cn("bg-cream py-20 sm:py-24 lg:py-28", className)}
       aria-labelledby={showHeading ? headingId : undefined}
     >
-      <Container size="wide" className="relative">
+      <Container size="wide" className="max-w-[1200px]">
         {showHeading ? (
           <>
-            <motion.h2
+            <SectionLabel number="03" label="What you get for free" />
+            <h2
               id={headingId}
-              className="max-w-3xl font-display text-4xl leading-[1.05] text-balance sm:text-5xl lg:text-6xl"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VIEWPORT_ONCE}
+              className="mt-4 max-w-3xl font-tight text-3xl font-semibold leading-[1.05] text-navy sm:text-4xl lg:text-5xl"
             >
-              What you get for free.
-            </motion.h2>
-            <motion.p
-              className="mt-4 max-w-xl text-lg text-white/70"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VIEWPORT_ONCE}
-            >
+              What you get{" "}
+              <span className="text-amber underline decoration-amber decoration-2 underline-offset-[0.18em]">
+                for free.
+              </span>
+            </h2>
+            <p className="mt-4 max-w-xl text-base text-navy/65">
               A written Pipeline Report, yours to keep.
-            </motion.p>
+            </p>
           </>
         ) : null}
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-          <div
-            className="inline-flex flex-wrap gap-2"
-            role="tablist"
-            aria-label="Sample report pages"
-          >
-            {REPORT_PAGES.map((item, index) => (
+        <div className="relative mx-auto mt-12 h-[22rem] max-w-3xl sm:h-[26rem]">
+          {REPORT_PAGES.map((page, index) => {
+            const offset = index - active;
+            const isActive = index === active;
+            return (
               <button
-                key={item.id}
+                key={page.id}
                 type="button"
-                role="tab"
-                aria-selected={page === index}
-                onClick={() => setPage(index)}
+                onClick={() => setActive(index)}
+                onFocus={() => setActive(index)}
+                aria-pressed={isActive}
                 className={cn(
-                  "rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-label transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber",
-                  page === index
-                    ? "border-amber bg-amber text-ink"
-                    : "border-white/15 text-white/65 hover:border-white/35 hover:text-white",
+                  "absolute left-1/2 top-0 w-[78%] max-w-sm -translate-x-1/2 rounded-2xl border border-border bg-white p-5 text-left shadow-card transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber sm:p-6",
+                  isActive ? "z-30" : "z-10 hover:z-20",
                 )}
+                style={{
+                  transform: `translateX(calc(-50% + ${offset * 28}px)) rotate(${offset * 4}deg)`,
+                }}
               >
-                {item.tab}
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] font-semibold uppercase tracking-label text-navy/40">
+                    Pipeline Report
+                  </p>
+                  <span className="rounded-full bg-amber/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-label text-amber-600">
+                    Sample
+                  </span>
+                </div>
+                <p className="mt-4 font-tight text-xl font-semibold text-navy">
+                  {page.title}
+                </p>
+                {index === 0 ? (
+                  <div className="mt-4 space-y-2 text-sm text-navy/60">
+                    <p>Prepared for: Your Business</p>
+                    <p>Date: Sample</p>
+                  </div>
+                ) : null}
+                {index === 1 ? (
+                  <div className="mt-4 space-y-2">
+                    <div className="h-2 rounded bg-navy/10" />
+                    <div className="flex gap-2">
+                      <div className="h-8 flex-1 rounded bg-red-100" />
+                      <div className="h-8 flex-1 rounded bg-red-100" />
+                    </div>
+                    <div className="h-2 w-2/3 rounded bg-navy/10" />
+                  </div>
+                ) : null}
+                {index === 2 ? (
+                  <div className="mt-4 space-y-2">
+                    {[80, 55, 35].map((w) => (
+                      <div key={w} className="h-3 rounded bg-navy/5">
+                        <div
+                          className="h-3 rounded bg-amber/70"
+                          style={{ width: `${w}%` }}
+                        />
+                      </div>
+                    ))}
+                    <p className="pt-2 text-[10px] uppercase tracking-label text-navy/40">
+                      Build timeline · sample
+                    </p>
+                  </div>
+                ) : null}
+                <ul className="mt-4 space-y-1.5">
+                  {page.lines.map((line) => (
+                    <li key={line} className="text-xs text-navy/60">
+                      {line}
+                    </li>
+                  ))}
+                </ul>
               </button>
-            ))}
-          </div>
-
-          <div
-            role="tabpanel"
-            className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-gradient-to-b from-navy to-ink p-1 shadow-card-lg"
-          >
-            <div className="rounded-[1.5rem] border border-white/10 bg-cream p-6 text-ink sm:p-8">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[10px] font-semibold uppercase tracking-label text-muted">
-                  Pipeline Report
-                </p>
-                <span className="rounded-full border border-amber/40 bg-amber/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-label text-amber-600">
-                  Sample
-                </span>
-              </div>
-              <h3 className="mt-6 font-display text-3xl text-ink">
-                {current?.title}
-              </h3>
-              <ul className="mt-6 space-y-3">
-                {current?.lines.map((line) => (
-                  <li
-                    key={line}
-                    className="flex items-start gap-3 text-sm leading-snug text-body sm:text-base"
-                  >
-                    <span
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber"
-                      aria-hidden
-                    />
-                    {line}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 rounded-xl border border-dashed border-border bg-navy/5 p-4">
-                <p className="text-xs font-semibold uppercase tracking-label text-amber-600">
-                  Callout
-                </p>
-                <p className="mt-2 text-sm text-muted">
-                  Sample content only — your report is written for your pipeline.
-                </p>
-              </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </Container>
     </section>

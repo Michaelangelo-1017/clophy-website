@@ -1,82 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { Check } from "lucide-react";
 import { Container } from "@/components/shared/Container";
-import { IconChip } from "@/components/visuals/IconCard";
-import { getVisualIcon } from "@/components/visuals/icons";
 import { CONTACT_DETAILS } from "@/data/navigation";
 import { WHO_CHIPS } from "@/data/visuals";
-import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
-import { cn } from "@/lib/utils";
 
-type WhoIWorkWithProps = {
-  tone?: "dark" | "light";
-  className?: string;
-};
-
-export function WhoIWorkWith({
-  tone = "dark",
-  className,
-}: WhoIWorkWithProps) {
-  const isDark = tone === "dark";
-
+export function WhoIWorkWith() {
   return (
-    <section
-      id="who-i-work-with"
-      className={cn(
-        "py-20 sm:py-24",
-        isDark ? "bg-ink text-white" : "bg-cream text-ink",
-        className,
-      )}
-    >
-      <Container size="wide">
-        <motion.p
-          className="mb-4 text-xs font-semibold uppercase tracking-label text-amber"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-        >
+    <section id="who-i-work-with" className="bg-cream py-20 sm:py-24">
+      <Container size="wide" className="max-w-[1200px]">
+        <p className="text-[11px] font-semibold uppercase tracking-label text-navy/55">
           Who I work with
-        </motion.p>
-        <motion.h2
-          className={cn(
-            "max-w-3xl font-display text-4xl leading-[1.05] text-balance sm:text-5xl",
-            isDark ? "text-white" : "text-ink",
-          )}
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-        >
-          Built for established coaches and consultants.
-        </motion.h2>
+        </p>
+        <h2 className="mt-4 max-w-3xl font-tight text-3xl font-semibold leading-[1.05] text-navy sm:text-4xl lg:text-5xl">
+          Built for established{" "}
+          <span className="text-amber underline decoration-amber decoration-2 underline-offset-[0.18em]">
+            coaches and consultants.
+          </span>
+        </h2>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2">
-          {WHO_CHIPS.map((chip) => (
-            <IconChip
-              key={chip.id}
-              icon={getVisualIcon(chip.icon)}
-              title={chip.title}
-              line={chip.line}
-              tone={isDark ? "dark" : "light"}
-            />
-          ))}
+        <div className="mt-10 rounded-[1.75rem] border border-border bg-white p-6 shadow-card sm:p-8">
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {WHO_CHIPS.map((chip) => (
+              <li key={chip.id} className="flex items-start gap-3">
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber text-ink">
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-navy">
+                    {chip.title}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-navy/60">
+                    {chip.line}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <p
-          className={cn(
-            "mt-8 max-w-xl text-sm sm:text-base",
-            isDark ? "text-white/60" : "text-muted",
-          )}
-        >
+        <p className="mt-6 max-w-xl text-sm text-navy/55">
           Not there yet? Follow on{" "}
           <Link
             href={CONTACT_DETAILS.youtube}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-amber underline-offset-4 hover:underline"
+            className="font-semibold text-navy underline-offset-4 hover:underline"
           >
             YouTube
           </Link>{" "}

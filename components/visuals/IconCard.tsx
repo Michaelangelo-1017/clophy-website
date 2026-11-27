@@ -10,6 +10,7 @@ type IconCardProps = {
   className?: string;
   active?: boolean;
   onActivate?: () => void;
+  tone?: "dark" | "light";
 };
 
 export function IconCard({
@@ -19,9 +20,11 @@ export function IconCard({
   className,
   active,
   onActivate,
+  tone = "light",
 }: IconCardProps) {
   const interactive = Boolean(onActivate);
   const Comp = interactive ? "button" : "div";
+  const isDark = tone === "dark";
 
   return (
     <Comp
@@ -30,20 +33,43 @@ export function IconCard({
       onMouseEnter={onActivate}
       onFocus={onActivate}
       className={cn(
-        "rounded-2xl border p-5 text-left transition duration-300",
-        active
-          ? "border-amber/60 bg-amber/10 shadow-[0_0_24px_-8px_rgba(232,168,56,0.55)]"
-          : "border-white/10 bg-white/[0.04] hover:border-white/25",
+        "w-full rounded-2xl border p-5 text-left transition duration-300",
+        isDark
+          ? active
+            ? "border-amber/60 bg-amber/10"
+            : "border-white/10 bg-white/[0.04] hover:border-white/25"
+          : active
+            ? "border-amber bg-amber/10 shadow-card"
+            : "border-border bg-white shadow-card hover:border-navy/20",
         interactive &&
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2",
         className,
       )}
     >
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber text-ink">
+      <span
+        className={cn(
+          "inline-flex h-10 w-10 items-center justify-center rounded-xl",
+          isDark ? "bg-amber text-ink" : "bg-navy text-white",
+        )}
+      >
         <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
       </span>
-      <p className="mt-4 text-sm font-semibold text-white">{title}</p>
-      <p className="mt-1.5 text-sm leading-snug text-white/65">{line}</p>
+      <p
+        className={cn(
+          "mt-4 text-sm font-semibold",
+          isDark ? "text-white" : "text-navy",
+        )}
+      >
+        {title}
+      </p>
+      <p
+        className={cn(
+          "mt-1.5 text-sm leading-snug",
+          isDark ? "text-white/65" : "text-navy/60",
+        )}
+      >
+        {line}
+      </p>
     </Comp>
   );
 }
@@ -61,7 +87,7 @@ export function IconChip({
   title,
   line,
   className,
-  tone = "dark",
+  tone = "light",
 }: IconChipProps) {
   const isDark = tone === "dark";
   return (
@@ -89,7 +115,7 @@ export function IconChip({
         <span
           className={cn(
             "mt-1 block text-sm leading-snug",
-            isDark ? "text-white/75" : "text-muted",
+            isDark ? "text-white/75" : "text-navy/65",
           )}
         >
           {line}

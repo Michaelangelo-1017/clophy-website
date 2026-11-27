@@ -45,6 +45,7 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-fraunces)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        tight: ["var(--font-inter-tight)", "var(--font-inter)", "system-ui", "sans-serif"],
       },
       letterSpacing: {
         label: "0.18em",

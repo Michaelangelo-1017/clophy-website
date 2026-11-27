@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { IconCard } from "@/components/visuals/IconCard";
@@ -11,82 +10,81 @@ import {
 } from "@/components/visuals/PipelineJourney";
 import { getVisualIcon } from "@/components/visuals/icons";
 import { BOOK_LINK } from "@/data/navigation";
-import { BUILD_TIMELINE, LEAD_MODULES } from "@/data/visuals";
-import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
+import { BUILD_TIMELINE, LEAD_MODULES, PIPELINE_NODES } from "@/data/visuals";
+import { cn } from "@/lib/utils";
 
 export function LeadToCallSystem() {
   const [activeModule, setActiveModule] = useState<string | null>(null);
+  const [activeNode, setActiveNode] = useState<string | null>(null);
 
   return (
     <>
-      <section
-        id="lead-to-call-system"
-        className="bg-ink py-20 text-white sm:py-24"
-      >
-        <Container size="wide">
-          <motion.p
-            className="mb-4 text-xs font-semibold uppercase tracking-label text-amber"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
+      <section id="lead-to-call-system" className="bg-cream py-20 sm:py-24">
+        <Container size="wide" className="max-w-[1200px]">
+          <p className="text-[11px] font-semibold uppercase tracking-label text-navy/55">
             The Lead-to-Call System
-          </motion.p>
-          <motion.h2
-            className="max-w-3xl font-display text-4xl text-balance sm:text-5xl"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
-            Six modules. One pipeline.
-          </motion.h2>
-          <motion.p
-            className="mt-4 max-w-xl text-base text-white/70"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
+          </p>
+          <h2 className="mt-4 font-tight text-3xl font-semibold text-navy sm:text-4xl">
+            Six modules.{" "}
+            <span className="text-amber underline decoration-amber decoration-2 underline-offset-[0.18em]">
+              One pipeline.
+            </span>
+          </h2>
+          <p className="mt-3 max-w-xl text-base text-navy/60">
             Scoped and quoted after your Pipeline Report.
-          </motion.p>
+          </p>
 
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {LEAD_MODULES.map((mod) => (
-              <IconCard
-                key={mod.id}
-                icon={getVisualIcon(mod.icon)}
-                title={mod.title}
-                line={mod.line}
-                active={activeModule === mod.id}
-                onActivate={() => {
-                  setActiveModule(mod.id);
-                  highlightPipelineNode(mod.nodeId);
-                }}
-              />
+          <div className="mt-6 flex flex-wrap gap-2" aria-hidden>
+            {PIPELINE_NODES.map((node) => (
+              <span
+                key={node.id}
+                className={cn(
+                  "rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-label",
+                  activeNode === node.id
+                    ? "bg-amber text-ink"
+                    : "bg-navy/5 text-navy/45",
+                )}
+              >
+                {node.label}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {LEAD_MODULES.map((mod, index) => (
+              <div key={mod.id} className="relative">
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-label text-amber">
+                  Step {index + 1}
+                </p>
+                <IconCard
+                  icon={getVisualIcon(mod.icon)}
+                  title={mod.title}
+                  line={mod.line}
+                  tone="light"
+                  active={activeModule === mod.id}
+                  onActivate={() => {
+                    setActiveModule(mod.id);
+                    setActiveNode(mod.nodeId);
+                    highlightPipelineNode(mod.nodeId);
+                  }}
+                />
+              </div>
             ))}
           </div>
         </Container>
       </section>
 
-      <PipelineJourney
-        heading="Hover a module to see its pipeline node."
-        compact
-      />
+      <PipelineJourney compact />
 
-      <section className="bg-navy py-20 text-white sm:py-24">
-        <Container size="wide">
-          <motion.h2
-            className="font-display text-4xl text-balance sm:text-5xl"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
-            Build and install.
-          </motion.h2>
-          <p className="mt-3 text-amber text-sm font-semibold uppercase tracking-label">
+      <section className="bg-cream py-20 sm:py-24">
+        <Container size="wide" className="max-w-[1200px]">
+          <h2 className="font-tight text-3xl font-semibold text-navy sm:text-4xl">
+            Build and{" "}
+            <span className="text-amber underline decoration-amber decoration-2 underline-offset-[0.18em]">
+              install.
+            </span>
+          </h2>
+          <p className="mt-3 text-sm font-semibold uppercase tracking-label text-amber">
             {BUILD_TIMELINE.label}
           </p>
 
@@ -97,6 +95,7 @@ export function LeadToCallSystem() {
                 icon={getVisualIcon(item.icon)}
                 title={item.title}
                 line={item.line}
+                tone="light"
               />
             ))}
           </div>

@@ -1,75 +1,57 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
 import { IconCard } from "@/components/visuals/IconCard";
 import { ReportPreview } from "@/components/visuals/ReportPreview";
 import { getVisualIcon } from "@/components/visuals/icons";
 import { ASSESSMENT_STEPS, REPORT_ICON_CARDS } from "@/data/visuals";
-import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
 
 export function PipelineAssessment() {
   return (
     <>
       <section
         id="pipeline-assessment"
-        className="relative overflow-hidden bg-navy py-20 text-white sm:py-24"
+        className="bg-cream py-20 sm:py-24"
       >
-        <Container size="wide">
-          <motion.p
-            className="mb-4 text-xs font-semibold uppercase tracking-label text-amber"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
+        <Container size="wide" className="max-w-[1200px]">
+          <p className="text-[11px] font-semibold uppercase tracking-label text-navy/55">
             Free Pipeline Assessment
-          </motion.p>
-          <motion.h2
-            className="max-w-3xl font-display text-4xl text-balance sm:text-5xl"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
-            Apply. Call. Report.
-          </motion.h2>
-          <motion.p
-            className="mt-4 max-w-xl text-base text-white/70"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
-            A free written Pipeline Report, yours to keep.
-          </motion.p>
+          </p>
+          <h2 className="mt-4 font-tight text-3xl font-semibold text-navy sm:text-4xl">
+            Apply. Call.{" "}
+            <span className="text-amber underline decoration-amber decoration-2 underline-offset-[0.18em]">
+              Report.
+            </span>
+          </h2>
 
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+          <ol className="mt-10 grid gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center">
             {ASSESSMENT_STEPS.map((step, index) => {
               const Icon = getVisualIcon(step.icon);
               return (
-                <motion.li
-                  key={step.id}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={VIEWPORT_ONCE}
-                  transition={{ delay: index * 0.08 }}
-                  className="rounded-2xl border border-white/10 bg-ink/40 p-5"
-                >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber text-ink">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                  </span>
-                  <p className="mt-4 text-sm font-semibold text-white">
-                    {step.title}
-                  </p>
-                  <p className="mt-1.5 text-sm text-white/65">{step.line}</p>
-                  {step.timing ? (
-                    <p className="mt-3 text-[10px] font-semibold uppercase tracking-label text-amber">
-                      {step.timing}
+                <div key={step.id} className="contents">
+                  <li className="rounded-[1.5rem] border border-border bg-white p-5 shadow-card">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-white">
+                      <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <p className="mt-4 text-sm font-semibold text-navy">
+                      {step.title}
                     </p>
+                    <p className="mt-1.5 text-sm text-navy/60">{step.line}</p>
+                    {step.timing ? (
+                      <p className="mt-3 text-[10px] font-semibold uppercase tracking-label text-amber">
+                        {step.timing}
+                      </p>
+                    ) : null}
+                  </li>
+                  {index < ASSESSMENT_STEPS.length - 1 ? (
+                    <li
+                      className="hidden text-center text-amber md:block"
+                      aria-hidden
+                    >
+                      →
+                    </li>
                   ) : null}
-                </motion.li>
+                </div>
               );
             })}
           </ol>
@@ -81,13 +63,14 @@ export function PipelineAssessment() {
                 icon={getVisualIcon(card.icon)}
                 title={card.title}
                 line={card.line}
+                tone="light"
               />
             ))}
           </div>
         </Container>
       </section>
 
-      <ReportPreview showHeading={false} className="pt-4" />
+      <ReportPreview showHeading={false} />
     </>
   );
 }

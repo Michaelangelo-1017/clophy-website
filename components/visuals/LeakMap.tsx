@@ -1,37 +1,37 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
+import { SectionLabel } from "@/components/shared/SectionLabel";
 import { LEAK_TODAY, LEAK_WITH_CLOPHY } from "@/data/visuals";
-import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
 export function LeakMap() {
   const [mode, setMode] = useState<"today" | "clophy">("today");
+  const reduceMotion = useReducedMotion();
   const headingId = useId();
   const isToday = mode === "today";
-  const items = isToday ? LEAK_TODAY : LEAK_WITH_CLOPHY;
 
   return (
     <section
-      className="relative overflow-hidden bg-navy py-20 text-white sm:py-24 lg:py-28"
+      className="bg-cream py-20 sm:py-24 lg:py-28"
       aria-labelledby={headingId}
     >
-      <Container size="wide" className="relative">
-        <motion.h2
+      <Container size="wide" className="max-w-[1200px]">
+        <SectionLabel number="02" label="Where leads leak" />
+        <h2
           id={headingId}
-          className="max-w-3xl font-display text-4xl leading-[1.05] text-balance sm:text-5xl lg:text-6xl"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
+          className="mt-4 max-w-3xl font-tight text-3xl font-semibold leading-[1.05] text-navy sm:text-4xl lg:text-5xl"
         >
-          Where your leads leak today.
-        </motion.h2>
+          Where your leads leak{" "}
+          <span className="text-amber underline decoration-amber decoration-2 underline-offset-[0.18em]">
+            today.
+          </span>
+        </h2>
 
         <div
-          className="mt-8 inline-flex rounded-full border border-white/15 bg-ink/40 p-1"
+          className="mt-8 inline-flex rounded-full border border-border bg-white p-1"
           role="tablist"
           aria-label="Pipeline comparison"
         >
@@ -50,67 +50,63 @@ export function LeakMap() {
               className={cn(
                 "rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-label transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber",
                 mode === value
-                  ? "bg-amber text-ink"
-                  : "text-white/65 hover:text-white",
+                  ? "bg-navy text-white"
+                  : "text-navy/60 hover:text-navy",
               )}
             >
               {label}
             </button>
           ))}
         </div>
-
-        <p className="mt-3 text-[10px] uppercase tracking-label text-white/40">
+        <p className="mt-2 text-[10px] uppercase tracking-label text-navy/40">
           Illustrative
         </p>
 
         <div
-          className="mt-10 rounded-3xl border border-white/10 bg-ink/50 p-6 sm:p-8"
+          className="relative mx-auto mt-10 max-w-md"
           role="tabpanel"
         >
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            {items.map((item, index) => (
-              <div key={item.id} className="flex flex-1 items-center gap-3 md:flex-col md:gap-4">
-                <div
-                  className={cn(
-                    "flex h-14 w-full items-center justify-center rounded-2xl border px-4 text-sm font-semibold md:h-20",
-                    isToday
-                      ? "border-red-400/30 bg-red-500/10 text-red-200/90 opacity-70"
-                      : "border-amber/40 bg-amber/15 text-amber shadow-[0_0_20px_-6px_rgba(232,168,56,0.5)]",
-                  )}
+          <div className="mx-auto h-8 w-[70%] rounded-t-3xl border border-border bg-navy/10" />
+          <div className="relative mx-auto border-x border-border bg-gradient-to-b from-navy/10 to-white px-6 py-8"
+            style={{
+              clipPath: "polygon(8% 0, 92% 0, 72% 100%, 28% 100%)",
+            }}
+          >
+            <div className="flex flex-col items-center gap-6 py-4">
+              {(isToday ? LEAK_TODAY : LEAK_WITH_CLOPHY).map((item, index) => (
+                <motion.div
+                  key={`${mode}-${item.id}`}
+                  initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+                  animate={{ opacity: isToday && index < 3 ? 0.55 : 1, y: 0 }}
+                  className="relative w-full max-w-[12rem]"
                 >
-                  {item.label}
-                </div>
-                {index < items.length - 1 ? (
-                  <span
+                  <div
                     className={cn(
-                      "hidden h-px w-8 shrink-0 md:block",
-                      isToday ? "bg-white/20" : "bg-amber/50",
+                      "rounded-full px-3 py-2 text-center text-xs font-semibold",
+                      isToday
+                        ? "bg-red-50 text-red-700 ring-1 ring-red-200"
+                        : "bg-amber/15 text-navy ring-1 ring-amber/40",
                     )}
-                    aria-hidden
-                  />
-                ) : null}
-                {index < items.length - 1 ? (
-                  <span
-                    className={cn(
-                      "h-6 w-px md:hidden",
-                      isToday ? "bg-white/20" : "bg-amber/50",
-                    )}
-                    aria-hidden
-                  />
-                ) : null}
-              </div>
-            ))}
+                  >
+                    {item.label}
+                  </div>
+                  {isToday ? (
+                    <span className="absolute -right-2 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-red-400/80" aria-hidden />
+                  ) : null}
+                </motion.div>
+              ))}
+            </div>
           </div>
-
-          {isToday ? (
-            <p className="mt-6 text-sm text-white/55">
-              Leads fade out at each leak point.
-            </p>
-          ) : (
-            <p className="mt-6 text-sm text-white/55">
-              Pipeline sealed — flow continues to clients.
-            </p>
-          )}
+          <div
+            className={cn(
+              "mx-auto mt-2 flex h-16 w-40 items-center justify-center rounded-2xl border text-sm font-semibold",
+              isToday
+                ? "border-dashed border-border bg-white text-navy/40"
+                : "border-amber/50 bg-amber/15 text-navy shadow-[0_0_24px_-8px_rgba(232,168,56,0.5)]",
+            )}
+          >
+            Clients
+          </div>
         </div>
       </Container>
     </section>

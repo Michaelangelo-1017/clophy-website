@@ -6,18 +6,26 @@ import { forwardRef, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "amber" | "ghost-light";
+type Variant =
+  | "primary"
+  | "secondary"
+  | "amber"
+  | "ghost-light"
+  | "secondary-dark";
 type Size = "default" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-navy text-white hover:bg-navy-600 border border-navy shadow-card",
+    "bg-navy text-white hover:bg-navy-600 border border-navy",
   secondary:
-    "bg-transparent text-white border border-white/40 hover:border-white hover:bg-white/5",
+    "bg-transparent text-navy border border-navy/25 hover:border-navy hover:bg-navy/5",
   amber:
-    "bg-amber text-ink hover:bg-amber-600 border border-amber shadow-card",
+    "bg-amber text-ink hover:bg-amber-600 border border-amber",
   "ghost-light":
     "bg-transparent text-ink border border-ink/15 hover:border-ink/40",
+  /** For use on dark navy bands */
+  "secondary-dark":
+    "bg-transparent text-white border border-white/40 hover:border-white hover:bg-white/5",
 };
 
 const sizeClasses: Record<Size, string> = {

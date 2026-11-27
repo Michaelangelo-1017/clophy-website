@@ -30,6 +30,15 @@ function truncateBody(body: string, limit: number): {
   return { preview, truncated: true };
 }
 
+function initials(name: string): string {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
 export function TestimonialCard({ testimonial }: TestimonialCardProps) {
   const [open, setOpen] = useState(false);
   const titleId = useId();
@@ -57,11 +66,11 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
   }, [open]);
 
   const googleLinkClass =
-    "absolute top-6 right-6 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/95 shadow-card transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
+    "absolute top-6 right-6 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white shadow-card transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber";
 
   return (
     <>
-      <figure className="relative flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-8 sm:p-10 transition duration-300 hover:-translate-y-1">
+      <figure className="relative flex h-full min-h-[22rem] flex-col rounded-[1.75rem] border border-border bg-white p-8 shadow-card sm:p-10">
         {external ? (
           <a
             href={testimonial.reviewLink}
@@ -82,20 +91,14 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
           </Link>
         )}
 
-        {testimonial.isPlaceholder ? (
-          <span className="absolute top-6 left-6 text-[10px] uppercase tracking-label font-semibold text-amber/80 border border-amber/30 rounded-full px-2.5 py-1">
-            Placeholder
-          </span>
-        ) : null}
-
         <span
           aria-hidden="true"
-          className="block font-display text-7xl sm:text-8xl leading-none text-amber/90"
+          className="font-tight text-6xl leading-none text-amber"
         >
           “
         </span>
 
-        <blockquote className="mt-2 flex-1 font-display text-2xl sm:text-[1.65rem] leading-snug text-white text-balance">
+        <blockquote className="mt-2 line-clamp-5 flex-1 font-tight text-xl leading-snug text-navy text-balance sm:text-2xl">
           <span>{preview}</span>
           {truncated ? (
             <>
@@ -103,7 +106,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="inline font-sans text-base sm:text-lg font-semibold text-sky-400 underline-offset-4 hover:text-sky-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink rounded-sm"
+                className="inline text-base font-semibold text-amber underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
               >
                 Read more
               </button>
@@ -111,11 +114,16 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
           ) : null}
         </blockquote>
 
-        <figcaption className="mt-8 border-t border-white/10 pt-6">
-          <p className="text-sm font-semibold text-white">{testimonial.name}</p>
-          <p className="mt-1 text-xs uppercase tracking-label text-white/55">
-            {testimonial.company}
-          </p>
+        <figcaption className="mt-8 flex items-center gap-3 border-t border-border pt-6">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-xs font-semibold text-white">
+            {initials(testimonial.name)}
+          </span>
+          <span>
+            <p className="text-sm font-semibold text-navy">{testimonial.name}</p>
+            <p className="mt-0.5 text-xs uppercase tracking-label text-navy/45">
+              {testimonial.company}
+            </p>
+          </span>
         </figcaption>
       </figure>
 
@@ -130,7 +138,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
           >
             <button
               type="button"
-              className="absolute inset-0 bg-ink/75 backdrop-blur-sm"
+              className="absolute inset-0 bg-navy/50 backdrop-blur-sm"
               aria-label="Close review"
               onClick={() => setOpen(false)}
             />
@@ -139,7 +147,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
-              className="relative z-10 flex w-full max-w-xl max-h-[min(85vh,40rem)] flex-col overflow-hidden rounded-3xl border border-white/10 bg-navy shadow-card-lg text-white"
+              className="relative z-10 flex max-h-[min(85vh,40rem)] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-border bg-white text-navy shadow-card-lg"
               initial={{ opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -148,14 +156,14 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
               <div className="flex shrink-0 items-start justify-between gap-4 px-8 pt-8 sm:px-10 sm:pt-10">
                 <p
                   id={titleId}
-                  className="text-xs uppercase tracking-label font-semibold text-amber"
+                  className="text-xs font-semibold uppercase tracking-label text-amber"
                 >
                   Full review
                 </p>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-navy/60 transition hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
                   aria-label="Close"
                 >
                   <X className="h-4 w-4" strokeWidth={2} />
@@ -163,15 +171,13 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
               </div>
 
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8 pb-8 pt-6 sm:px-10 sm:pb-10">
-                <blockquote className="font-display text-2xl sm:text-3xl leading-snug text-balance">
+                <blockquote className="font-tight text-2xl leading-snug text-balance sm:text-3xl">
                   <span>“{testimonial.body}”</span>
                 </blockquote>
 
-                <div className="mt-8 border-t border-white/10 pt-6">
-                  <p className="text-sm font-semibold text-white">
-                    {testimonial.name}
-                  </p>
-                  <p className="mt-1 text-xs uppercase tracking-label text-white/55">
+                <div className="mt-8 border-t border-border pt-6">
+                  <p className="text-sm font-semibold">{testimonial.name}</p>
+                  <p className="mt-1 text-xs uppercase tracking-label text-navy/45">
                     {testimonial.company}
                   </p>
                 </div>
@@ -181,7 +187,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
                     href={testimonial.reviewLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy"
                   >
                     <GoogleIcon className="h-4 w-4" />
                     View on Google
@@ -189,7 +195,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
                 ) : (
                   <Link
                     href={testimonial.reviewLink}
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy"
                     onClick={() => setOpen(false)}
                   >
                     <GoogleIcon className="h-4 w-4" />

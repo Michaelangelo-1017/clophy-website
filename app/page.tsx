@@ -8,6 +8,11 @@ import { LeakMap } from "@/components/visuals/LeakMap";
 import { ReportPreview } from "@/components/visuals/ReportPreview";
 import { StoryBlock } from "@/components/visuals/StoryBlock";
 import { VisualTimeline } from "@/components/visuals/VisualTimeline";
+import { ProofStrip } from "@/components/visuals/ProofStrip";
+import {
+  listExistingProof,
+  resolveFounderPortrait,
+} from "@/lib/proofAssets";
 import {
   STORY_FULL_HOME,
   STORY_SHORT_HOME,
@@ -39,20 +44,47 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const portrait = resolveFounderPortrait();
+  const communityImages = listExistingProof([
+    "community-1.jpg",
+    "community-2.jpg",
+    "community-3.jpg",
+    "community-4.jpg",
+    "community-5.jpg",
+    "community-6.jpg",
+  ]).map((file) => `/images/proof/${file}`);
+
+  const proofStrip = {
+    communityLogo: listExistingProof(["community-logo.png"])[0]
+      ? "/images/proof/community-logo.png"
+      : null,
+    podcastCover: listExistingProof(["podcast-cover.jpg"])[0]
+      ? "/images/proof/podcast-cover.jpg"
+      : null,
+    googleReviewsHref:
+      "https://www.google.com/search?q=Clophy+Reviews",
+  };
+
+  const showProofStrip =
+    Boolean(proofStrip.communityLogo) || Boolean(proofStrip.podcastCover);
+
   return (
     <>
-      <Hero />
+      <Hero portraitSrc={portrait} />
+      {showProofStrip ? <ProofStrip data={proofStrip} /> : null}
       <PipelineJourney />
       <LeakMap />
       <ReportPreview />
-      <WhoIWorkWith tone="dark" />
+      <WhoIWorkWith />
       <Testimonials />
       <StoryBlock
         shortLines={STORY_SHORT_HOME}
         fullParagraphs={STORY_FULL_HOME}
+        portraitSrc={portrait}
+        communityImages={communityImages}
       />
-      <VisualTimeline limit={6} showAboutLink />
-      <FinalCTA />
+      <VisualTimeline initialCount={6} showAboutLink />
+      <FinalCTA portraitSrc={portrait} />
     </>
   );
 }

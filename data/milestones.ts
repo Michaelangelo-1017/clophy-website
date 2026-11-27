@@ -87,13 +87,6 @@ export const COMPLETED_MILESTONES: CompletedMilestone[] = [
       "The system went live for a real client for the first time.",
   },
   {
-    id: "first-client-website",
-    date: "15 May 2026",
-    shortDate: "May 15, 2026",
-    title: "First Website Built for a Client",
-    description: "A second service line launched.",
-  },
-  {
     id: "second-automation-install",
     date: "6 June 2026",
     shortDate: "Jun 6, 2026",
