@@ -53,7 +53,7 @@ export function NotFoundContent() {
           }}
         >
           The link may be broken, or the page may have moved. Head home or
-          qualify for a discovery call.
+          apply for a Free Pipeline Assessment.
         </motion.p>
 
         <motion.div
@@ -70,7 +70,7 @@ export function NotFoundContent() {
             Back to home
           </CTAButton>
           <CTAButton href={BOOK_LINK.href} variant="secondary" size="lg">
-            {BOOK_LINK.label}
+            Free Pipeline Assessment
           </CTAButton>
         </motion.div>
       </Container>

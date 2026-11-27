@@ -1,5 +1,6 @@
 import { Calendar } from "lucide-react";
-import { CTAButton } from "@/components/shared/CTAButton";  
+import { CTAButton } from "@/components/shared/CTAButton";
+import { BOOK_LINK } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 export type BookingEmbedProps = {
@@ -11,12 +12,11 @@ export type BookingEmbedProps = {
 };
 
 /**
- * Google Calendar appointment pages block iframes, so booking opens
- * in a new tab via the shared CONTACT_DETAILS.googleCalendar URL.
+ * Routes visitors to the Free Pipeline Assessment application on /book.
  */
 export function BookingEmbed({
   className,
-  title = "Book a free assessment call",
+  title = "Apply for Your Free Pipeline Assessment",
   variant = "default",
 }: BookingEmbedProps) {
   const isFull = variant === "full";
@@ -43,7 +43,7 @@ export function BookingEmbed({
       <h3
         className={cn(
           "mt-6 font-display leading-tight text-balance",
-          isFull ? "text-3xl sm:text-4xl text-white" : "text-2xl sm:text-3xl text-ink",
+          isFull ? "text-3xl text-white sm:text-4xl" : "text-2xl text-ink sm:text-3xl",
         )}
       >
         {title}
@@ -51,23 +51,22 @@ export function BookingEmbed({
 
       <p
         className={cn(
-          "mt-4 text-base leading-relaxed max-w-xl",
+          "mt-4 max-w-xl text-base leading-relaxed",
           isFull ? "text-white/70" : "text-muted",
         )}
       >
-        Complete the form to qualify for a discovery call.
+        Complete the short form to qualify for your Free Pipeline Assessment.
       </p>
 
       <div className="mt-8">
         <CTAButton
-          href="/book"
-          external
+          href={BOOK_LINK.href}
           variant="amber"
           size="lg"
           withArrow
           className="w-full sm:w-auto"
         >
-          Book a Discovery Call
+          Apply for Your Free Pipeline Assessment
         </CTAButton>
       </div>
     </div>

@@ -39,7 +39,8 @@ export function ServicesHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          Two services. One goal. Give you your time back.
+          One entry point. One goal. A pipeline that turns leads into booked,
+          qualified calls.
         </motion.p>
       </Container>
     </section>

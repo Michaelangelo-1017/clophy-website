@@ -8,12 +8,12 @@ import { Container } from "@/components/shared/Container";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Clophy — phone, email, WhatsApp, contact form, or book a call with Google Calendar.",
+    "Get in touch with Clophy — phone, email, WhatsApp, contact form, or apply for a Free Pipeline Assessment.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact | Clophy",
     description:
-      "Reach Clophy by phone, email, WhatsApp, or schedule a free call.",
+      "Reach Clophy by phone, email, WhatsApp, or apply for a Free Pipeline Assessment.",
     url: "/contact",
     type: "website",
   },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact | Clophy",
     description:
-      "Reach Clophy by phone, email, WhatsApp, or schedule a free call.",
+      "Reach Clophy by phone, email, WhatsApp, or apply for a Free Pipeline Assessment.",
   },
 };
 

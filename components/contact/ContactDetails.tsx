@@ -85,9 +85,9 @@ export function ContactDetailsPanel() {
 
       <motion.div variants={fadeUp} className="pt-4">
         <p className="mb-4 text-xs font-semibold uppercase tracking-label text-muted">
-          Book online
+          Free Pipeline Assessment
         </p>
-        <BookingEmbed title="Schedule a call with Clophy" />
+        <BookingEmbed title="Apply for Your Free Pipeline Assessment" />
       </motion.div>
     </motion.div>
   );

@@ -7,7 +7,7 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Real cleaning businesses in the UK — enquiry automation systems and modern Next.js websites.",
+    "Real client work from Clophy — systems built and installed for real businesses.",
   alternates: { canonical: "/case-studies" },
   openGraph: {
     title: "Case Studies | Clophy",

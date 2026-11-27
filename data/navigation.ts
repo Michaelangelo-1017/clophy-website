@@ -12,7 +12,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const BOOK_LINK = { label: "Book a Call", href: "/book" };
+export const BOOK_LINK = { label: "Free Assessment", href: "/book" };
 
 export const BUILT_ON_SIGNAL_LINK = {
   label: "Become a guest",
@@ -32,11 +32,14 @@ export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
     heading: "Services",
     links: [
       {
-        label: "Operations Systems",
-        href: "/services#operations-systems-assessment",
+        label: "Pipeline Assessment",
+        href: "/services#pipeline-assessment",
       },
-      { label: "CarePath360", href: "/services#carepath360" },
-      { label: "Book a Call", href: "/book" },
+      {
+        label: "Lead-to-Call System",
+        href: "/services#lead-to-call-system",
+      },
+      { label: "Free Assessment", href: "/book" },
     ],
   },
   {

@@ -8,7 +8,7 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Clophy is built by Michaelangelo Agbodike — a 22-year-old self-taught founder in Luton, England, building automation systems for small business owners in public.",
+    "Clophy is built by Michaelangelo Agbodike — a self-taught founder in Luton, England, building done-for-you lead-to-call systems for high-ticket coaches and consultants.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About | Clophy",

@@ -7,35 +7,34 @@ import { FadeInView } from "@/components/shared/FadeInView";
 import { ImageReveal } from "@/components/shared/ImageReveal";
 import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
 
+const PARAGRAPHS = [
+  "Coaches and consultants are some of the hardest working people in the world, and they actively help other people grow.",
+  "I'm the community manager of School of Hard Knocks, one of the largest communities of entrepreneurs in the world. I lead over 5,000 of them, and I've spoken with thousands.",
+  "I kept hearing the same thing. They had the leads. They wanted the booked calls. But everything in between was manual. Replying, scheduling, reminding, chasing. It was so tedious it became a job on its own.",
+  "So I started helping some of them in my own time. One went from not knowing how to build a landing page to hosting their first webinar. Others came on my podcast to share their story.",
+  "Every time, it was the same problem. Too much time spent turning a lead into a booked call, and a booked call into a paying client.",
+  "So I built a done-for-you system that does it for you. A lead comes in and becomes a client, and you don't have to lift a finger.",
+];
+
 export function OriginStory() {
   return (
-    <section className="relative bg-ink text-white py-24 sm:py-32 lg:py-40 overflow-hidden">
+    <section className="relative overflow-hidden bg-ink py-24 text-white sm:py-32 lg:py-40">
       <div
-        className="absolute -top-32 -right-20 w-[40rem] h-[40rem] rounded-full bg-navy/30 blur-3xl opacity-60"
+        className="absolute -right-20 -top-32 h-[40rem] w-[40rem] rounded-full bg-navy/30 opacity-60 blur-3xl"
         aria-hidden="true"
       />
 
       <Container size="wide" className="relative">
         <FadeInView>
-          <p className="text-xs uppercase tracking-label font-semibold text-amber mb-8">
-            The story
+          <p className="mb-8 text-xs font-semibold uppercase tracking-label text-amber">
+            Why coaches and consultants
           </p>
         </FadeInView>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <motion.p
-              className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[0.95] italic text-white text-balance"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span className="text-amber not-italic">“</span>I lost my nights and weekends.<span className="text-amber not-italic">”</span>
-            </motion.p>
-
             <motion.div
-              className="mt-10 space-y-6 text-lg sm:text-xl leading-relaxed text-white/80 max-w-2xl"
+              className="max-w-2xl space-y-6 text-lg leading-relaxed text-white/80 sm:text-xl"
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_ONCE}
@@ -44,32 +43,25 @@ export function OriginStory() {
                 visible: { transition: { staggerChildren: 0.14 } },
               }}
             >
-              <motion.p variants={fadeUp}>
-              When I started my first business, I was excited to deliver high quality work to my clients and help them grow their businesses. But I quickly realised that I was spending so much time on the admin that I was not able to focus on delivering that premium service I promised. 
-              </motion.p>
-              <motion.p variants={fadeUp}>
-              At some point I stopped and thought, why am I doing this? Why am I spending so much time on the admin when I could be doing something more valuable? Why am I not able to focus on delivering the premium service I promised?
-              </motion.p>
-              <motion.p variants={fadeUp}>
-              That question is what led to Clophy. Because when I looked around, I realised I was not the only one doing this. Most small business owners are running their companies the same way, buried in the repetitive stuff, doing manually what could easily be done automatically, and losing time and money because of it.
-              </motion.p>
-              <motion.p variants={fadeUp} className="text-white">
-              I decided to share these systems I built for myself with other entrepreneurs to help them avoid suffering the same fate I was.
-              </motion.p>
+              {PARAGRAPHS.map((paragraph, index) => (
+                <motion.p
+                  key={paragraph.slice(0, 40)}
+                  variants={fadeUp}
+                  className={index === PARAGRAPHS.length - 1 ? "text-white" : undefined}
+                >
+                  {paragraph}
+                </motion.p>
+              ))}
             </motion.div>
           </div>
 
           <div className="lg:col-span-5">
-            {/*
-              Founder photo: add a file at public/images/founder.jpg (or change src below).
-              Use a 4:5-oriented portrait; object-cover fills the frame inside the navy border.
-            */}
-            <ImageReveal className="rounded-3xl border-2 border-amber-500 aspect-[4/5] bg-navy/40">
+            <ImageReveal className="aspect-[4/5] rounded-3xl border-2 border-amber-500 bg-navy/40">
               <Image
                 src="/images/founder.jpg"
                 alt="Michaelangelo Agbodike, founder of Clophy"
                 fill
-                className="object-cover object-center rounded-3xl"
+                className="rounded-3xl object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 38vw"
                 priority={false}
               />

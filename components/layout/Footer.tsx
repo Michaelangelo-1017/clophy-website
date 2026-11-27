@@ -12,8 +12,8 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Logo variant="light" />
             <p className="mt-5 text-white/60 text-sm leading-relaxed max-w-xs">
-              Building automation systems and websites for small business
-              owners who are tired of manual work.
+              Done-for-you lead-to-call systems for high-ticket coaches and
+              consultants.
             </p>
           </div>
 

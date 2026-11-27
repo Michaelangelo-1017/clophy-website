@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, ClipboardList, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ClipboardList } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import {
@@ -11,26 +11,13 @@ import {
   VIEWPORT_ONCE,
 } from "@/lib/animations";
 
-const CARDS = [
-  {
-    title: "Operations Systems Assessment",
-    description:
-      "A free assessment call and written report mapping the operational bottlenecks costing you time or money.",
-    tone: "navy" as const,
-    icon: ClipboardList,
-    cta: "Explore the assessment",
-    href: "/services#operations-systems-assessment",
-  },
-  {
-    title: "CarePath360",
-    description:
-      "A compliance and onboarding platform for care providers with small admin teams — stay compliant without adding headcount.",
-    tone: "ink" as const,
-    icon: ShieldCheck,
-    cta: "Explore CarePath360",
-    href: "/services#carepath360",
-  },
-];
+const CARD = {
+  title: "Free Pipeline Assessment",
+  description:
+    "A 30 minute call and a full written Pipeline Report showing where your leads leak, what it costs you each month, and exactly what to build to fix it. Yours to keep, whether you work with me or not.",
+  cta: "Explore the assessment",
+  href: "/services#pipeline-assessment",
+};
 
 export function WhatWeDo() {
   return (
@@ -38,60 +25,44 @@ export function WhatWeDo() {
       <Container size="wide">
         <SectionTitle
           label="What we do"
-          heading="We build the systems that give you your time back."
+          heading="We build the systems that turn leads into booked calls."
         />
 
         <motion.div
-          className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8"
+          className="mt-16 max-w-3xl"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
         >
-          {CARDS.map((card) => {
-            const Icon = card.icon;
-            const isNavy = card.tone === "navy";
-            return (
-              <motion.div key={card.title} variants={cardSpringUp}>
-                <Link
-                  href={card.href}
-                  className={
-                    "group block relative overflow-hidden rounded-3xl p-8 sm:p-10 h-full transition-transform duration-300 hover:-translate-y-1 " +
-                    (isNavy
-                      ? "bg-navy text-white"
-                      : "bg-ink text-white border border-white/5")
-                  }
-                >
-                  <div className="flex items-start justify-between gap-6 mb-12">
-                    <div
-                      className={
-                        "inline-flex items-center justify-center h-14 w-14 rounded-2xl " +
-                        (isNavy ? "bg-amber text-ink" : "bg-white/5 text-amber")
-                      }
-                    >
-                      <Icon className="h-7 w-7" strokeWidth={1.6} />
-                    </div>
-                    <ArrowUpRight
-                      className="h-7 w-7 text-white/30 transition group-hover:text-amber group-hover:-translate-y-1 group-hover:translate-x-1"
-                      strokeWidth={1.5}
-                    />
-                  </div>
+          <motion.div variants={cardSpringUp}>
+            <Link
+              href={CARD.href}
+              className="group relative block h-full overflow-hidden rounded-3xl bg-navy p-8 text-white transition-transform duration-300 hover:-translate-y-1 sm:p-10"
+            >
+              <div className="mb-12 flex items-start justify-between gap-6">
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber text-ink">
+                  <ClipboardList className="h-7 w-7" strokeWidth={1.6} />
+                </div>
+                <ArrowUpRight
+                  className="h-7 w-7 text-white/30 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber"
+                  strokeWidth={1.5}
+                />
+              </div>
 
-                  <h3 className="font-display text-3xl sm:text-4xl leading-[1.05] text-balance">
-                    {card.title}
-                  </h3>
-                  <p className="mt-5 text-white/70 text-base sm:text-lg leading-relaxed max-w-md">
-                    {card.description}
-                  </p>
+              <h3 className="font-display text-3xl leading-[1.05] text-balance sm:text-4xl">
+                {CARD.title}
+              </h3>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+                {CARD.description}
+              </p>
 
-                  <div className="mt-10 inline-flex items-center gap-2 text-xs uppercase tracking-label font-semibold text-amber">
-                    {card.cta}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </div>
-                </Link>
-              </motion.div>
-            );
-          })}
+              <div className="mt-10 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-label text-amber">
+                {CARD.cta}
+                <ArrowUpRight className="h-4 w-4" />
+              </div>
+            </Link>
+          </motion.div>
         </motion.div>
       </Container>
     </section>

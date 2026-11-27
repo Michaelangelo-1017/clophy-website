@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { VIEWPORT_ONCE } from "@/lib/animations";
 
 const STATEMENTS = [
-  "Built by a small business owner, for small business owners.",
+  "Built for coaches and consultants selling high-ticket offers.",
   "Reliable and efficient, just like you.",
   "Relationships built on trust and transparency.",
 ];

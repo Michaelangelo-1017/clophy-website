@@ -22,15 +22,17 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.clophy.com"),
   title: {
-    default: "Clophy | Automation systems and websites",
+    default:
+      "Clophy | Lead-to-Call Systems for High-Ticket Coaches and Consultants",
     template: "%s | Clophy",
   },
   description:
-    "Clophy builds enquiry automation systems and websites for small business owners in the UK. Save time, stop missing leads, and focus on the work that matters.",
+    "Clophy builds done-for-you systems that turn applications into booked, qualified sales calls for coaches and consultants selling high-ticket offers. Start with a free pipeline assessment and report.",
   openGraph: {
-    title: "Clophy",
+    title:
+      "Clophy | Lead-to-Call Systems for High-Ticket Coaches and Consultants",
     description:
-      "Automation systems and websites for small business owners who are tired of manual work.",
+      "Clophy builds done-for-you systems that turn applications into booked, qualified sales calls for coaches and consultants selling high-ticket offers. Start with a free pipeline assessment and report.",
     url: "https://www.clophy.com",
     siteName: "Clophy",
     locale: "en_GB",
@@ -38,9 +40,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Clophy",
+    title:
+      "Clophy | Lead-to-Call Systems for High-Ticket Coaches and Consultants",
     description:
-      "Automation systems and websites for small business owners who are tired of manual work.",
+      "Clophy builds done-for-you systems that turn applications into booked, qualified sales calls for coaches and consultants selling high-ticket offers. Start with a free pipeline assessment and report.",
   },
   robots: {
     index: true,

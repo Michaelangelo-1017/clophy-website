@@ -23,7 +23,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
     bullets: [
       "Identity and contact data: name, email address, telephone number, business name, and any other details you choose to provide.",
-      "Enquiry and qualification data: information submitted via our contact form, Tally discovery-call qualification form, or communications by email, telephone, or WhatsApp.",
+      "Enquiry and qualification data: information submitted via our contact form, Tally Free Pipeline Assessment qualification form, or communications by email, telephone, or WhatsApp.",
       "Booking data: date, time, and related scheduling information when you book a call through Google Calendar or other scheduling tools we link to.",
       "Communication content: the substance of messages, call notes, and follow-up correspondence.",
       "Technical and usage data: IP address, browser type, device information, pages visited, referring URLs, and approximate location derived from IP, as collected by our hosting provider and embedded third-party tools.",
@@ -45,7 +45,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
     bullets: [
       "To respond to enquiries and provide requested information or services — performance of a contract or steps taken at your request prior to entering a contract (Article 6(1)(b)), and/or our legitimate interests in operating and growing the business (Article 6(1)(f)).",
-      "To qualify prospective clients for a discovery or assessment call and to schedule that call — Article 6(1)(b) and/or Article 6(1)(f).",
+      "To qualify prospective clients for a Free Pipeline Assessment and to schedule that call — Article 6(1)(b) and/or Article 6(1)(f).",
       "To administer, improve, and secure the Website — legitimate interests (Article 6(1)(f)).",
       "To comply with legal or regulatory obligations — legal obligation (Article 6(1)(c)).",
       "Where we send optional marketing communications, we will do so only with your consent where required (Article 6(1)(a)), or otherwise in accordance with applicable electronic marketing rules. You may withdraw consent at any time.",
@@ -66,7 +66,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "Email and telecommunications providers — for ordinary business communications.",
     ],
     closing:
-      "Some pages may also link to third-party services such as CarePath360 scheduling tools. Those services are governed by their own privacy notices. We encourage you to review the privacy policies of any third party before submitting information to them.",
+      "Some pages may also link to third-party scheduling or form tools. Those services are governed by their own privacy notices. We encourage you to review the privacy policies of any third party before submitting information to them.",
   },
   {
     heading: "International transfers",
@@ -142,7 +142,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: "About Clophy",
     paragraphs: [
-      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. We design and implement operations automation systems and related digital services for small businesses, and publish founder content under Built On Signal.",
+      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. We design and implement done-for-you lead-to-call systems for high-ticket coaches and consultants, and publish founder content under Built On Signal.",
       "Contact: michael@clophy.com.",
     ],
   },
@@ -171,7 +171,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     heading: "Enquiries, qualification, and bookings",
     paragraphs: [
       "You may contact us via the Website contact form, email, telephone, WhatsApp, or by completing our discovery-call qualification form (hosted by Tally). Submission of a form or booking request does not create a binding obligation on either party to enter into a paid engagement.",
-      "Discovery or assessment calls may be offered subject to qualification. We reserve the right to decline, reschedule, or cancel calls at our discretion. Booking tools (including Google Calendar) are provided by third parties and subject to their terms.",
+      "Free Pipeline Assessments may be offered subject to qualification. We reserve the right to decline, reschedule, or cancel calls at our discretion. Booking tools (including Google Calendar) are provided by third parties and subject to their terms.",
     ],
   },
   {
@@ -184,7 +184,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: "Third-party services and links",
     paragraphs: [
-      "The Website may embed or link to third-party services, including Tally, Google Calendar, YouTube, LinkedIn, WhatsApp, and partner scheduling tools (such as CarePath360). We do not control those services and are not responsible for their content, availability, security, or practices.",
+      "The Website may embed or link to third-party services, including Tally, Google Calendar, YouTube, LinkedIn, and WhatsApp. We do not control those services and are not responsible for their content, availability, security, or practices.",
       "Your use of third-party services is at your own risk and subject to those parties’ terms and privacy policies.",
     ],
   },

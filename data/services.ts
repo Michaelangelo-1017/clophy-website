@@ -1,7 +1,7 @@
 /**
  * Services page content.
  *
- * To update the assessment / discovery-call form:
+ * To update the assessment form:
  *   - Edit TALLY_FORM_ID (used by /book embed and external links).
  */
 
@@ -15,24 +15,50 @@ export type ServiceCard = {
   description: string;
 };
 
-export const OPERATIONS_SYSTEM_EXAMPLES: ServiceCard[] = [
+export const PIPELINE_REPORT_ITEMS: string[] = [
+  "Your current lead journey, mapped step by step",
+  "Where leads leak and the estimated monthly cost",
+  "The fixes ranked by impact",
+  "The recommended system, tools and build plan",
+  "Timeline and investment to build it",
+];
+
+export const LEAD_TO_CALL_SYSTEM: ServiceCard[] = [
   {
     step: "01",
-    title: "Missed Call & Enquiry Capture",
+    title: "Application and Qualification",
     description:
-      "Every missed call is a lead your competitor picks up first. This system catches missed calls and website enquiries, replies instantly, and logs the lead automatically.",
+      "Applications scored against your criteria so you only speak to the right people.",
   },
   {
     step: "02",
-    title: "Quote Follow Up Automation",
+    title: "Instant Response and Booking",
     description:
-      "A quote sent and forgotten is a booking lost. This system chases unanswered quotes on a set schedule, until the customer books or says no.",
+      "Every applicant gets an immediate reply and a booking link.",
   },
   {
     step: "03",
-    title: "Job Complete Review Request",
+    title: "Reminders and No-Show Recovery",
     description:
-      "Happy customers rarely leave a review unless asked at the right moment. This system requests a Google review automatically once a job is marked complete.",
+      "Sequences that cut no-shows and re-book the ones that slip.",
+  },
+  {
+    step: "04",
+    title: "CRM Sync and Pipeline Tracking",
+    description:
+      "Every lead and call logged automatically in your CRM.",
+  },
+  {
+    step: "05",
+    title: "Follow-Up for Undecided Prospects",
+    description:
+      "Unsold prospects are followed up on a schedule until they buy or decline.",
+  },
+  {
+    step: "06",
+    title: "Weekly Reporting",
+    description:
+      "A simple weekly view of applications, calls, show rate and closes.",
   },
 ];
 
@@ -41,29 +67,25 @@ export const HOW_YOU_GET_YOUR_SYSTEM: ServiceCard[] = [
     step: "01",
     title: "Apply",
     description:
-      "Fill in a short qualifying form so I understand your industry, team, and the result you are after.",
+      "Fill in a short form so I understand your offer, your lead flow and your sales process.",
   },
   {
     step: "02",
-    title: "Assessment Call & Report",
+    title: "Assessment and Report",
     description:
-      "A free 30 minute call to map your bottlenecks, followed by a full written report showing exactly what should be built.",
+      "A free 30 minute call, then your written Pipeline Report within 3 working days, walked through on a follow-up call.",
   },
   {
     step: "03",
-    title: "Build & Install",
+    title: "Build and Install",
     description:
-      "Once we agree scope, your system is built, tested, and installed in 7 to 14 working days, with full documentation and a video walkthrough.",
+      "If you want it built, your system is built, tested and installed in 2 to 4 weeks, with documentation and a video walkthrough.",
   },
 ];
 
-export const CAREPATH360 = {
-  oneLiner:
-    "A compliance and onboarding platform built for care providers with small admin teams.",
-  description:
-    "CarePath360 acts as a dedicated staff compliance officer. It keeps staff documents compliant and up to date automatically, gives employees direct access to their own compliance documents so they can manage their own compliance, and simplifies onboarding for new starters in the CarePath360 network.",
-  audience:
-    "Built for UK care providers with small admin teams who need a reliable way to stay compliant without adding headcount.",
-  pricingLabel: "Custom pricing",
-  pricingNote: "Book a call to discuss what fits your organisation.",
-};
+export const WHO_I_WORK_WITH_ITEMS: string[] = [
+  "You sell a high-ticket offer, typically £3k or more.",
+  "You close clients on sales calls, yourself or with a closer.",
+  "You already get consistent applications or enquiries.",
+  "You're based in the UK or US.",
+];

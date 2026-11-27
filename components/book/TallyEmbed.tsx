@@ -24,7 +24,7 @@ const TALLY_WIDGET_SRC = "https://tally.so/widgets/embed.js";
  */
 export function TallyEmbed({
   className,
-  title = "Qualify for a discovery call",
+  title = "Apply for Your Free Pipeline Assessment",
 }: TallyEmbedProps) {
   useEffect(() => {
     const load = () => {

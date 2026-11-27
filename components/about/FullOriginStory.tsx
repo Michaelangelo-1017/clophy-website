@@ -1,44 +1,43 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { FadeInView } from "@/components/shared/FadeInView";
-import { YoutubeIcon, LinkedinIcon } from "@/components/shared/BrandIcons";
+import { CTAButton } from "@/components/shared/CTAButton";
+import { BOOK_LINK } from "@/data/navigation";
 import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
-import { CONTACT_DETAILS } from "@/data/navigation";
+
+const PARAGRAPHS = [
+  "Coaches and consultants are some of the hardest working people in the world, and they actively help other people grow.",
+  "I'm the community manager of School of Hard Knocks, one of the largest communities of entrepreneurs in the world. I lead over 5,000 entrepreneurs from different backgrounds and cultures, and I've spoken with thousands of them.",
+  "A lot of them were coaches, and almost all of them were stuck on the same thing. They wanted to turn leads into booked calls, and booked calls into revenue. But the day-to-day work behind it was so tedious and manual that it ate their week.",
+  "So I started helping some of them in my own time. One went from not knowing how to create a landing page to hosting their first webinar. Plenty of others came on my podcast to share their story, so the next person could learn from it.",
+  "The pattern never changed. They were spending way too much time turning a lead into a client.",
+  "So I built a done-for-you system that automates your pipeline. A lead comes in, gets booked, gets followed up, and becomes a client, without you lifting a finger.",
+  "If that's the problem you're dealing with, let's look at your pipeline together. The assessment is free.",
+];
 
 export function FullOriginStory() {
   return (
-    <section className="relative bg-ink text-white py-24 sm:py-32 lg:py-40 overflow-hidden">
+    <section className="relative overflow-hidden bg-ink py-24 text-white sm:py-32 lg:py-40">
       <div
-        className="absolute -top-32 -left-20 w-[36rem] h-[36rem] rounded-full bg-navy/40 blur-3xl opacity-60"
+        className="absolute -left-20 -top-32 h-[36rem] w-[36rem] rounded-full bg-navy/40 opacity-60 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-40 -right-20 w-[36rem] h-[36rem] rounded-full bg-amber/10 blur-3xl"
+        className="absolute -bottom-40 -right-20 h-[36rem] w-[36rem] rounded-full bg-amber/10 blur-3xl"
         aria-hidden="true"
       />
 
       <Container size="wide" className="relative">
         <FadeInView>
-          <p className="text-xs uppercase tracking-label font-semibold text-amber mb-8">
-            The story
+          <p className="mb-8 text-xs font-semibold uppercase tracking-label text-amber">
+            Why coaches and consultants
           </p>
         </FadeInView>
 
-        <motion.p
-          className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[0.95] italic text-white text-balance max-w-4xl"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="text-amber not-italic">“</span>I lost my nights and weekends.<span className="text-amber not-italic">”</span>
-        </motion.p>
-
         <motion.div
-          className="mt-12 max-w-3xl space-y-7 text-lg sm:text-xl leading-relaxed text-white/80"
+          className="mt-4 max-w-3xl space-y-7 text-lg leading-relaxed text-white/80 sm:text-xl"
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
@@ -47,49 +46,25 @@ export function FullOriginStory() {
             visible: { transition: { staggerChildren: 0.12 } },
           }}
         >
-          <motion.p variants={fadeUp}>
-              When I started my first business, I was excited to deliver high quality work to my clients and help them grow their businesses. But I quickly realised that I was spending so much time on the admin that I was not able to focus on delivering that premium service I promised. 
-              </motion.p>
-              <motion.p variants={fadeUp}>
-              At some point I stopped and thought, why am I doing this? Why am I spending so much time on the admin when I could be doing something more valuable? Why am I not able to focus on delivering the premium service I promised?
-              </motion.p>
-              <motion.p variants={fadeUp}>
-              That question is what led to Clophy. Because when I looked around, I realised I was not the only one doing this. Most small business owners are running their companies the same way, buried in the repetitive stuff, doing manually what could easily be done automatically, and losing time and money because of it.
-              </motion.p>
-              <motion.p variants={fadeUp} className="text-white">
-              I decided to share these systems I built for myself with other entrepreneurs to help them avoid suffering the same fate I was.
-              </motion.p>
+          {PARAGRAPHS.map((paragraph, index) => (
+            <motion.p
+              key={paragraph.slice(0, 40)}
+              variants={fadeUp}
+              className={
+                index === PARAGRAPHS.length - 1 || index === PARAGRAPHS.length - 2
+                  ? "text-white"
+                  : undefined
+              }
+            >
+              {paragraph}
+            </motion.p>
+          ))}
         </motion.div>
 
-        <FadeInView className="mt-12 flex flex-col sm:flex-row gap-3">
-          <a
-            href={CONTACT_DETAILS.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center justify-between gap-4 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-2xl px-6 py-4 transition"
-          >
-            <span className="flex items-center gap-3">
-              <YoutubeIcon className="h-5 w-5 text-amber" />
-              <span className="text-xs uppercase tracking-label font-semibold">
-                Follow on YouTube
-              </span>
-            </span>
-            <ArrowUpRight className="h-4 w-4 text-white/40 group-hover:text-white transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href={CONTACT_DETAILS.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center justify-between gap-4 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-2xl px-6 py-4 transition"
-          >
-            <span className="flex items-center gap-3">
-              <LinkedinIcon className="h-5 w-5 text-amber" />
-              <span className="text-xs uppercase tracking-label font-semibold">
-                Follow on LinkedIn
-              </span>
-            </span>
-            <ArrowUpRight className="h-4 w-4 text-white/40 group-hover:text-white transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+        <FadeInView className="mt-12">
+          <CTAButton href={BOOK_LINK.href} variant="amber" size="lg" withArrow>
+            Apply for Your Free Pipeline Assessment
+          </CTAButton>
         </FadeInView>
       </Container>
     </section>

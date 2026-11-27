@@ -1,23 +1,30 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { WhatWeDo } from "@/components/home/WhatWeDo";
-import { OriginStory } from "@/components/home/OriginStory";
-import { SocialProofStrip } from "@/components/home/SocialProofStrip";
-import { MilestonesTeaser } from "@/components/home/MilestonesTeaser";
 import { Testimonials } from "@/components/home/Testimonials";
+import { WhatWeDo } from "@/components/home/WhatWeDo";
+import { WhoIWorkWith } from "@/components/home/WhoIWorkWith";
+import { OriginStory } from "@/components/home/OriginStory";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
+const META_DESCRIPTION =
+  "Clophy builds done-for-you systems that turn applications into booked, qualified sales calls for coaches and consultants selling high-ticket offers. Start with a free pipeline assessment and report.";
+
 export const metadata: Metadata = {
-  title: "Home",
-  description:
-    "Clophy builds enquiry automation systems and websites for small business owners in the UK. Save time, stop missing leads, and focus on the work that matters.",
+  title: {
+    absolute: "Clophy | Lead-to-Call Systems for High-Ticket Coaches and Consultants",
+  },
+  description: META_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Clophy",
-    description:
-      "Automation systems and websites for small business owners who are tired of manual work.",
+    title: "Clophy | Lead-to-Call Systems for High-Ticket Coaches and Consultants",
+    description: META_DESCRIPTION,
     url: "/",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Clophy | Lead-to-Call Systems for High-Ticket Coaches and Consultants",
+    description: META_DESCRIPTION,
   },
 };
 
@@ -25,11 +32,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <WhatWeDo />
-      <OriginStory />
-      <SocialProofStrip />
-      <MilestonesTeaser />
       <Testimonials />
+      <WhatWeDo />
+      <WhoIWorkWith tone="dark" />
+      <OriginStory />
       <FinalCTA />
     </>
   );

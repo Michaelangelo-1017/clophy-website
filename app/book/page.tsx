@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import { BookPageContent } from "@/components/book/BookPageContent";
 
 export const metadata: Metadata = {
-  title: "Book",
+  title: "Free Pipeline Assessment",
   description:
-    "Qualify for a free discovery call with Clophy. Complete the short form, then book a time that works for you.",
+    "Apply for a free Pipeline Assessment with Clophy. Complete the short form, then book a time that works for you.",
   alternates: { canonical: "/book" },
   openGraph: {
-    title: "Qualify for a Discovery Call | Clophy",
+    title: "Apply for Your Free Pipeline Assessment | Clophy",
     description:
-      "Complete the short form to qualify, then pick a date and time for your discovery call.",
+      "Complete the short form to qualify, then pick a date and time for your Free Pipeline Assessment.",
     url: "/book",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qualify for a Discovery Call | Clophy",
+    title: "Apply for Your Free Pipeline Assessment | Clophy",
     description:
-      "Complete the short form to qualify, then pick a date and time for your discovery call.",
+      "Complete the short form to qualify, then pick a date and time for your Free Pipeline Assessment.",
   },
 };
 

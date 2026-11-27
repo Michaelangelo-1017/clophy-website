@@ -20,6 +20,6 @@ export const FOUNDER: FounderField[] = [
   },
   {
     label: "Passionate about",
-    value: "Automation, systems, singing, and helping small business owners grow their businesses.",
+    value: "Automation, systems, singing, and helping coaches and consultants turn leads into booked calls.",
   },
 ];

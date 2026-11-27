@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PhoneMissed, FileText, Receipt } from "lucide-react";
+import { ClipboardCheck, RefreshCw, UserRoundCheck } from "lucide-react";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { Container } from "@/components/shared/Container";
 import { WordStaggerHeading } from "@/components/shared/WordStaggerHeading";
@@ -9,20 +9,22 @@ import { BOOK_LINK } from "@/data/navigation";
 
 const VALUE_STACK = [
   {
-    icon: PhoneMissed,
-    label: "Missed Call & Enquiry Capture",
+    icon: ClipboardCheck,
+    label: "Qualified Applications",
     description:
-      "Never lose a lead to a competitor because you couldn't pick up.",
+      "Every application is scored against your criteria so your calendar fills with the right people.",
   },
   {
-    icon: FileText,
-    label: "Quote Follow Up Automation",
-    description: "Nothing goes cold because you forgot to chase it.",
+    icon: UserRoundCheck,
+    label: "No-Show Recovery",
+    description:
+      "Reminders and follow-ups that bring booked prospects back to the call.",
   },
   {
-    icon: Receipt,
-    label: "Review & Testimonial Reminders",
-    description: "Get reviews & testimonials without the awkward follow-up call.",
+    icon: RefreshCw,
+    label: "Follow-Up That Never Stops",
+    description:
+      "Unsold and undecided prospects are nurtured automatically until they buy or say no.",
   },
 ] as const;
 
@@ -40,15 +42,6 @@ export function Hero() {
         size="wide"
         className="relative z-10 pt-36 sm:pt-44 pb-24 sm:pb-32 lg:pt-56 lg:pb-40"
       >
-        <motion.p
-          className="text-xs uppercase tracking-label font-semibold text-amber mb-6"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-        >
-          Founding rate, first 5 clients only
-        </motion.p>
-
         <div className="relative">
           <div
             className="pointer-events-none absolute -left-[18%] -right-[10%] -top-[12%] -bottom-[38%] md:-bottom-[28%]"
@@ -59,28 +52,25 @@ export function Hero() {
             aria-hidden="true"
           />
           <WordStaggerHeading
-            text="Get 5-8 Hours a Week Back"
-            className="relative z-[1] text-white text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] max-w-5xl"
+            text="Stop Losing High-Ticket Leads Between the Application and the Call."
+            className="relative z-[1] max-w-5xl text-5xl text-white sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             as="h1"
           />
         </div>
 
-        {/* <motion.p
-          className="mt-8 max-w-2xl text-base sm:text-lg lg:text-xl text-white/95 leading-relaxed"
+        <motion.p
+          className="mt-8 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          The 16-Hour Recovery System automates the admin that eats trades and
-          contractor businesses alive: missed calls, unanswered quotes, and
-          invoice chasing. Built for you, installed and live in 7 to 14 working
-          days. You get a free written report before you commit to anything, so
-          you&apos;ll know exactly how many hours it could give back before you
-          spend a penny.
-        </motion.p> */}
+          Clophy builds done-for-you lead-to-call systems for coaches and
+          consultants selling £3k+ programmes. Applications scored, calls
+          booked, no-shows chased, every lead followed up.
+        </motion.p>
 
         <motion.ul
-          className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl"
+          className="mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
@@ -93,10 +83,10 @@ export function Hero() {
                   <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden />
                 </span>
                 <span>
-                  <span className="block text-xs uppercase tracking-label font-semibold text-amber">
+                  <span className="block text-xs font-semibold uppercase tracking-label text-amber">
                     {item.label}
                   </span>
-                  <span className="mt-2 block text-sm sm:text-base text-white/85 leading-relaxed">
+                  <span className="mt-2 block text-sm leading-relaxed text-white/85 sm:text-base">
                     {item.description}
                   </span>
                 </span>
@@ -106,13 +96,14 @@ export function Hero() {
         </motion.ul>
 
         <motion.p
-          className="mt-5 max-w-5xl text-xs sm:text-sm text-white leading-relaxed"
+          className="mt-5 max-w-5xl text-xs leading-relaxed text-white sm:text-sm"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <em className="font-semibold text-amber text-lg">Your Guarantee:</em> If we build it and you don&apos;t get the time back,
-          I&apos;ll keep refining it until it does, at NO EXTRA CHARGE.
+          <em className="text-lg font-semibold text-amber">Your Guarantee:</em>{" "}
+          If the system isn&apos;t live and working as scoped, I keep working at
+          no extra cost until it is.
         </motion.p>
 
         <motion.div
@@ -128,7 +119,7 @@ export function Hero() {
             withArrow
             className="shrink-0"
           >
-            Book Your Free Discovery Call
+            Apply for Your Free Pipeline Assessment
           </CTAButton>
           <CTAButton
             href="/services"

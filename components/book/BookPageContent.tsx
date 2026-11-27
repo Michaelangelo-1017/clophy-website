@@ -22,11 +22,11 @@ export function BookPageContent() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
         >
-          Discovery call
+          Free Pipeline Assessment
         </motion.p>
 
         <WordStaggerHeading
-          text="Qualify for a discovery call"
+          text="Apply for Your Free Pipeline Assessment"
           className="max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl xl:text-[5rem]"
           as="h1"
         />
@@ -42,7 +42,7 @@ export function BookPageContent() {
           }}
         >
           Fill in the short form below. If you qualify, you will be invited to
-          pick a date and time for your discovery call.
+          pick a date and time for your Free Pipeline Assessment.
         </motion.p>
 
         <motion.div
@@ -55,7 +55,7 @@ export function BookPageContent() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <TallyEmbed />
+          <TallyEmbed title="Apply for Your Free Pipeline Assessment" />
         </motion.div>
       </Container>
     </section>
