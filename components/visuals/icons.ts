@@ -1,0 +1,52 @@
+import {
+  BadgePoundSterling,
+  BarChart3,
+  BellRing,
+  BookOpen,
+  Boxes,
+  CalendarRange,
+  ClipboardCheck,
+  Database,
+  Droplets,
+  FileInput,
+  FileText,
+  Globe2,
+  ListOrdered,
+  Map,
+  Phone,
+  PhoneCall,
+  RefreshCw,
+  UserRoundCheck,
+  Video,
+  Workflow,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+
+export const VISUAL_ICONS: Record<string, LucideIcon> = {
+  BadgePoundSterling,
+  BarChart3,
+  BellRing,
+  BookOpen,
+  Boxes,
+  CalendarRange,
+  ClipboardCheck,
+  Database,
+  Droplets,
+  FileInput,
+  FileText,
+  Globe2,
+  ListOrdered,
+  Map,
+  Phone,
+  PhoneCall,
+  RefreshCw,
+  UserRoundCheck,
+  Video,
+  Workflow,
+  Zap,
+};
+
+export function getVisualIcon(name: string): LucideIcon {
+  return VISUAL_ICONS[name] ?? ClipboardCheck;
+}

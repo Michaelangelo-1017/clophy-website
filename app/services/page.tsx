@@ -29,7 +29,7 @@ export default function ServicesPage() {
   return (
     <>
       <ServicesHero />
-      <WhoIWorkWith tone="light" />
+      <WhoIWorkWith tone="dark" />
       <PipelineAssessment />
       <LeadToCallSystem />
       <FinalCTA />

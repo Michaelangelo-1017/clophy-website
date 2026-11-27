@@ -9,17 +9,13 @@ export function ServicesHero() {
     <section className="relative isolate overflow-hidden bg-ink text-white">
       <div className="absolute inset-0 hero-gradient" aria-hidden="true" />
       <div className="absolute inset-0 noise-overlay" aria-hidden="true" />
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/60"
-        aria-hidden="true"
-      />
 
       <Container
         size="wide"
-        className="relative z-10 pt-36 sm:pt-44 pb-24 sm:pb-32 lg:pt-52"
+        className="relative z-10 pb-20 pt-36 sm:pb-24 sm:pt-44 lg:pt-52"
       >
         <motion.p
-          className="text-xs uppercase tracking-label font-semibold text-amber mb-6"
+          className="mb-6 text-xs font-semibold uppercase tracking-label text-amber"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -29,18 +25,17 @@ export function ServicesHero() {
 
         <WordStaggerHeading
           text="The systems we build."
-          className="text-white text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] max-w-4xl"
+          className="max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl"
           as="h1"
         />
 
         <motion.p
-          className="mt-8 text-lg sm:text-xl text-white/75 max-w-xl"
-          initial={{ opacity: 0, y: 16 }}
+          className="mt-6 max-w-xl text-lg text-white/75"
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, delay: 0.85 }}
         >
-          One entry point. One goal. A pipeline that turns leads into booked,
-          qualified calls.
+          One entry point. Leads become booked, qualified calls.
         </motion.p>
       </Container>
     </section>

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { AboutHero } from "@/components/about/AboutHero";
 import { FounderProfile } from "@/components/about/FounderProfile";
-import { FullOriginStory } from "@/components/about/FullOriginStory";
-import { MilestonesTimeline } from "@/components/about/MilestonesTimeline";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { StoryBlock } from "@/components/visuals/StoryBlock";
+import { VisualTimeline } from "@/components/visuals/VisualTimeline";
+import {
+  STORY_FULL_ABOUT,
+  STORY_SHORT_ABOUT,
+} from "@/data/visuals";
 
 export const metadata: Metadata = {
   title: "About",
@@ -24,8 +28,12 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <FounderProfile />
-      <FullOriginStory />
-      <MilestonesTimeline />
+      <StoryBlock
+        shortLines={STORY_SHORT_ABOUT}
+        fullParagraphs={STORY_FULL_ABOUT}
+        showProof
+      />
+      <VisualTimeline />
       <FinalCTA />
     </>
   );

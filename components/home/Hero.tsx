@@ -1,132 +1,91 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ClipboardCheck, RefreshCw, UserRoundCheck } from "lucide-react";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { Container } from "@/components/shared/Container";
 import { WordStaggerHeading } from "@/components/shared/WordStaggerHeading";
+import { IconChip } from "@/components/visuals/IconCard";
+import { MiniPipeline } from "@/components/visuals/MiniPipeline";
+import { getVisualIcon } from "@/components/visuals/icons";
 import { BOOK_LINK } from "@/data/navigation";
-
-const VALUE_STACK = [
-  {
-    icon: ClipboardCheck,
-    label: "Qualified Applications",
-    description:
-      "Every application is scored against your criteria so your calendar fills with the right people.",
-  },
-  {
-    icon: UserRoundCheck,
-    label: "No-Show Recovery",
-    description:
-      "Reminders and follow-ups that bring booked prospects back to the call.",
-  },
-  {
-    icon: RefreshCw,
-    label: "Follow-Up That Never Stops",
-    description:
-      "Unsold and undecided prospects are nurtured automatically until they buy or say no.",
-  },
-] as const;
+import { HERO_CHIPS } from "@/data/visuals";
 
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-white">
       <div className="absolute inset-0 hero-gradient" aria-hidden="true" />
       <div className="absolute inset-0 noise-overlay" aria-hidden="true" />
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/60"
-        aria-hidden="true"
-      />
 
       <Container
         size="wide"
-        className="relative z-10 pt-36 sm:pt-44 pb-24 sm:pb-32 lg:pt-56 lg:pb-40"
+        className="relative z-10 pb-20 pt-36 sm:pb-28 sm:pt-44 lg:pb-32 lg:pt-52"
       >
-        <div className="relative">
-          <div
-            className="pointer-events-none absolute -left-[18%] -right-[10%] -top-[12%] -bottom-[38%] md:-bottom-[28%]"
-            style={{
-              background:
-                "radial-gradient(ellipse 82% 72% at 42% 38%, rgba(38, 62, 118, 0.28) 0%, rgba(17, 17, 17, 0) 68%)",
-            }}
-            aria-hidden="true"
-          />
-          <WordStaggerHeading
-            text="Stop Losing High-Ticket Leads Between the Application and the Call."
-            className="relative z-[1] max-w-5xl text-5xl text-white sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
-            as="h1"
-          />
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div>
+            <WordStaggerHeading
+              text="Stop Losing High-Ticket Leads Between the Application and the Call."
+              className="max-w-4xl text-4xl text-white sm:text-5xl lg:text-6xl xl:text-[4.25rem]"
+              as="h1"
+            />
+
+            <motion.p
+              className="mt-6 max-w-2xl text-base text-white/80 sm:text-lg"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 1.05 }}
+            >
+              Done-for-you lead-to-call systems for coaches selling £3k+ programmes.
+            </motion.p>
+
+            <motion.div
+              className="mt-6"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 1.15 }}
+            >
+              <MiniPipeline />
+            </motion.div>
+          </div>
+
+          <motion.div
+            className="grid gap-3"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.25 }}
+          >
+            {HERO_CHIPS.map((chip) => (
+              <IconChip
+                key={chip.id}
+                icon={getVisualIcon(chip.icon)}
+                title={chip.title}
+                line={chip.line}
+              />
+            ))}
+          </motion.div>
         </div>
 
-        <motion.p
-          className="mt-8 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl"
-          initial={{ opacity: 0, y: 16 }}
+        <motion.div
+          className="mt-8 inline-flex items-center rounded-full border border-amber/40 bg-amber/10 px-4 py-2 text-sm text-amber"
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, delay: 1.35 }}
         >
-          Clophy builds done-for-you lead-to-call systems for coaches and
-          consultants selling £3k+ programmes. Applications scored, calls
-          booked, no-shows chased, every lead followed up.
-        </motion.p>
-
-        <motion.ul
-          className="mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {VALUE_STACK.map((item) => {
-            const Icon = item.icon;
-            return (
-              <li key={item.label} className="flex items-start gap-4">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber text-ink">
-                  <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-xs font-semibold uppercase tracking-label text-amber">
-                    {item.label}
-                  </span>
-                  <span className="mt-2 block text-sm leading-relaxed text-white/85 sm:text-base">
-                    {item.description}
-                  </span>
-                </span>
-              </li>
-            );
-          })}
-        </motion.ul>
-
-        <motion.p
-          className="mt-5 max-w-5xl text-xs leading-relaxed text-white sm:text-sm"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <em className="text-lg font-semibold text-amber">Your Guarantee:</em>{" "}
-          If the system isn&apos;t live and working as scoped, I keep working at
-          no extra cost until it is.
-        </motion.p>
+          <span className="font-semibold">Your Guarantee:</span>
+          <span className="ml-2 text-white/80">
+            Live as scoped, or I keep working free.
+          </span>
+        </motion.div>
 
         <motion.div
-          className="mt-10 flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-4"
-          initial={{ opacity: 0, y: 16 }}
+          className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, delay: 1.45 }}
         >
-          <CTAButton
-            href={BOOK_LINK.href}
-            variant="amber"
-            size="lg"
-            withArrow
-            className="shrink-0"
-          >
+          <CTAButton href={BOOK_LINK.href} variant="amber" size="lg" withArrow>
             Apply for Your Free Pipeline Assessment
           </CTAButton>
-          <CTAButton
-            href="/services"
-            variant="secondary"
-            size="lg"
-            className="shrink-0"
-          >
+          <CTAButton href="/services" variant="secondary" size="lg">
             How It Works
           </CTAButton>
         </motion.div>
