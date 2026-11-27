@@ -18,7 +18,7 @@ What each route delivers:
 | **[AMPSAC](app/case-studies/ampsac/page.tsx)** (`/case-studies/ampsac`) | Website rebuild — detailed outcome paragraph plus onboarding placeholder. |
 | **[Contact](app/contact/page.tsx)** (`/contact`) | n8n-backed contact form + phone/email/WhatsApp + Google Calendar booking embed. |
 | **[Book](app/book/page.tsx)** (`/book`) | Full-height Google Calendar booking focused entirely on scheduling a free call. |
-| **[Content](app/content/page.tsx)** (`/content`) | Latest YouTube uploads grid (`@MichaelangeloBuilds`) and LinkedIn call-to-action section.
+| **[Built On Signal](app/built-on-signal/page.tsx)** (`/built-on-signal`) | Latest YouTube uploads grid (Built On Signal) and LinkedIn call-to-action section.
 
 Shared chrome (**Navbar**, **Footer**, session-aware loading splash, cross-route fades) wraps every page from [`app/layout.tsx`](app/layout.tsx).
 
@@ -35,7 +35,7 @@ Shared chrome (**Navbar**, **Footer**, session-aware loading splash, cross-route
 | **Framer Motion** | 12.38.x | Scroll-triggered animations (`whileInView`), springs, page transitions, SVG stroke draws. |
 | **shadcn/ui-style primitives** | n/a (hand-built) | Accessible UI atoms (`Button`, `Input`, `Textarea`, `Label`) built from Radix + `class-variance-authority`, mirroring shadcn conventions. |
 | **next/font** | built-in | Fraunces + Inter loaded from Google Fonts via [`app/layout.tsx`](app/layout.tsx). |
-| **YouTube Data API v3** | HTTP REST | [`lib/youtube.ts`](lib/youtube.ts) resolves `@MichaelangeloBuilds`, pulls six newest uploads (ISR cache ~6h). |
+| **YouTube Data API v3** | HTTP REST | [`lib/youtube.ts`](lib/youtube.ts) resolves Built On Signal by channel ID, pulls six newest long-form uploads (ISR cache ~6h). |
 | **n8n** | webhook | [`/api/contact`](app/api/contact/route.ts) validates and forwards contact payloads server-side. |
 | **Google Calendar** | hosted scheduler | Inline iframe embed via [`BookingEmbed`](components/contact/BookingEmbed.tsx). |
 | **Vercel** | platform | Recommended hosting & CI/CD for Next.js (Edge-friendly builds). |
@@ -69,7 +69,7 @@ Annotated tree (everything currently committed — create `public/` locally when
 │   ├── services/page.tsx       # `/services`
 │   ├── contact/page.tsx        # `/contact`
 │   ├── book/page.tsx           # `/book`
-│   ├── content/page.tsx        # `/content` — async server component pulling YouTube feed.
+│   ├── built-on-signal/page.tsx # `/built-on-signal` — async server component pulling YouTube feed.
 │   ├── case-studies/
 │   │   ├── page.tsx            # `/case-studies`
 │   │   ├── komiklean/page.tsx  # `/case-studies/komiklean`
@@ -161,9 +161,9 @@ Annotated tree (everything currently committed — create `public/` locally when
 - **Components:** [`BookPageContent`](components/book/BookPageContent.tsx) → [`BookingEmbed`](components/contact/BookingEmbed.tsx) (`variant="full"`).
 - **Data / APIs:** Pure embed — no server fetch.
 
-### Content — [`app/content/page.tsx`](app/content/page.tsx)
+### Built On Signal — [`app/built-on-signal/page.tsx`](app/built-on-signal/page.tsx)
 
-- **Route:** `/content`
+- **Route:** `/built-on-signal`
 - **Summary:** Public-build narrative hero, conditional YouTube masonry grid, LinkedIn promo panel, closing CTA band.
 - **Components:** [`ContentHero`](components/content/ContentHero.tsx), [`YouTubeFeed`](components/content/YouTubeFeed.tsx), [`VideoCard`](components/content/VideoCard.tsx), [`LinkedInSection`](components/content/LinkedInSection.tsx), [`FinalCTA`](components/home/FinalCTA.tsx).
 - **Data / APIs:** Async server invocation of [`fetchLatestVideos(6)`](lib/youtube.ts) guarded by `process.env.YOUTUBE_API_KEY`.
@@ -303,7 +303,7 @@ Edit [`data/testimonials.ts`](data/testimonials.ts):
 
 ### YouTube channel handle
 
-Change `CHANNEL_HANDLE` inside [`lib/youtube.ts`](lib/youtube.ts) (defaults to `MichaelangeloBuilds`). The API uses `forHandle` — **do not** prefix with `@` in code.
+Change `CHANNEL_ID` inside [`lib/youtube.ts`](lib/youtube.ts) (defaults to the Built On Signal channel ID).
 
 ---
 
@@ -311,7 +311,7 @@ Change `CHANNEL_HANDLE` inside [`lib/youtube.ts`](lib/youtube.ts) (defaults to `
 
 ### YouTube Data API v3
 
-- **Purpose:** Pull six newest public long-form uploads for `/founder-line`.
+- **Purpose:** Pull six newest public long-form uploads for `/built-on-signal`.
 - **Code:** [`lib/youtube.ts`](lib/youtube.ts).
 - **Environment variable:** `YOUTUBE_API_KEY` (**server-only — never prefix with `NEXT_PUBLIC_`**).
 - **Provisioning:** Google Cloud Console → enable **YouTube Data API v3** → Credentials → API key → restrict by HTTP referrer / IP in production.
@@ -426,7 +426,7 @@ SVG preferred for razor-sharp dark/light contexts.
 4. **Change Google Calendar booking URL:** Update the iframe `src` string inside [`components/contact/BookingEmbed.tsx`](components/contact/BookingEmbed.tsx) once — Contact + Book both inherit it.
 5. **Add a new marketing page:** Create `app/<slug>/page.tsx`, export `metadata`, compose sections, then append `{ label, href }` entries to `NAV_LINKS` / footer groups in [`data/navigation.ts`](data/navigation.ts).
 6. **Update phone/email/WA:** Edit [`CONTACT_DETAILS`](data/navigation.ts) — Navbar/footer/contact rails read from this single source.
-7. **Point YouTube at another channel:** Change `CHANNEL_HANDLE` in [`lib/youtube.ts`](lib/youtube.ts) (handle **without** `@`).
+7. **Point YouTube at another channel:** Change `CHANNEL_ID` in [`lib/youtube.ts`](lib/youtube.ts).
 
 ---
 

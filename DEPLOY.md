@@ -10,7 +10,7 @@ Before you begin, make sure **all** of the following are ready:
 
 1. **Vercel account** — Sign up at [https://vercel.com](https://vercel.com).
 2. **GitHub repository** containing this Next.js project — it must be connected to Vercel later (you can import directly from GitHub in the Vercel dashboard).
-3. **YouTube Data API v3 key** from Google Cloud Console (needed if you want the `/content` feed to show real videos in production).
+3. **YouTube Data API v3 key** from Google Cloud Console (needed if you want the `/built-on-signal` feed to show real videos in production).
 4. **n8n contact webhook URL** (needed so the `/contact` form can deliver messages — set as server-only `N8N_CONTACT_WEBHOOK_URL` in Vercel).
 5. **DNS access** for **clophy.com** at your registrar (Cloudflare, Namecheap, GoDaddy, etc.) — you must be able to edit **A** and **CNAME** records.
 6. **Node.js 18 or newer** installed on your computer so you can run `npm install`, `npm run build`, and catch errors locally before pushing.
@@ -101,7 +101,7 @@ Optional but recommended:
 5. **Do not** override `npm install` unless you know you need a different package manager.
 6. Click **Deploy** and wait for the first preview deployment to finish.
 
-> First deploy might succeed **without** environment variables, but `/content` will show the fallback message until you add `YOUTUBE_API_KEY` in Step 4.
+> First deploy might succeed **without** environment variables, but `/built-on-signal` will show the fallback message until you add `YOUTUBE_API_KEY` in Step 4.
 
 ---
 
@@ -154,7 +154,7 @@ Verify **each** item after DNS resolves:
 
 1. **Homepage loads** at `https://www.clophy.com/` without console errors (open DevTools → Console).
 2. **Google Calendar** renders inside `/contact` and `/book` — you should see time-slot UI, not a blank iframe.
-3. **YouTube grid** on `/content` shows six videos **when `YOUTUBE_API_KEY` is set** in Vercel and redeployed.
+3. **YouTube grid** on `/built-on-signal` shows six videos **when `YOUTUBE_API_KEY` is set** in Vercel and redeployed.
 4. **Contact form** submits successfully **after** `N8N_CONTACT_WEBHOOK_URL` is set in Vercel and redeployed — confirm your n8n workflow receives the payload.
 5. Click **every navigation link** on desktop and repeat on a phone-width viewport (hamburger drawer opens, closes, links route correctly).
 6. **Animations** — route transitions + scroll reveals should feel identical to local production (`npm run start`).
@@ -220,7 +220,7 @@ Before publicly promoting the site, walk through this checklist:
 
 1. Verify API key restrictions allow Vercel egress IPs **or** temporarily loosen restrictions to diagnose.
 2. Confirm **YouTube Data API v3** is enabled for the GCP project tied to that key.
-3. Open `/founder-line` — if the key/lookup fails, the page shows the videos fallback message instead of the grid.
+3. Open `/built-on-signal` — if the key/lookup fails, the page shows the videos fallback message instead of the grid.
 
 ### Contact form never delivers
 

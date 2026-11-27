@@ -8,13 +8,16 @@ export const NAV_LINKS: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "Founder Line", href: "/founder-line" },
+  { label: "Built On Signal", href: "/built-on-signal" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const BOOK_LINK = { label: "Book a Call", href: "/book" };
 
-export const FOUNDER_LINE_LINK = { label: "Become a guest", href: "https://calendar.app.google/wCE65G1983abGV2K9" };
+export const BUILT_ON_SIGNAL_LINK = {
+  label: "Become a guest",
+  href: "https://calendar.app.google/wCE65G1983abGV2K9",
+};
 
 export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
   {
@@ -37,15 +40,15 @@ export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
     ],
   },
   {
-    heading: "Founder Line",
+    heading: "Built On Signal",
     links: [
       {
-        label: "Founder Line",
-        href: "/founder-line",
+        label: "Built On Signal",
+        href: "/built-on-signal",
       },
       {
         label: "YouTube channel",
-        href: "https://www.youtube.com/@thefounderline",
+        href: "https://www.youtube.com/channel/UC1q-aXjgRsFVdUiMk4USb9w",
       },
       {
         label: "LinkedIn profile",
@@ -61,6 +64,6 @@ export const CONTACT_DETAILS = {
   email: "michael@clophy.com",
   whatsapp: "https://wa.me/447448022179",
   googleCalendar: "https://calendar.app.google/ADr4Swhy5GZa7UV67",
-  youtube: "https://www.youtube.com/@thefounderline",
+  youtube: "https://www.youtube.com/channel/UC1q-aXjgRsFVdUiMk4USb9w",
   linkedin: "https://www.linkedin.com/in/michaelangelo-agbodike-a91466263",
 };

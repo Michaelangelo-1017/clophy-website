@@ -13,7 +13,12 @@ const nextConfig = {
     return [
       {
         source: "/content",
-        destination: "/founder-line",
+        destination: "/built-on-signal",
+        permanent: true,
+      },
+      {
+        source: "/founder-line",
+        destination: "/built-on-signal",
         permanent: true,
       },
     ];

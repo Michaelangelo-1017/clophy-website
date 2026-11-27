@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
 import { WordStaggerHeading } from "@/components/shared/WordStaggerHeading";
 import { CTAButton } from "../shared/CTAButton";
-import { CONTACT_DETAILS, FOUNDER_LINE_LINK } from "@/data/navigation";
+import { BUILT_ON_SIGNAL_LINK, CONTACT_DETAILS } from "@/data/navigation";
 
 export function ContentHero() {
   return (
@@ -26,7 +26,7 @@ export function ContentHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          Founder Line
+          Built On Signal
         </motion.p>
 
         <WordStaggerHeading
@@ -54,13 +54,13 @@ export function ContentHero() {
           transition={{ duration: 0.7, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
         >
         <CTAButton
-            href={FOUNDER_LINE_LINK.href}
+            href={BUILT_ON_SIGNAL_LINK.href}
             variant="amber"
             size="lg"
             withArrow
             className="shrink-0"
           >
-            {FOUNDER_LINE_LINK.label}
+            {BUILT_ON_SIGNAL_LINK.label}
         </CTAButton>
         <CTAButton
             href={CONTACT_DETAILS.youtube}

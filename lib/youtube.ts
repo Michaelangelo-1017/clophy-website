@@ -1,9 +1,8 @@
 /**
  * YouTube Data API v3 helper.
  *
- * Resolves the @thefounderline channel via the `forHandle` lookup,
- * grabs the uploads playlist, filters out Shorts by duration, and
- * returns the latest long-form videos.
+ * Resolves the Built On Signal channel by ID, grabs the uploads playlist,
+ * filters out Shorts by duration, and returns the latest long-form videos.
  *
  * Used server-side only — keep YOUTUBE_API_KEY out of client bundles.
  */
@@ -17,7 +16,7 @@ export type YouTubeVideo = {
   url: string;
 };
 
-const CHANNEL_HANDLE = "thefounderline";
+const CHANNEL_ID = "UC1q-aXjgRsFVdUiMk4USb9w";
 const REVALIDATE_SECONDS = 60 * 60 * 6; // 6 hours
 
 /**
@@ -34,7 +33,7 @@ async function resolveUploadsPlaylistId(
 ): Promise<string | null> {
   const url = new URL("https://www.googleapis.com/youtube/v3/channels");
   url.searchParams.set("part", "contentDetails");
-  url.searchParams.set("forHandle", CHANNEL_HANDLE);
+  url.searchParams.set("id", CHANNEL_ID);
   url.searchParams.set("key", apiKey);
 
   const res = await fetch(url.toString(), {

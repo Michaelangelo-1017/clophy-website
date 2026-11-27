@@ -12,7 +12,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "Who we are",
     paragraphs: [
-      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. We provide operations automation systems, related digital services, and publicly documented founder content under the Founder Line brand.",
+      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. We provide operations automation systems, related digital services, and publicly documented founder content under the Built On Signal brand.",
       "Contact for privacy matters: michael@clophy.com.",
     ],
   },
@@ -27,7 +27,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "Booking data: date, time, and related scheduling information when you book a call through Google Calendar or other scheduling tools we link to.",
       "Communication content: the substance of messages, call notes, and follow-up correspondence.",
       "Technical and usage data: IP address, browser type, device information, pages visited, referring URLs, and approximate location derived from IP, as collected by our hosting provider and embedded third-party tools.",
-      "Public social data: information you make publicly available on platforms you choose to engage with in connection with Founder Line (for example YouTube or LinkedIn), where relevant to displaying or linking to that content.",
+      "Public social data: information you make publicly available on platforms you choose to engage with in connection with Built On Signal (for example YouTube or LinkedIn), where relevant to displaying or linking to that content.",
     ],
   },
   {
@@ -61,7 +61,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "n8n — automation workflow that receives contact-form submissions from our server.",
       "Tally — discovery-call qualification form embedded on the Website.",
       "Google — Google Calendar appointment scheduling linked after qualification or from certain pages.",
-      "YouTube (Google) — retrieval and display of public video metadata on the Founder Line page; watching videos on YouTube is subject to Google’s terms and privacy policy.",
+      "YouTube (Google) — retrieval and display of public video metadata on the Built On Signal page; watching videos on YouTube is subject to Google’s terms and privacy policy.",
       "WhatsApp / Meta — if you contact us via WhatsApp.",
       "Email and telecommunications providers — for ordinary business communications.",
     ],
@@ -142,7 +142,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: "About Clophy",
     paragraphs: [
-      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. We design and implement operations automation systems and related digital services for small businesses, and publish founder content under Founder Line.",
+      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. We design and implement operations automation systems and related digital services for small businesses, and publish founder content under Built On Signal.",
       "Contact: michael@clophy.com.",
     ],
   },
@@ -163,7 +163,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: "Website content",
     paragraphs: [
-      "Content on the Website, including case studies, descriptions of systems, timelines, and Founder Line materials, is provided for general informational purposes. It does not constitute legal, financial, tax, or professional advice, and should not be relied upon as a guarantee of particular results.",
+      "Content on the Website, including case studies, descriptions of systems, timelines, and Built On Signal materials, is provided for general informational purposes. It does not constitute legal, financial, tax, or professional advice, and should not be relied upon as a guarantee of particular results.",
       "Case studies describe outcomes for specific clients in their particular circumstances. Past results do not guarantee future performance for your business.",
     ],
   },
