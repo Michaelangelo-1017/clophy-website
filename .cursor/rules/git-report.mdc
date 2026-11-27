@@ -1,0 +1,32 @@
+---
+description: End every response that changes files with a Git report
+alwaysApply: true
+---
+
+# Git report
+
+At the end of EVERY response, add a section headed "Git report".
+
+## If you changed, created or deleted any files that need to go live
+1. Run `git status` yourself first to confirm what actually changed.
+2. List each changed file with a one-line reason.
+3. Give me the exact terminal commands to make it live, in one copy-paste block, in this order:
+   - `git add` with the specific file paths (never `git add .` or `git add -A`)
+   - `git commit -m "<short message in plain English, present tense, under 60 characters>"`
+   - `git push`
+4. Under the block, say what happens after pushing (e.g. "Vercel will redeploy automatically in about a minute").
+5. If anything needs doing OUTSIDE Git for the change to work live, list it as "Also do this", for example:
+   - new or changed environment variables to add in Vercel (name only, never the value)
+   - SQL migrations to run in Supabase
+   - Stripe dashboard or webhook changes
+   - DNS or third-party settings
+
+## If nothing changed that needs to go live
+Write only: "Git report: nothing to report."
+This includes responses where you only answered a question, explained something, or changed files that are gitignored.
+
+## Safety rules
+- Never include .env, .env.local or any file containing secrets, keys or passwords in `git add`. If one shows as changed, warn me instead.
+- If I'm not on the main branch, say which branch I'm on and give the push command for that branch.
+- If there are unrelated uncommitted changes that you didn't make, list them separately and leave them out of the commands, so I can decide.
+- Do not run `git commit` or `git push` yourself. Only give me the commands.
