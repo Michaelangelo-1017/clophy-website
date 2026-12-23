@@ -1,7 +1,9 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { ClosingCard } from "@/components/home/ClosingCard";
 import { Placeholder } from "@/components/shared/Placeholder";
 import { pageMetadata } from "@/lib/metadata";
+import { PODCAST_APPS } from "@/lib/podcast-apps";
 import { isTodo, podcastLabel, siteConfig } from "@/lib/site-config";
 import { fetchLatestVideos } from "@/lib/youtube";
 
@@ -11,12 +13,6 @@ export const metadata = pageMetadata({
     "Honest conversations with founders, coaches and builders on staying focused and disciplined. Listen on Spotify, Apple Podcasts or YouTube.",
   path: "/podcast",
 });
-
-const PLATFORMS = [
-  { key: "spotify", label: "Spotify" },
-  { key: "apple", label: "Apple Podcasts" },
-  { key: "youtube", label: "YouTube" },
-] as const;
 
 const EPISODE_COUNT = 6;
 
@@ -60,7 +56,7 @@ export default async function PodcastPage() {
             focused.
           </p>
           <div className="btns">
-            {PLATFORMS.map(({ key, label }) => {
+            {PODCAST_APPS.map(({ key, label, color, ink, path }) => {
               const href = podcastLinks[key];
               return isTodo(href) ? (
                 <span className="pill off" key={key}>
@@ -68,12 +64,16 @@ export default async function PodcastPage() {
                 </span>
               ) : (
                 <a
-                  className="pill"
+                  className="pill app"
                   key={key}
                   href={href}
+                  style={{ "--app": color, "--ink": ink } as CSSProperties}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={path} />
+                  </svg>
                   {label}
                 </a>
               );

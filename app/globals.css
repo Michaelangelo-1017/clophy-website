@@ -1708,3 +1708,62 @@ a.case:hover .go {
     grid-template-columns: 1fr;
   }
 }
+/* Menu bar button: turns white with a pulsing gold ring on hover. */
+nav .pill {
+  box-shadow: 0 0 0 2px var(--gold);
+  transition: background 0.25s;
+}
+nav .pill:focus-visible {
+  background: #fff;
+}
+/* Podcast app buttons, in each app's own colour. */
+.pill.app {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  font-size: 15px;
+  background: var(--app);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--app);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.pill.app svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: fill 0.25s;
+}
+/* Only where there is a real pointer, so it never sticks after a tap. */
+@media (hover: hover) {
+  nav .pill:hover {
+    background: #fff;
+    animation: ring-pulse 1.4s ease-out infinite;
+  }
+  .pill.app:hover {
+    background: #fff;
+    color: var(--text);
+  }
+  .pill.app:hover svg {
+    fill: var(--app);
+  }
+}
+@keyframes ring-pulse {
+  from {
+    box-shadow:
+      0 0 0 2px var(--gold),
+      0 0 0 2px rgba(227, 179, 90, 0.6);
+  }
+  to {
+    box-shadow:
+      0 0 0 2px var(--gold),
+      0 0 0 13px rgba(227, 179, 90, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav .pill:hover {
+    animation: none;
+  }
+}
