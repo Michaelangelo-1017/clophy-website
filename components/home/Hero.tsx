@@ -1,14 +1,9 @@
-import { Bodoni_Moda } from "next/font/google";
 import Link from "next/link";
 import { HeroPhoto } from "@/components/home/HeroPhoto";
+import { Swash } from "@/components/shared/Swash";
 import { TickRing } from "@/components/shared/TickRing";
+import { headline } from "@/lib/fonts";
 import { isTodo, podcastLabel, siteConfig } from "@/lib/site-config";
-
-const headline = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: "500",
-  style: ["normal", "italic"],
-});
 
 export function Hero() {
   const { communityName, podcastCover, productName, siteName } = siteConfig;
@@ -20,12 +15,7 @@ export function Hero() {
         <h1 className={headline.className}>
           Busy isn&apos;t
           <br />
-          <span>
-            productive.
-            <svg viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 15C48 3 98 1 152 9S262 21 318 4C268 25 206 22 150 14S50 8 2 15Z" />
-            </svg>
-          </span>
+          <Swash>productive.</Swash>
         </h1>
         <div className="dialwrap">
           <Link className="dial" href="/podcast">
@@ -43,8 +33,8 @@ export function Hero() {
           </Link>
         </div>
         <p className="lead">
-          I learned that the hard way. Now I host {podcastLabel}, manage{" "}
-          {community} and I&apos;m building {product}, to help ambitious people
+          I learned that the hard way. Now I host {podcastLabel}, I&apos;m
+          building {product} and I manage {community}, to help ambitious people
           focus on the one thing that matters.
         </p>
       </div>

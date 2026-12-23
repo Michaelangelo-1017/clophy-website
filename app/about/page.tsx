@@ -2,12 +2,14 @@ import Link from "next/link";
 import { ClosingCard } from "@/components/home/ClosingCard";
 import { Placeholder } from "@/components/shared/Placeholder";
 import { Portrait } from "@/components/shared/Portrait";
+import { Swash } from "@/components/shared/Swash";
+import { headline } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/metadata";
 import { isTodo, podcastLabel, siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: `About ${siteConfig.siteName}, podcast host, community manager and SaaS founder based in ${siteConfig.location}.`,
+  description: `About ${siteConfig.siteName}, podcast host, SaaS founder and community manager based in ${siteConfig.location}.`,
   path: "/about",
 });
 
@@ -22,15 +24,15 @@ const STORY = [
 ];
 
 export default function AboutPage() {
-  const { communityName, communityMembers } = siteConfig;
+  const { communityName, communityMembers, communityLink } = siteConfig;
   return (
     <>
-      <header className="cell page-head">
-        <h1>
-          About <span className="hl">me.</span>
+      <header className="cell page-head about-head">
+        <h1 className={headline.className}>
+          About <Swash>me.</Swash>
         </h1>
         <p>
-          I&apos;m a podcast host, community manager and SaaS founder. I help
+          I&apos;m a podcast host, SaaS founder and community manager. I help
           ambitious people stay focused and disciplined.
         </p>
       </header>
@@ -63,6 +65,17 @@ export default function AboutPage() {
               `${communityMembers.toLocaleString("en-GB")}+ members so far.`
             )}
           </p>
+          {isTodo(communityLink) ? null : (
+            <a
+              className="pill"
+              href={communityLink}
+              target="_blank"
+              rel="noopener"
+            >
+              Join the community
+              <span className="sr">(opens in a new tab)</span>
+            </a>
+          )}
         </div>
         <div>
           <span className="tag">The podcast</span>

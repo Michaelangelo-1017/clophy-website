@@ -135,13 +135,13 @@ nav .r {
 .hero h1 {
   font-size: clamp(48px, 7vw, 92px);
 }
-.hero h1 span {
+.swash {
   position: relative;
   display: inline-block;
   color: var(--goldtxt);
   font-style: italic;
 }
-.hero h1 svg {
+.swash svg {
   position: absolute;
   left: 0;
   top: 100%;
@@ -396,27 +396,52 @@ nav .r {
   color: var(--text);
 }
 /* bring + game */
-.bring-top {
+.why {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: 1fr 300px;
+  gap: 48px;
   align-items: end;
-  margin-bottom: 34px;
+  padding-bottom: 68px;
+  background: var(--gold);
 }
-.bring-top p {
-  color: #4a4a52;
-  font-size: 16px;
-  max-width: 380px;
+.why h2 {
+  font-size: clamp(54px, 9.4vw, 122px);
+  line-height: 0.98;
 }
-.game-note {
-  color: var(--goldtxt);
-  font-size: 15px;
-  margin-top: 14px;
+.why .swash {
+  color: inherit;
+}
+.why .swash svg {
+  fill: var(--text);
+}
+.why p {
+  font-size: 19px;
+  line-height: 1.45;
+}
+/* Draws the line as the block scrolls into view, where browsers can. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .why .swash svg {
+      animation: underline linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 50%;
+    }
+  }
+}
+.play {
+  background: #fcf8ee;
+}
+.game-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 30px;
+  margin-bottom: 24px;
 }
 .game-info {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
-  margin-top: 8px;
 }
 .game-grid {
   display: grid;
@@ -448,30 +473,6 @@ nav .r {
   color: var(--goldtxt);
   border-color: var(--gold);
   background: #fff9ea;
-}
-.three {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 44px -48px -60px;
-  border-top: 1px solid var(--line);
-}
-.three > div {
-  padding: 34px 40px 44px;
-  border-right: 1px solid var(--line);
-}
-.three > div:last-child {
-  border-right: 0;
-}
-.three b {
-  display: block;
-  font-size: 20px;
-  font-weight: 500;
-  margin-bottom: 10px;
-  letter-spacing: -0.02em;
-}
-.three span {
-  color: var(--muted);
-  font-size: 14.5px;
 }
 /* dark panel */
 .panelwrap {
@@ -817,15 +818,12 @@ footer {
     padding: 44px 22px;
   }
   .about,
-  .bring-top,
   .cases,
   .stats,
-  .three,
   .fgrid {
     grid-template-columns: 1fr;
   }
-  .stat,
-  .three > div {
+  .stat {
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
@@ -838,9 +836,6 @@ footer {
   }
   .game-grid {
     gap: 8px;
-  }
-  .three {
-    margin: 30px -22px -44px;
   }
   .dark {
     padding: 40px 20px 30px;
@@ -972,6 +967,12 @@ nav .pill {
   font-size: 19px;
   color: #3c3c42;
   margin-top: 24px;
+}
+.about-head h1 {
+  font-size: clamp(56px, 9vw, 112px);
+}
+.about-head p {
+  margin-top: 48px;
 }
 .prose {
   max-width: 680px;
@@ -1242,8 +1243,7 @@ a.ep:hover h3 {
   .stat {
     padding: 36px 22px;
   }
-  .stat:last-child,
-  .three > div:last-child {
+  .stat:last-child {
     border-bottom: 0;
   }
   .ctacard {
@@ -1286,6 +1286,15 @@ a.ep:hover h3 {
 /* Memory game win screen, in the space the tiles leave behind. */
 .game {
   position: relative;
+  display: grid;
+}
+.game > .game-grid,
+.game > .win {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.game-grid {
+  align-self: start;
 }
 .game-grid.cleared {
   visibility: hidden;
@@ -1298,8 +1307,7 @@ a.ep:hover h3 {
   pointer-events: none;
 }
 .win {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1309,8 +1317,98 @@ a.ep:hover h3 {
   animation: win-in 0.6s 0.9s ease-out backwards;
 }
 .win h3 {
-  font-size: clamp(34px, 5vw, 60px);
+  font-size: clamp(46px, 8vw, 96px);
   line-height: 1.05;
+}
+.focus-word {
+  display: inline-block;
+  color: var(--goldtxt);
+  animation: focus-pulse 1.5s 1.5s ease-in-out infinite;
+}
+@keyframes focus-pulse {
+  50% {
+    transform: scale(1.07);
+    text-shadow: 0 0 28px rgba(227, 179, 90, 0.95);
+  }
+}
+.board {
+  width: min(560px, 100%);
+  margin-top: 26px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.win .board p {
+  margin: 0;
+  font-size: 16px;
+}
+.win .board .board-title,
+.win .board .board-place {
+  font-weight: 600;
+  color: var(--text);
+}
+.board-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+.board input {
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #c9c9cf;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.board small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.board small a {
+  color: inherit;
+  text-decoration: underline;
+}
+.win .board .board-error {
+  margin-top: 10px;
+  color: #a3341f;
+}
+.win .board .board-empty {
+  margin-top: 16px;
+}
+.board ol {
+  list-style: none;
+  margin-top: 18px;
+  text-align: left;
+}
+.board li {
+  display: flex;
+  gap: 12px;
+  padding: 9px 10px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.board li b {
+  width: 22px;
+  color: var(--goldtxt);
+}
+.board li span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.board li em {
+  font-style: normal;
+  color: var(--muted);
+}
+.board li.me {
+  background: #fdf3da;
+  font-weight: 600;
 }
 .win p {
   margin-top: 14px;
@@ -1587,7 +1685,8 @@ a.case:hover .go {
   .dial:focus-visible:before {
     animation: none;
   }
-  .hero h1 svg {
+  .swash svg,
+  .focus-word {
     animation: none;
   }
   .road.lit,
@@ -1595,5 +1694,23 @@ a.case:hover .go {
   .stop *,
   .quote {
     transition: none;
+  }
+}
+@media (max-width: 860px) {
+  .why {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-bottom: 44px;
+  }
+  .why p {
+    max-width: 480px;
+  }
+}
+@media (max-width: 560px) {
+  .board {
+    padding: 20px 16px;
+  }
+  .board-fields {
+    grid-template-columns: 1fr;
   }
 }

@@ -60,9 +60,15 @@ export function Testimonials() {
                       : undefined
                 }
               >
-                <div className="stars" role="img" aria-label="5 out of 5 stars">
-                  ★★★★★
-                </div>
+                {item.source === "google" ? (
+                  <div
+                    className="stars"
+                    role="img"
+                    aria-label="5 out of 5 stars"
+                  >
+                    ★★★★★
+                  </div>
+                ) : null}
                 <blockquote>
                   {item.body.split("\n\n").map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
@@ -70,18 +76,22 @@ export function Testimonials() {
                 </blockquote>
                 <figcaption>
                   <strong>{item.name}</strong>
-                  <span>{item.company}</span>
-                  <a
-                    className="quote-source"
-                    href={GOOGLE_REVIEWS_LINK}
-                    target="_blank"
-                    rel="noopener"
-                    tabIndex={active ? undefined : -1}
-                  >
-                    <GoogleIcon width={16} height={16} />
-                    Google review
-                    <span className="sr">(opens in a new tab)</span>
-                  </a>
+                  {item.company ? <span>{item.company}</span> : null}
+                  {item.source === "google" ? (
+                    <a
+                      className="quote-source"
+                      href={GOOGLE_REVIEWS_LINK}
+                      target="_blank"
+                      rel="noopener"
+                      tabIndex={active ? undefined : -1}
+                    >
+                      <GoogleIcon width={16} height={16} />
+                      Google review
+                      <span className="sr">(opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <span className="quote-source">Comment on Skool</span>
+                  )}
                 </figcaption>
               </figure>
             );

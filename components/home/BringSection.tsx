@@ -1,32 +1,22 @@
 import { MemoryGame } from "@/components/home/MemoryGame";
-
-const COLUMNS = [
-  {
-    title: "The podcast",
-    text: "Honest conversations with founders, coaches and builders on staying focused.",
-  },
-  {
-    title: "The community",
-    text: "Entrepreneurs holding each other to a higher standard.",
-  },
-  {
-    title: "The product",
-    text: "A focus app for learners and builders in tech. Coming soon.",
-  },
-];
+import { Swash } from "@/components/shared/Swash";
+import { headline } from "@/lib/fonts";
 
 export function BringSection() {
   return (
-    <section className="cell">
-      <MemoryGame />
-      <div className="three">
-        {COLUMNS.map(({ title, text }) => (
-          <div key={title}>
-            <b>{title}</b>
-            <span>{text}</span>
-          </div>
-        ))}
-      </div>
-    </section>
+    <>
+      <section className="cell why">
+        <h2 className={headline.className}>
+          Why this is <Swash>important.</Swash>
+        </h2>
+        <p>
+          My dream is to get you to your dream, and to get to your dream you
+          have to stay focused on the signal.
+        </p>
+      </section>
+      <section className="cell play" aria-label="Focus game">
+        <MemoryGame />
+      </section>
+    </>
   );
 }

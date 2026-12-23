@@ -69,6 +69,21 @@ export function CaseCards() {
       ),
     },
     {
+      key: "product",
+      image: productImage,
+      alt: "Product logo",
+      href: productLink,
+      title: isTodo(productName) ? (
+        <>
+          The product <Placeholder>TODO: name</Placeholder>
+        </>
+      ) : (
+        productName
+      ),
+      summary: "A focus app for learners and builders in tech.",
+      result: "Coming soon",
+    },
+    {
       key: "community",
       image: communityImage,
       alt: "Community logo",
@@ -89,21 +104,6 @@ export function CaseCards() {
         `${communityMembers.toLocaleString("en-GB")}+ members`
       ),
     },
-    {
-      key: "product",
-      image: productImage,
-      alt: "Product logo",
-      href: productLink,
-      title: isTodo(productName) ? (
-        <>
-          The product <Placeholder>TODO: name</Placeholder>
-        </>
-      ) : (
-        productName
-      ),
-      summary: "A focus app for learners and builders in tech.",
-      result: "Coming soon",
-    },
   ];
 
   return (
@@ -112,7 +112,7 @@ export function CaseCards() {
         My current <span className="hl">signals.</span>
       </h2>
       <p className="cases-intro">
-        The podcast, the community and the product I&apos;m building.{" "}
+        The podcast, the product I&apos;m building and the community.{" "}
         <DraftTag />
       </p>
       <div className="cases">

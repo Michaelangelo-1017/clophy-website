@@ -24,6 +24,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     bullets: [
       "Identity and contact data: name, email address, and any other details you choose to provide.",
       "Enquiry data: the enquiry type and message you submit through our contact form or by email.",
+      "Leaderboard data: the name, email address and game score you submit to join the focus game leaderboard, and the date you joined. Your name and score are shown publicly on the Website. Your email address is not.",
       "Communication content: the substance of messages and follow-up correspondence.",
       "Technical and usage data: IP address, browser type, device information, pages visited, referring URLs, and approximate location derived from IP, as collected by our hosting provider.",
     ],
@@ -31,7 +32,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "How we collect personal data",
     bullets: [
-      "Directly from you when you complete the contact form or email us.",
+      "Directly from you when you complete the contact form, join the leaderboard or email us.",
       "Automatically when you browse the Website, including through server logs and similar technologies operated by our processors.",
     ],
   },
@@ -42,6 +43,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
     bullets: [
       "To respond to enquiries about speaking, podcast guest spots and collaborations: steps taken at your request prior to entering a contract (Article 6(1)(b)), and/or our legitimate interests in replying to people who contact us (Article 6(1)(f)).",
+      "To run the focus game leaderboard and send you our newsletter, which joining the leaderboard signs you up to: consent (Article 6(1)(a)). You can unsubscribe, or ask us to remove you from the leaderboard, at any time.",
       "To administer, improve, and secure the Website: legitimate interests (Article 6(1)(f)).",
       "To comply with legal or regulatory obligations: legal obligation (Article 6(1)(c)).",
       "Where we send optional marketing communications, we will do so only with your consent where required (Article 6(1)(a)), or otherwise in accordance with applicable electronic marketing rules. You may withdraw consent at any time.",
@@ -54,7 +56,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
     bullets: [
       "Vercel: website hosting and delivery.",
-      "n8n: the workflow that receives contact-form submissions from our server.",
+      "n8n: the workflows that receive contact-form and leaderboard submissions from our server.",
+      "Google Sheets: storage of leaderboard entries.",
       "YouTube (Google): retrieval and display of public video details on the podcast page. Watching videos on YouTube is subject to Google’s terms and privacy policy.",
       "Email providers: for ordinary communications.",
     ],
@@ -71,6 +74,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: "Retention",
     paragraphs: [
       "We retain personal data only for as long as necessary for the purposes set out in this Privacy Policy, including to respond to you, resolve disputes, enforce agreements, and meet legal, accounting, or reporting requirements.",
+      "Leaderboard entries are kept until you ask us to remove them or the leaderboard is closed.",
       "Enquiry records are typically retained for up to twenty-four (24) months unless a longer period is required for an ongoing collaboration, legal claim, or statutory obligation. Technical logs may be retained for shorter periods in accordance with our hosting provider’s practices.",
     ],
   },

@@ -44,7 +44,7 @@ type SiteConfig = {
 export const siteConfig: SiteConfig = {
   siteName: "Michaelangelo Agbodike",
   description:
-    "Podcast host, community manager and SaaS founder. I help ambitious people stay focused and disciplined.",
+    "Podcast host, SaaS founder and community manager. I help ambitious people stay focused and disciplined.",
   location: "Luton, England",
   contactEmail: "michael@clophy.com",
 

@@ -14,14 +14,14 @@ export function AboutTeaser() {
         </h2>
         <p>
           I host a podcast for people who want to get more done with fewer
-          distractions. I manage the{" "}
+          distractions. I&apos;m building a SaaS product that helps people stay
+          on track, and I manage the{" "}
           {isTodo(communityName) ? (
             <Placeholder>TODO: community name</Placeholder>
           ) : (
             communityName
           )}{" "}
-          community, and I&apos;m building a SaaS product that helps people stay
-          on track. <DraftTag>draft bio</DraftTag>
+          community. <DraftTag>draft bio</DraftTag>
         </p>
       </div>
     </section>

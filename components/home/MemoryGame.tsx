@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Leaderboard, type Player } from "@/components/home/Leaderboard";
 import { APP_LOGOS } from "@/lib/app-logos";
 import { disintegrate, type Tile } from "@/lib/disintegrate";
+import { headline } from "@/lib/fonts";
+import { formatTime } from "@/lib/leaderboard";
 
 const PAIRS = APP_LOGOS.length;
 /** How long the finished board stays up before it breaks apart. */
@@ -25,6 +28,10 @@ export function MemoryGame() {
   const [open, setOpen] = useState<number[]>([]);
   const [matched, setMatched] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
+  // From the first tap to the last pair.
+  const [seconds, setSeconds] = useState(0);
+  const [player, setPlayer] = useState<Player>({ name: "", email: "" });
+  const startedAt = useRef(0);
   // True once the finished tiles have broken apart and the message shows.
   const [cleared, setCleared] = useState(false);
   const timer = useRef<number>();
@@ -65,6 +72,7 @@ export function MemoryGame() {
   function flip(index: number) {
     if (!deck || open.length === 2) return;
     if (open.includes(index) || matched.includes(deck[index])) return;
+    if (moves === 0 && open.length === 0) startedAt.current = Date.now();
     if (open.length === 0) {
       setOpen([index]);
       return;
@@ -73,6 +81,9 @@ export function MemoryGame() {
     setMoves((value) => value + 1);
     if (deck[first] === deck[index]) {
       setMatched((value) => [...value, deck[index]]);
+      if (matched.length === PAIRS - 1) {
+        setSeconds(Math.round((Date.now() - startedAt.current) / 1000));
+      }
       setOpen([]);
       return;
     }
@@ -94,22 +105,13 @@ export function MemoryGame() {
 
   return (
     <>
-      <div className="bring-top">
-        <h2 className="big">
-          Why this is <span className="hl">important.</span>
-        </h2>
-        <div>
-          <p>
-            My dream is to get you to your dream, and to get to your dream you
-            have to stay focused on the signal.
-          </p>
-          <div className="game-note">
-            Here&apos;s a mini game to test your focus. Tap two squares to find
-            the matching app.
-          </div>
-          <div className="game-info" aria-live="polite">
-            Moves: {moves} · Pairs found: {matched.length} / {PAIRS}
-          </div>
+      <div className="game-top">
+        <p>
+          Here&apos;s a mini game to test your focus. Tap two squares to find
+          the matching app.
+        </p>
+        <div className="game-info" aria-live="polite">
+          Moves: {moves} · Pairs found: {matched.length} / {PAIRS}
         </div>
       </div>
       <div className="game">
@@ -142,10 +144,19 @@ export function MemoryGame() {
           <>
             <canvas className="dust" ref={dust} aria-hidden="true" />
             <div className="win" ref={message} tabIndex={-1}>
-              <h3>
-                Nice. <span className="hl">That&apos;s focus.</span>
+              <h3 className={headline.className}>
+                Now - <span className="focus-word">FOCUS!</span>
               </h3>
-              <p>Now go listen to the podcast.</p>
+              <p>
+                You cleared the noise in {moves} moves and{" "}
+                {formatTime(seconds)}.
+              </p>
+              <Leaderboard
+                moves={moves}
+                seconds={seconds}
+                player={player}
+                onPlayer={setPlayer}
+              />
               <div className="btns">
                 <Link className="pill" href="/podcast">
                   Listen to the podcast
