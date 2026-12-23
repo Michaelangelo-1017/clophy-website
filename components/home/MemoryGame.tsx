@@ -2,25 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DraftTag } from "@/components/shared/Placeholder";
+import { APP_LOGOS } from "@/lib/app-logos";
 
-const SYMBOLS: [symbol: string, name: string][] = [
-  ["◆", "diamond"],
-  ["●", "circle"],
-  ["▲", "triangle"],
-  ["■", "square"],
-  ["★", "star"],
-  ["✚", "cross"],
-  ["☾", "moon"],
-  ["☀", "sun"],
-  ["♥", "heart"],
-  ["♠", "spade"],
-  ["♣", "club"],
-  ["✦", "sparkle"],
-];
-const PAIRS = SYMBOLS.length;
-const TEXT_STYLE = "\uFE0E"; // Stops phones swapping symbols for emoji.
+const PAIRS = APP_LOGOS.length;
 
-/** Each number is an index into SYMBOLS and appears twice. */
+/** Each number is an index into APP_LOGOS and appears twice. */
 function shuffledDeck(): number[] {
   const deck = Array.from({ length: PAIRS * 2 }, (_, i) => i % PAIRS);
   for (let i = deck.length - 1; i > 0; i--) {
@@ -82,7 +68,7 @@ export function MemoryGame() {
             disciplined. <DraftTag />
           </p>
           <div className="game-note">
-            Mini game: test your focus. Tap two squares to find a matching pair.
+            Mini game: test your focus. Tap two squares to find a matching app.
           </div>
           <div className="game-info" aria-live="polite">
             Moves: {moves} · Pairs found: {matched.length} / {PAIRS}
@@ -95,7 +81,7 @@ export function MemoryGame() {
           const isMatched = card !== undefined && matched.includes(card);
           const isOpen = open.includes(i);
           const face =
-            card !== undefined && (isMatched || isOpen) ? SYMBOLS[card] : null;
+            card !== undefined && (isMatched || isOpen) ? APP_LOGOS[card] : null;
           const state = isMatched ? " ok" : isOpen ? " up" : "";
           return (
             <button
@@ -103,9 +89,13 @@ export function MemoryGame() {
               type="button"
               className={`sq${state}`}
               onClick={() => flip(i)}
-              aria-label={`Square ${i + 1}, ${face ? face[1] : "face down"}${isMatched ? ", matched" : ""}`}
+              aria-label={`Square ${i + 1}, ${face ? face.name : "face down"}${isMatched ? ", matched" : ""}`}
             >
-              {face ? face[0] + TEXT_STYLE : null}
+              {face ? (
+                <svg viewBox="0 0 24 24" fill={face.color} aria-hidden="true">
+                  <path d={face.path} />
+                </svg>
+              ) : null}
             </button>
           );
         })}

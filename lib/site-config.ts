@@ -34,6 +34,8 @@ type SiteConfig = {
   portrait: string;
   portraitCrop: { x: number; y: number; width: number };
   podcastCover: Maybe<string>;
+  communityImage: Maybe<string>;
+  productImage: Maybe<string>;
   showDraftTags: boolean;
 };
 
@@ -73,6 +75,9 @@ export const siteConfig: SiteConfig = {
   portraitCrop: { x: 0.16, y: 0.02, width: 0.66 },
   /** Add the file to public/images, then set "/images/podcast-cover.jpg". */
   podcastCover: "/images/podcast-cover.png",
+  /** Pictures in the "Where I show up" cards on the home page. */
+  communityImage: "/images/community-logo.webp",
+  productImage: "/images/surfhold.webp",
 
   /**
    * Shows small "draft" tags next to copy you have not signed off yet.

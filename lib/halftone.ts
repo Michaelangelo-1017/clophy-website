@@ -1,22 +1,28 @@
 /** Returns dot strength from 0 (none) to 1 (full) at a point from 0 to 1. */
 export type Mask = (u: number, v: number) => number;
 
+/** Returns the dot colour at the same point. */
+export type Colour = (u: number, v: number) => string;
+
 export function drawHalftone(
   canvas: HTMLCanvasElement,
   mask: Mask,
   cell = 9,
-  color = "#141416",
+  color: string | Colour = "#141416",
 ) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const { width, height } = canvas;
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = color;
+  if (typeof color === "string") ctx.fillStyle = color;
   const maxRadius = cell * 0.62;
   for (let y = cell / 2; y < height; y += cell) {
     for (let x = cell / 2; x < width; x += cell) {
       const strength = mask(x / width, y / height);
       if (strength <= 0.04) continue;
+      if (typeof color !== "string") {
+        ctx.fillStyle = color(x / width, y / height);
+      }
       ctx.beginPath();
       ctx.arc(x, y, Math.min(maxRadius, maxRadius * strength), 0, 7);
       ctx.fill();
@@ -66,15 +72,15 @@ export const microphoneMask: Mask = (u, v) => {
 export type Crop = { x: number; y: number; width: number };
 
 /**
- * Builds a mask from a photo: the darker the pixel, the bigger the dot.
+ * Samples a photo into coloured dots, slightly bigger where it is darker.
  * Blue studio backdrop pixels are skipped so only the person is drawn.
  */
-export function photoMask(
+export function samplePhoto(
   image: HTMLImageElement,
   crop: Crop,
   columns: number,
   rows: number,
-): Mask | null {
+): { mask: Mask; colour: Colour } | null {
   const sample = document.createElement("canvas");
   sample.width = columns;
   sample.height = rows;
@@ -83,8 +89,6 @@ export function photoMask(
 
   const sw = crop.width * image.naturalWidth;
   const sh = (sw * rows) / columns;
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, columns, rows);
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(
     image,
@@ -99,15 +103,25 @@ export function photoMask(
   );
   const { data } = ctx.getImageData(0, 0, columns, rows);
 
-  return (u, v) => {
+  const pixel = (u: number, v: number) => {
     const col = Math.min(columns - 1, Math.floor(u * columns));
     const row = Math.min(rows - 1, Math.floor(v * rows));
     const i = (row * columns + col) * 4;
-    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-    if (b - r > 45 && b - g > 20) return 0;
-    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    // Stretch the range so skin tones separate from hair and clothing.
-    const t = Math.min(1, Math.max(0, (luminance - 0.08) / 0.62));
-    return 1 - 0.88 * Math.pow(t, 0.75);
+    return [data[i], data[i + 1], data[i + 2]];
+  };
+
+  return {
+    mask: (u, v) => {
+      const [r, g, b] = pixel(u, v);
+      if (b - r > 45 && b - g > 20) return 0;
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return 1 - 0.3 * Math.min(1, luminance / 0.7);
+    },
+    colour: (u, v) => {
+      const [r, g, b] = pixel(u, v);
+      // Edge pixels pick up some of the blue backdrop, so take it back out.
+      const limit = r + 8;
+      return `rgb(${r}, ${Math.min(g, limit)}, ${Math.min(b, limit)})`;
+    },
   };
 }

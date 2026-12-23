@@ -1,11 +1,12 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { DraftTag, Placeholder } from "@/components/shared/Placeholder";
-import { isTodo, siteConfig } from "@/lib/site-config";
+import { isTodo, siteConfig, type Maybe } from "@/lib/site-config";
 
 type CaseCard = {
-  key: string;
-  cardTitle: ReactNode;
-  cardText: string;
+  key: "podcast" | "community" | "product";
+  image: Maybe<string>;
+  alt: string;
   title: ReactNode;
   summary: string;
   result: ReactNode;
@@ -17,14 +18,17 @@ export function CaseCards() {
     communityMembers,
     podcastEpisodes,
     podcastGuests,
+    podcastCover,
+    communityImage,
+    productImage,
     productName,
   } = siteConfig;
 
   const cards: CaseCard[] = [
     {
       key: "podcast",
-      cardTitle: "The Podcast",
-      cardText: "Conversations on focus, discipline and building.",
+      image: podcastCover,
+      alt: "Podcast cover art",
       title: "The Podcast",
       summary: "Founders, coaches and builders share how they stay focused.",
       result: isTodo(podcastEpisodes) || isTodo(podcastGuests) ? (
@@ -37,8 +41,8 @@ export function CaseCards() {
     },
     {
       key: "community",
-      cardTitle: isTodo(communityName) ? "The Community" : communityName,
-      cardText: "A community of entrepreneurs holding each other accountable.",
+      image: communityImage,
+      alt: "Community logo",
       title: isTodo(communityName) ? (
         <>
           The community <Placeholder>TODO: name</Placeholder>
@@ -57,8 +61,8 @@ export function CaseCards() {
     },
     {
       key: "product",
-      cardTitle: isTodo(productName) ? "The Product" : productName,
-      cardText: "Pulls you back to the one thing that matters when you drift.",
+      image: productImage,
+      alt: "Product logo",
       title: isTodo(productName) ? (
         <>
           The product <Placeholder>TODO: name</Placeholder>
@@ -83,9 +87,17 @@ export function CaseCards() {
       <div className="cases">
         {cards.map((card) => (
           <div className="case" key={card.key}>
-            <div className="card">
-              <div className="card-title">{card.cardTitle}</div>
-              <p>{card.cardText}</p>
+            <div className={`card card-${card.key}`}>
+              {isTodo(card.image) ? (
+                <Placeholder>TODO: picture</Placeholder>
+              ) : (
+                <Image
+                  src={card.image}
+                  alt={card.alt}
+                  fill
+                  sizes="(max-width: 860px) 100vw, 640px"
+                />
+              )}
             </div>
             <h3>{card.title}</h3>
             <div className="s">{card.summary}</div>

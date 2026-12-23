@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import {
   drawHalftone,
   microphoneMask,
-  photoMask,
+  samplePhoto,
   silhouetteMask,
   type Crop,
 } from "@/lib/halftone";
@@ -26,8 +26,9 @@ export function HalftonePortrait({ src, crop, label }: PortraitProps) {
       if (cancelled) return;
       const columns = Math.ceil(canvas.width / PORTRAIT_CELL);
       const rows = Math.ceil(canvas.height / PORTRAIT_CELL);
-      const mask = photoMask(image, { x, y, width }, columns, rows);
-      drawHalftone(canvas, mask ?? silhouetteMask, PORTRAIT_CELL);
+      const photo = samplePhoto(image, { x, y, width }, columns, rows);
+      if (photo) drawHalftone(canvas, photo.mask, PORTRAIT_CELL, photo.colour);
+      else drawHalftone(canvas, silhouetteMask);
     };
     image.onerror = () => {
       if (!cancelled) drawHalftone(canvas, silhouetteMask);

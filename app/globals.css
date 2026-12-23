@@ -555,38 +555,8 @@ nav .r {
   aspect-ratio: 1.18;
   border-radius: 16px;
   background: var(--dark);
-  padding: 22px;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #c9c9cf;
-}
-.card:before {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 0;
-  border-top: 14px solid var(--gold);
-  border-left: 14px solid transparent;
-}
-.card .card-title {
-  color: var(--gold);
-  font-weight: 500;
-  font-size: 17px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.card .card-title:after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--gold2);
-}
-.card p {
-  font-size: 13.5px;
-  max-width: 230px;
+  overflow: hidden;
 }
 .case h3 {
   font-size: 24px;
@@ -1128,5 +1098,31 @@ a.ep:hover h3 {
     bottom: 0;
     width: min(100%, 440px);
     height: 62%;
+  }
+}
+.sq svg {
+  width: 46%;
+  height: 46%;
+}
+.card img {
+  object-fit: contain;
+}
+.card-podcast img,
+.card-product img {
+  object-fit: cover;
+}
+.card-community img {
+  padding: 20px;
+}
+.case .card-product {
+  background: #000;
+}
+/* Stacked cards are wide on tablets, so keep them from getting too tall. */
+@media (min-width: 561px) and (max-width: 860px) {
+  .case .card {
+    aspect-ratio: 1.9;
+  }
+  .card-product img {
+    object-fit: contain;
   }
 }
