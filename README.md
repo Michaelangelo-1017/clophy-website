@@ -40,7 +40,7 @@ Old service routes redirect with a 301 in [`next.config.mjs`](next.config.mjs).
 - `components/shared/`: portrait, halftone canvas, tick ring, placeholder tags
 - `lib/halftone.ts`: dot drawing, photo sampling and the microphone shape
 - `app/globals.css`: all styling, ported from `reference/personal-brand-preview-v2.html`
-- `components/home/Testimonials.tsx`: Google reviews, kept but not rendered. Tailwind, Framer Motion and lucide-react are only installed for this.
+- `components/home/Testimonials.tsx`: testimonials section. The quotes are in `data/testimonials.ts`
 
 ## Copy rules
 

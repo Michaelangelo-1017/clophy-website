@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { DraftTag, Placeholder } from "@/components/shared/Placeholder";
 import { isTodo, siteConfig, type Maybe } from "@/lib/site-config";
@@ -7,10 +8,35 @@ type CaseCard = {
   key: "podcast" | "community" | "product";
   image: Maybe<string>;
   alt: string;
+  href: Maybe<string>;
   title: ReactNode;
   summary: string;
   result: ReactNode;
 };
+
+/** Makes the whole card a link. Other sites open in a new tab. */
+function CaseLink({
+  href,
+  children,
+}: {
+  href: Maybe<string>;
+  children: ReactNode;
+}) {
+  if (isTodo(href)) return <div className="case">{children}</div>;
+  if (href.startsWith("/")) {
+    return (
+      <Link className="case" href={href}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a className="case" href={href} target="_blank" rel="noopener">
+      {children}
+      <span className="sr">(opens in a new tab)</span>
+    </a>
+  );
+}
 
 export function CaseCards() {
   const {
@@ -21,6 +47,8 @@ export function CaseCards() {
     podcastCover,
     communityImage,
     productImage,
+    communityLink,
+    productLink,
     productName,
   } = siteConfig;
 
@@ -29,6 +57,7 @@ export function CaseCards() {
       key: "podcast",
       image: podcastCover,
       alt: "Podcast cover art",
+      href: "/podcast",
       title: "The Podcast",
       summary: "Founders, coaches and builders share how they stay focused.",
       result: isTodo(podcastEpisodes) || isTodo(podcastGuests) ? (
@@ -43,6 +72,7 @@ export function CaseCards() {
       key: "community",
       image: communityImage,
       alt: "Community logo",
+      href: communityLink,
       title: isTodo(communityName) ? (
         <>
           The community <Placeholder>TODO: name</Placeholder>
@@ -63,6 +93,7 @@ export function CaseCards() {
       key: "product",
       image: productImage,
       alt: "Product logo",
+      href: productLink,
       title: isTodo(productName) ? (
         <>
           The product <Placeholder>TODO: name</Placeholder>
@@ -86,7 +117,7 @@ export function CaseCards() {
       </p>
       <div className="cases">
         {cards.map((card) => (
-          <div className="case" key={card.key}>
+          <CaseLink href={card.href} key={card.key}>
             <div className={`card card-${card.key}`}>
               {isTodo(card.image) ? (
                 <Placeholder>TODO: picture</Placeholder>
@@ -99,10 +130,17 @@ export function CaseCards() {
                 />
               )}
             </div>
-            <h3>{card.title}</h3>
+            <h3>
+              {card.title}
+              {isTodo(card.href) ? null : (
+                <svg className="go" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 12 12 4M5.5 4H12v6.5" />
+                </svg>
+              )}
+            </h3>
             <div className="s">{card.summary}</div>
             <div className="r">{card.result}</div>
-          </div>
+          </CaseLink>
         ))}
       </div>
     </section>

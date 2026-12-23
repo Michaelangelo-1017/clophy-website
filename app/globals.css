@@ -348,7 +348,9 @@ nav .r {
   place-items: center;
   font-size: clamp(22px, 3.4vw, 38px);
   cursor: pointer;
-  transition: all 0.25s;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
   color: transparent;
   user-select: none;
 }
@@ -363,11 +365,6 @@ nav .r {
   color: var(--goldtxt);
   border-color: var(--gold);
   background: #fff9ea;
-}
-.win {
-  margin-top: 18px;
-  font-weight: 600;
-  color: var(--goldtxt);
 }
 .three {
   display: grid;
@@ -801,16 +798,6 @@ nav .pill {
   font-family: inherit;
   line-height: 1;
 }
-.again {
-  margin-left: 14px;
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  text-decoration: underline;
-  color: var(--text);
-  cursor: pointer;
-}
 .sr {
   position: absolute;
   width: 1px;
@@ -1124,5 +1111,223 @@ a.ep:hover h3 {
   }
   .card-product img {
     object-fit: contain;
+  }
+}
+/* Memory game win screen, in the space the tiles leave behind. */
+.game {
+  position: relative;
+}
+.game-grid.cleared {
+  visibility: hidden;
+}
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.win {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  outline: none;
+  animation: win-in 0.6s 0.9s ease-out backwards;
+}
+.win h3 {
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.05;
+}
+.win p {
+  margin-top: 14px;
+  font-size: 18px;
+  color: var(--muted);
+}
+.win .btns {
+  justify-content: center;
+}
+.win .pill {
+  padding: 13px 26px;
+  font-size: 14px;
+  border: 1px solid var(--gold);
+}
+.win .ghost {
+  background: none;
+  border-color: var(--text);
+}
+@keyframes win-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .win {
+    animation: none;
+  }
+}
+/* Clickable cards: a gold glow along the bottom edge on hover. */
+a.case {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+a.case .card {
+  transition:
+    box-shadow 0.35s,
+    transform 0.35s;
+}
+a.case .card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 -2px 0 var(--gold),
+    inset 0 -46px 40px -34px rgba(227, 179, 90, 0.6);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+a.case:hover .card,
+a.case:focus-visible .card {
+  box-shadow: 0 20px 36px -14px rgba(227, 179, 90, 0.85);
+  transform: translateY(-3px);
+}
+a.case:hover .card:after,
+a.case:focus-visible .card:after {
+  opacity: 1;
+}
+.case .go {
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  display: inline-block;
+  fill: none;
+  stroke: var(--goldtxt);
+  stroke-width: 1.8;
+  transition: transform 0.25s;
+}
+a.case:hover .go {
+  transform: translate(2px, -2px);
+}
+/* Podcast dial: gold light pulsing from the middle on hover. */
+.dial:before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(227, 179, 90, 0.75),
+    rgba(227, 179, 90, 0.25) 50%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.dial > div {
+  position: relative;
+}
+.dial:hover:before,
+.dial:focus-visible:before {
+  opacity: 1;
+  animation: dial-pulse 1.5s ease-in-out infinite;
+}
+.dial:hover em,
+.dial:focus-visible em {
+  color: #7a5310;
+}
+@keyframes dial-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+/* testimonials */
+.quotes {
+  columns: 3;
+  column-gap: 24px;
+  margin-top: 40px;
+}
+.quote {
+  break-inside: avoid;
+  margin: 0 0 24px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.quote .stars {
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.quote blockquote {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #3c3c42;
+}
+.quote blockquote p + p {
+  margin-top: 12px;
+}
+.quote figcaption {
+  display: grid;
+  gap: 3px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.quote figcaption strong {
+  font-size: 15px;
+  color: var(--text);
+}
+.quote-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  justify-self: start;
+  color: var(--text);
+}
+.quote-source .in {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+@media (max-width: 1000px) {
+  .quotes {
+    columns: 2;
+  }
+}
+@media (max-width: 640px) {
+  .quotes {
+    columns: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial:hover:before,
+  .dial:focus-visible:before {
+    animation: none;
+  }
+  a.case:hover .card,
+  a.case:focus-visible .card {
+    transform: none;
   }
 }

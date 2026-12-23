@@ -36,6 +36,8 @@ type SiteConfig = {
   podcastCover: Maybe<string>;
   communityImage: Maybe<string>;
   productImage: Maybe<string>;
+  communityLink: Maybe<string>;
+  productLink: Maybe<string>;
   showDraftTags: boolean;
 };
 
@@ -78,6 +80,10 @@ export const siteConfig: SiteConfig = {
   /** Pictures in the "Where I show up" cards on the home page. */
   communityImage: "/images/community-logo.webp",
   productImage: "/images/surfhold.webp",
+  /** Where those cards go when clicked. The podcast card goes to /podcast. */
+  communityLink:
+    "https://www.skool.com/signup?ref=f44140d54b0542eabd12ae58c573bb48",
+  productLink: "https://project-dc-landing-page.vercel.app/",
 
   /**
    * Shows small "draft" tags next to copy you have not signed off yet.

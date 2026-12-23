@@ -7,6 +7,7 @@ import { GuestMarquee } from "@/components/home/GuestMarquee";
 import { Hero } from "@/components/home/Hero";
 import { Statement } from "@/components/home/Statement";
 import { Stats } from "@/components/home/Stats";
+import { Testimonials } from "@/components/home/Testimonials";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site-config";
 
@@ -26,6 +27,7 @@ export default function HomePage() {
       <BringSection />
       <FocusPanel />
       <CaseCards />
+      <Testimonials />
       <ClosingCard />
     </>
   );
