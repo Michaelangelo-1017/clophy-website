@@ -1,9 +1,9 @@
 import type { LegalSection } from "@/components/legal/LegalPage";
 
-export const LEGAL_EFFECTIVE_DATE = "2 October 2026";
+export const LEGAL_EFFECTIVE_DATE = "23 December 2026";
 
 export const PRIVACY_INTRO = [
-  "This Privacy Policy explains how Clophy (“Clophy”, “we”, “us”, or “our”) collects, uses, stores, and shares personal data when you visit https://www.clophy.com (the “Website”), contact us, submit enquiry or qualification forms, or otherwise interact with our services.",
+  "This Privacy Policy explains how Michaelangelo Agbodike, trading as Clophy (“Clophy”, “we”, “us”, or “our”), collects, uses, stores, and shares personal data when you visit https://www.clophy.com (the “Website”) or contact us.",
   "We process personal data in accordance with the United Kingdom General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. For the purposes of those laws, Clophy is the data controller.",
   "If you do not agree with this Privacy Policy, please do not use the Website or submit personal data to us.",
 ];
@@ -12,7 +12,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "Who we are",
     paragraphs: [
-      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. We provide operations automation systems, related digital services, and publicly documented founder content under the Built On Signal brand.",
+      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. The Website covers his podcast, Built On Signal, his community work and his other projects.",
       "Contact for privacy matters: michael@clophy.com.",
     ],
   },
@@ -22,20 +22,17 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "Depending on how you interact with us, we may collect and process the following categories of personal data:",
     ],
     bullets: [
-      "Identity and contact data: name, email address, telephone number, business name, and any other details you choose to provide.",
-      "Enquiry and qualification data: information submitted via our contact form, Tally Free Pipeline Assessment qualification form, or communications by email, telephone, or WhatsApp.",
-      "Booking data: date, time, and related scheduling information when you book a call through Google Calendar or other scheduling tools we link to.",
-      "Communication content: the substance of messages, call notes, and follow-up correspondence.",
-      "Technical and usage data: IP address, browser type, device information, pages visited, referring URLs, and approximate location derived from IP, as collected by our hosting provider and embedded third-party tools.",
-      "Public social data: information you make publicly available on platforms you choose to engage with in connection with Built On Signal (for example YouTube or LinkedIn), where relevant to displaying or linking to that content.",
+      "Identity and contact data: name, email address, and any other details you choose to provide.",
+      "Enquiry data: the enquiry type and message you submit through our contact form or by email.",
+      "Communication content: the substance of messages and follow-up correspondence.",
+      "Technical and usage data: IP address, browser type, device information, pages visited, referring URLs, and approximate location derived from IP, as collected by our hosting provider.",
     ],
   },
   {
     heading: "How we collect personal data",
     bullets: [
-      "Directly from you when you complete forms, book a call, email us, call us, or message us on WhatsApp.",
-      "Automatically when you browse the Website, including through cookies, server logs, and similar technologies operated by us or our processors.",
-      "From third-party platforms that host forms, bookings, or embeds you choose to use (including Tally and Google).",
+      "Directly from you when you complete the contact form or email us.",
+      "Automatically when you browse the Website, including through server logs and similar technologies operated by our processors.",
     ],
   },
   {
@@ -44,10 +41,9 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "We process personal data only where we have a lawful basis under UK GDPR. The principal purposes and bases are as follows:",
     ],
     bullets: [
-      "To respond to enquiries and provide requested information or services — performance of a contract or steps taken at your request prior to entering a contract (Article 6(1)(b)), and/or our legitimate interests in operating and growing the business (Article 6(1)(f)).",
-      "To qualify prospective clients for a Free Pipeline Assessment and to schedule that call — Article 6(1)(b) and/or Article 6(1)(f).",
-      "To administer, improve, and secure the Website — legitimate interests (Article 6(1)(f)).",
-      "To comply with legal or regulatory obligations — legal obligation (Article 6(1)(c)).",
+      "To respond to enquiries about speaking, podcast guest spots and collaborations: steps taken at your request prior to entering a contract (Article 6(1)(b)), and/or our legitimate interests in replying to people who contact us (Article 6(1)(f)).",
+      "To administer, improve, and secure the Website: legitimate interests (Article 6(1)(f)).",
+      "To comply with legal or regulatory obligations: legal obligation (Article 6(1)(c)).",
       "Where we send optional marketing communications, we will do so only with your consent where required (Article 6(1)(a)), or otherwise in accordance with applicable electronic marketing rules. You may withdraw consent at any time.",
     ],
   },
@@ -57,16 +53,13 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "We use trusted service providers to operate the Website and related workflows. These providers process personal data on our behalf or as independent controllers, depending on the service:",
     ],
     bullets: [
-      "Vercel — website hosting and delivery.",
-      "n8n — automation workflow that receives contact-form submissions from our server.",
-      "Tally — discovery-call qualification form embedded on the Website.",
-      "Google — Google Calendar appointment scheduling linked after qualification or from certain pages.",
-      "YouTube (Google) — retrieval and display of public video metadata on the Built On Signal page; watching videos on YouTube is subject to Google’s terms and privacy policy.",
-      "WhatsApp / Meta — if you contact us via WhatsApp.",
-      "Email and telecommunications providers — for ordinary business communications.",
+      "Vercel: website hosting and delivery.",
+      "n8n: the workflow that receives contact-form submissions from our server.",
+      "YouTube (Google): retrieval and display of public video details on the podcast page. Watching videos on YouTube is subject to Google’s terms and privacy policy.",
+      "Email providers: for ordinary communications.",
     ],
     closing:
-      "Some pages may also link to third-party scheduling or form tools. Those services are governed by their own privacy notices. We encourage you to review the privacy policies of any third party before submitting information to them.",
+      "Some pages link to third-party sites such as YouTube, podcast platforms and LinkedIn. Those services are governed by their own privacy notices. We encourage you to review the privacy policies of any third party before submitting information to them.",
   },
   {
     heading: "International transfers",
@@ -77,8 +70,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "Retention",
     paragraphs: [
-      "We retain personal data only for as long as necessary for the purposes set out in this Privacy Policy, including to provide services, resolve disputes, enforce agreements, and meet legal, accounting, or reporting requirements.",
-      "Enquiry and lead records are typically retained for up to twenty-four (24) months unless a longer period is required for an active client relationship, legal claim, or statutory obligation. Technical logs may be retained for shorter periods in accordance with our hosting provider’s practices.",
+      "We retain personal data only for as long as necessary for the purposes set out in this Privacy Policy, including to respond to you, resolve disputes, enforce agreements, and meet legal, accounting, or reporting requirements.",
+      "Enquiry records are typically retained for up to twenty-four (24) months unless a longer period is required for an ongoing collaboration, legal claim, or statutory obligation. Technical logs may be retained for shorter periods in accordance with our hosting provider’s practices.",
     ],
   },
   {
@@ -102,7 +95,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "Cookies and similar technologies",
     paragraphs: [
-      "The Website may use strictly necessary cookies and similar technologies required for security, load balancing, and basic functionality. Embedded third-party tools (including Tally and, if you interact with YouTube content, Google) may set their own cookies or use local storage subject to their policies.",
+      "The Website may use strictly necessary cookies and similar technologies required for security, load balancing, and basic functionality. It does not set analytics or advertising cookies. Sites we link to may set their own cookies under their own policies.",
       "Where non-essential cookies are used in future, we will provide appropriate notice and obtain consent where required by law. You can control cookies through your browser settings; blocking some cookies may affect Website functionality.",
     ],
   },
@@ -115,7 +108,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "Children",
     paragraphs: [
-      "Our services are directed to business owners and professionals. We do not knowingly collect personal data from children under sixteen (16). If you believe we have collected such data, please contact us and we will take appropriate steps to delete it.",
+      "The Website is not directed at children. We do not knowingly collect personal data from children under sixteen (16). If you believe we have collected such data, please contact us and we will take appropriate steps to delete it.",
     ],
   },
   {
@@ -127,14 +120,14 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "Contact",
     paragraphs: [
-      "For questions about this Privacy Policy or our data practices, contact: Michaelangelo Agbodike, Clophy, Luton, England — michael@clophy.com.",
+      "For questions about this Privacy Policy or our data practices, contact: Michaelangelo Agbodike, Clophy, Luton, England, michael@clophy.com.",
     ],
   },
 ];
 
 export const TERMS_INTRO = [
-  "These Terms of Service (“Terms”) govern your access to and use of https://www.clophy.com (the “Website”) and, as applicable, related services offered by Clophy (“Clophy”, “we”, “us”, or “our”).",
-  "By accessing or using the Website, submitting forms, booking a call, or engaging our services, you agree to be bound by these Terms. If you do not agree, you must not use the Website or our services.",
+  "These Terms of Use (“Terms”) govern your access to and use of https://www.clophy.com (the “Website”), operated by Michaelangelo Agbodike, trading as Clophy (“Clophy”, “we”, “us”, or “our”).",
+  "By accessing or using the Website, or submitting the contact form, you agree to be bound by these Terms. If you do not agree, you must not use the Website.",
   "These Terms should be read together with our Privacy Policy.",
 ];
 
@@ -142,7 +135,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: "About Clophy",
     paragraphs: [
-      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. We design and implement done-for-you lead-to-call systems for high-ticket coaches and consultants, and publish founder content under Built On Signal.",
+      "Clophy is a sole-trader business operated by Michaelangelo Agbodike, based in Luton, England. The Website covers his podcast, Built On Signal, his community work and his other projects.",
       "Contact: michael@clophy.com.",
     ],
   },
@@ -163,28 +156,20 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: "Website content",
     paragraphs: [
-      "Content on the Website, including case studies, descriptions of systems, timelines, and Built On Signal materials, is provided for general informational purposes. It does not constitute legal, financial, tax, or professional advice, and should not be relied upon as a guarantee of particular results.",
-      "Case studies describe outcomes for specific clients in their particular circumstances. Past results do not guarantee future performance for your business.",
+      "Content on the Website, including podcast episodes and Built On Signal materials, is provided for general informational purposes. It does not constitute legal, financial, tax, or professional advice, and should not be relied upon as a guarantee of particular results.",
+      "Views shared by podcast guests are their own.",
     ],
   },
   {
-    heading: "Enquiries, qualification, and bookings",
+    heading: "Enquiries",
     paragraphs: [
-      "You may contact us via the Website contact form, email, telephone, WhatsApp, or by completing our discovery-call qualification form (hosted by Tally). Submission of a form or booking request does not create a binding obligation on either party to enter into a paid engagement.",
-      "Free Pipeline Assessments may be offered subject to qualification. We reserve the right to decline, reschedule, or cancel calls at our discretion. Booking tools (including Google Calendar) are provided by third parties and subject to their terms.",
-    ],
-  },
-  {
-    heading: "Services and statements of work",
-    paragraphs: [
-      "Paid services, deliverables, fees, timelines, and warranties (if any) will be set out in a separate proposal, statement of work, invoice, or written agreement between you and Clophy. In the event of conflict between these Terms and a signed service agreement, the service agreement prevails for that engagement.",
-      "Unless expressly agreed in writing, Website descriptions of packages, timeframes, or outcomes are illustrative only.",
+      "You may contact us through the contact form or by email about speaking, podcast guest spots and collaborations. Sending an enquiry does not create a binding obligation on either party. Anything we agree to do together will be set out separately in writing.",
     ],
   },
   {
     heading: "Third-party services and links",
     paragraphs: [
-      "The Website may embed or link to third-party services, including Tally, Google Calendar, YouTube, LinkedIn, and WhatsApp. We do not control those services and are not responsible for their content, availability, security, or practices.",
+      "The Website may link to third-party services, including YouTube, podcast platforms and LinkedIn. We do not control those services and are not responsible for their content, availability, security, or practices.",
       "Your use of third-party services is at your own risk and subject to those parties’ terms and privacy policies.",
     ],
   },
@@ -193,14 +178,13 @@ export const TERMS_SECTIONS: LegalSection[] = [
     paragraphs: [
       "Unless otherwise stated, the Website and its original content, branding, design, text, graphics, and software are owned by or licensed to Clophy and are protected by intellectual property laws.",
       "You are granted a limited, non-exclusive, non-transferable licence to access and use the Website for personal or internal business information purposes. You may not copy, modify, distribute, sell, or create derivative works from our content without prior written permission, except for fair dealing or other rights that cannot be excluded by law.",
-      "Client deliverables and licence terms for custom systems or websites are governed by the applicable service agreement.",
     ],
   },
   {
     heading: "User submissions",
     paragraphs: [
       "If you submit information, feedback, or materials to us through the Website or related channels, you confirm that you have the right to provide them and that they do not infringe any third-party rights or applicable law.",
-      "You grant us a non-exclusive right to use submitted information as needed to respond to you and to provide our services. Testimonials or public case studies will only be published with appropriate permission where required.",
+      "You grant us a non-exclusive right to use submitted information as needed to respond to you.",
     ],
   },
   {
@@ -215,7 +199,6 @@ export const TERMS_SECTIONS: LegalSection[] = [
     paragraphs: [
       "Nothing in these Terms excludes or limits liability for death or personal injury caused by negligence, fraud or fraudulent misrepresentation, or any other liability that cannot be excluded or limited under English law.",
       "Subject to the preceding paragraph, to the fullest extent permitted by law: (a) Clophy shall not be liable for any indirect, incidental, special, consequential, or punitive loss, or for loss of profits, revenue, data, goodwill, or business opportunity, whether arising in contract, tort (including negligence), or otherwise; and (b) Clophy’s aggregate liability arising out of or in connection with your use of the Website shall not exceed one hundred pounds sterling (£100).",
-      "Liability in respect of paid services shall be as set out in the applicable service agreement, or if silent, limited to the fees paid for the specific services giving rise to the claim in the twelve (12) months preceding the claim.",
     ],
   },
   {
@@ -247,13 +230,13 @@ export const TERMS_SECTIONS: LegalSection[] = [
     heading: "General",
     paragraphs: [
       "If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect. Our failure to enforce any right or provision shall not constitute a waiver of such right or provision.",
-      "These Terms constitute the entire agreement between you and Clophy regarding use of the Website, and supersede prior understandings relating solely to Website use, without affecting any separate written service agreement.",
+      "These Terms constitute the entire agreement between you and Clophy regarding use of the Website, and supersede prior understandings relating solely to Website use, without affecting any separate written agreement.",
     ],
   },
   {
     heading: "Contact",
     paragraphs: [
-      "Questions about these Terms may be sent to: Michaelangelo Agbodike, Clophy, Luton, England — michael@clophy.com.",
+      "Questions about these Terms may be sent to: Michaelangelo Agbodike, Clophy, Luton, England, michael@clophy.com.",
     ],
   },
 ];

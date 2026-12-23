@@ -1,17 +1,6 @@
 /**
- * Testimonials displayed on the Home page.
- *
- * These are intentional placeholders styled to look like real
- * testimonials so they can be swapped in confidently when real
- * client quotes arrive.
- *
- * To replace a placeholder with a real testimonial:
- *   1. Set `isPlaceholder` to false.
- *   2. Replace `body` with the verbatim client quote.
- *   3. Replace `name` with the client's full name.
- *   4. Replace `company` with the client's business name.
- *   5. Set `reviewLink` to the Google review URL.
- *   6. Optionally add `role` (e.g. "Director").
+ * Google reviews. Kept for later, not rendered anywhere on the site.
+ * Used by components/home/Testimonials.tsx.
  */
 
 export type Testimonial = {

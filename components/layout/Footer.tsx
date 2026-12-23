@@ -1,119 +1,45 @@
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
-import { Container } from "@/components/shared/Container";
-import { CONTACT_DETAILS, FOOTER_GROUPS } from "@/data/navigation";
+import { isTodo, siteConfig } from "@/lib/site-config";
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  const { siteName, contactEmail, linkedin, podcastLinks, location } =
+    siteConfig;
   return (
-    <footer className="bg-ink text-white border-t-2 border-amber">
-      <Container size="wide" className="max-w-[1200px] py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          <div className="lg:col-span-1">
-            <Logo variant="light" />
-            <p className="mt-5 text-white/60 text-sm leading-relaxed max-w-xs">
-              Done-for-you lead-to-call systems for high-ticket coaches and
-              consultants.
-            </p>
-          </div>
-
-          {FOOTER_GROUPS.map((group) => (
-            <div key={group.heading}>
-              <h3 className="text-xs uppercase tracking-label font-semibold text-amber mb-5">
-                {group.heading}
-              </h3>
-              <ul className="space-y-3">
-                {group.links.map((link) => {
-                  const external = link.href.startsWith("http");
-                  return (
-                    <li key={link.href}>
-                      {external ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-white/75 hover:text-white transition text-sm"
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          className="text-white/75 hover:text-white transition text-sm"
-                        >
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-
-          <div>
-            <h3 className="text-xs uppercase tracking-label font-semibold text-amber mb-5">
-              Contact
-            </h3>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <a
-                  href={`tel:${CONTACT_DETAILS.phoneInternational}`}
-                  className="text-white/75 hover:text-white transition"
-                >
-                  {CONTACT_DETAILS.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${CONTACT_DETAILS.email}`}
-                  className="text-white/75 hover:text-white transition break-all"
-                >
-                  {CONTACT_DETAILS.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={CONTACT_DETAILS.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/75 hover:text-white transition"
-                >
-                  WhatsApp
-                </a>
-              </li>
-            </ul>
-          </div>
+    <footer>
+      <div className="fname">{siteName}</div>
+      <div className="fgrid">
+        <div>
+          <small>Pages</small>
+          <Link href="/about">About</Link>
+          <Link href="/podcast">Podcast</Link>
+          <Link href="/about#community">Community</Link>
         </div>
-
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <p className="text-white/50 text-xs">
-              © {year} Clophy. All rights reserved.
-            </p>
-            <nav
-              aria-label="Legal"
-              className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
+        <div>
+          <small>Contact</small>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          {isTodo(podcastLinks.youtube) ? null : (
+            <a
+              href={podcastLinks.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Link
-                href="/privacy"
-                className="text-white/50 transition hover:text-white"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="text-white/50 transition hover:text-white"
-              >
-                Terms of Service
-              </Link>
-            </nav>
-          </div>
-          <p className="text-white/40 text-xs">
-            Luton, England · Building in public
-          </p>
+              YouTube
+            </a>
+          )}
         </div>
-      </Container>
+      </div>
+      <div className="fbot">
+        <span>
+          © {new Date().getFullYear()} {siteName}
+        </span>
+        <span>
+          <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
+        </span>
+        <span>{location} · Building in public</span>
+      </div>
     </footer>
   );
 }

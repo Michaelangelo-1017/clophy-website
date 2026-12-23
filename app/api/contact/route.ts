@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ENQUIRY_TYPES } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -8,10 +9,8 @@ const MAX_MESSAGE = 5000;
 type ContactPayload = {
   name?: unknown;
   email?: unknown;
-  phone?: unknown;
-  business?: unknown;
+  enquiryType?: unknown;
   message?: unknown;
-  submittedAt?: unknown;
 };
 
 function asTrimmedString(value: unknown, max: number): string | null {
@@ -43,25 +42,22 @@ export async function POST(request: Request) {
 
   const name = asTrimmedString(body.name, MAX_FIELD);
   const email = asTrimmedString(body.email, MAX_FIELD);
-  const business = asTrimmedString(body.business, MAX_FIELD);
+  const enquiryType = ENQUIRY_TYPES.find((type) => type === body.enquiryType);
   const message = asTrimmedString(body.message, MAX_MESSAGE);
-  const phoneRaw = typeof body.phone === "string" ? body.phone.trim() : "";
-  const phone = phoneRaw && phoneRaw.length <= MAX_FIELD ? phoneRaw : "";
 
-  if (!name || !email || !business || !message || !isValidEmail(email)) {
+  if (!name || !email || !enquiryType || !message || !isValidEmail(email)) {
     return NextResponse.json({ error: "Invalid form fields." }, { status: 400 });
   }
 
   const payload = {
     name,
     email,
-    phone,
-    business,
+    enquiryType,
     message,
-    submittedAt:
-      typeof body.submittedAt === "string" && body.submittedAt
-        ? body.submittedAt
-        : new Date().toISOString(),
+    // The n8n workflow was built around these two keys, so keep sending them.
+    business: enquiryType,
+    phone: "",
+    submittedAt: new Date().toISOString(),
   };
 
   try {

@@ -1,11 +1,13 @@
 /**
  * YouTube Data API v3 helper.
  *
- * Resolves the Built On Signal channel by ID, grabs the uploads playlist,
+ * Resolves the podcast channel by ID, grabs the uploads playlist,
  * filters out Shorts by duration, and returns the latest long-form videos.
  *
- * Used server-side only — keep YOUTUBE_API_KEY out of client bundles.
+ * Used server-side only. Keep YOUTUBE_API_KEY out of client bundles.
  */
+
+import { siteConfig } from "@/lib/site-config";
 
 export type YouTubeVideo = {
   id: string;
@@ -16,7 +18,7 @@ export type YouTubeVideo = {
   url: string;
 };
 
-const CHANNEL_ID = "UC1q-aXjgRsFVdUiMk4USb9w";
+const CHANNEL_ID = siteConfig.youtubeChannelId;
 const REVALIDATE_SECONDS = 60 * 60 * 6; // 6 hours
 
 /**
