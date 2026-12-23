@@ -11,7 +11,7 @@ const headline = Bodoni_Moda({
 });
 
 export function Hero() {
-  const { communityName, portrait, productName, siteName } = siteConfig;
+  const { communityName, podcastCover, productName, siteName } = siteConfig;
   const community = isTodo(communityName) ? "a community" : communityName;
   const product = isTodo(productName) ? "a focus app" : productName;
   return (
@@ -48,7 +48,10 @@ export function Hero() {
           focus on the one thing that matters.
         </p>
       </div>
-      <HeroPhoto src={portrait} alt={siteName} />
+      <HeroPhoto
+        src={podcastCover}
+        alt={`${podcastLabel} podcast cover, with ${siteName}`}
+      />
     </header>
   );
 }

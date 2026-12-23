@@ -121,7 +121,7 @@ nav .r {
 /* hero */
 .hero {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1fr 1fr;
   height: clamp(620px, calc(100svh - 146px), 740px);
   padding: 0;
 }
@@ -211,21 +211,24 @@ nav .r {
   color: #3c3c42;
   line-height: 1.5;
 }
-/* Pixelated photo. A clear circle follows the pointer. */
+/* Pixelated podcast cover. A clear circle follows the pointer. */
 .hero-photo {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
-  background: #4a8ac6;
+  /* Carries on the cover's own backdrop above the picture. */
+  background: linear-gradient(90deg, #020001, #150101);
 }
+/* The cover is wide, so it is sized to fit its lettering, not its edges. */
 .focus {
   --x: 49%;
-  --y: 27%;
+  --y: 23%;
   position: absolute;
-  bottom: 0;
+  bottom: -1%;
   left: 50%;
-  height: 100%;
-  aspect-ratio: 1;
-  transform: translateX(-49%);
+  width: 209%;
+  aspect-ratio: 1460 / 752;
+  transform: translateX(-50.2%);
 }
 .focus canvas {
   position: absolute;
@@ -239,13 +242,13 @@ nav .r {
   transition: opacity 0.7s;
   -webkit-mask-image: radial-gradient(
     circle at var(--x) var(--y),
-    #000 21%,
-    transparent 28%
+    #000 23cqw,
+    transparent 31cqw
   );
   mask-image: radial-gradient(
     circle at var(--x) var(--y),
-    #000 21%,
-    transparent 28%
+    #000 23cqw,
+    transparent 31cqw
   );
 }
 .focus.ready img {
@@ -1218,16 +1221,13 @@ a.ep:hover h3 {
   .hero h1 {
     font-size: clamp(48px, 13vw, 92px);
   }
-  .focus {
-    transform: translateX(-50%);
-  }
   .hero-copy {
     gap: 64px;
     padding: 44px 22px;
     border-right: 0;
   }
   .hero-photo {
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1.1;
   }
   .marq {
     padding-left: 22px;

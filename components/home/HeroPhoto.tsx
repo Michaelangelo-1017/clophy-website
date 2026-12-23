@@ -5,10 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 type Point = [x: number, y: number];
 
-/** Where the face is, as percentages of the square photo. */
-const FACE: Point = [49, 27];
-/** Blocks across the photo at each step of the opening. The last one stays. */
-const STEPS = [9, 14, 22, 34, 52, 76];
+/** Where the face is on the podcast cover, as percentages. */
+const FACE: Point = [49, 23];
+/** Blocks across the picture at each step of the opening. The last one stays. */
+const STEPS = [16, 25, 40, 62, 94, 136];
 const STEP_MS = 170;
 /** How long the focus waits before it drifts back to the face. */
 const REST_MS = 1800;
@@ -16,7 +16,7 @@ const REST_MS = 1800;
 const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Pixelated photo that comes into focus wherever you point. */
+/** Pixelated podcast cover that comes into focus wherever you point. */
 export function HeroPhoto({ src, alt }: { src: string; alt: string }) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -32,10 +32,12 @@ export function HeroPhoto({ src, alt }: { src: string; alt: string }) {
   const drawBlocks = useCallback((count: number) => {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx || !canvas.current || !image.current) return;
+    const { naturalWidth, naturalHeight } = image.current;
+    const rows = Math.round((count * naturalHeight) / naturalWidth);
     canvas.current.width = count;
-    canvas.current.height = count;
+    canvas.current.height = rows;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(image.current, 0, 0, count, count);
+    ctx.drawImage(image.current, 0, 0, count, rows);
   }, []);
 
   useEffect(() => {
@@ -108,7 +110,7 @@ export function HeroPhoto({ src, alt }: { src: string; alt: string }) {
           alt={alt}
           fill
           priority
-          sizes="(max-width: 860px) 100vw, 760px"
+          sizes="(max-width: 860px) 209vw, 1170px"
           onLoad={() => setLoaded(true)}
         />
       </div>

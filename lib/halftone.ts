@@ -71,10 +71,7 @@ export const microphoneMask: Mask = (u, v) => {
 
 export type Crop = { x: number; y: number; width: number };
 
-/**
- * Samples a photo into coloured dots, slightly bigger where it is darker.
- * Blue studio backdrop pixels are skipped so only the person is drawn.
- */
+/** Samples a photo into coloured dots, slightly bigger where it is darker. */
 export function samplePhoto(
   image: HTMLImageElement,
   crop: Crop,
@@ -113,15 +110,12 @@ export function samplePhoto(
   return {
     mask: (u, v) => {
       const [r, g, b] = pixel(u, v);
-      if (b - r > 45 && b - g > 20) return 0;
       const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
       return 1 - 0.3 * Math.min(1, luminance / 0.7);
     },
     colour: (u, v) => {
       const [r, g, b] = pixel(u, v);
-      // Edge pixels pick up some of the blue backdrop, so take it back out.
-      const limit = r + 8;
-      return `rgb(${r}, ${Math.min(g, limit)}, ${Math.min(b, limit)})`;
+      return `rgb(${r}, ${g}, ${b})`;
     },
   };
 }
