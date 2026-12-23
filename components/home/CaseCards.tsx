@@ -109,7 +109,7 @@ export function CaseCards() {
   return (
     <section className="cell">
       <h2 className="big">
-        Where I <span className="hl">show up.</span>
+        My current <span className="hl">signals.</span>
       </h2>
       <p className="cases-intro">
         The podcast, the community and the product I&apos;m building.{" "}

@@ -77,12 +77,12 @@ export const siteConfig: SiteConfig = {
   portraitCrop: { x: 0.16, y: 0.02, width: 0.66 },
   /** Add the file to public/images, then set "/images/podcast-cover.jpg". */
   podcastCover: "/images/podcast-cover.png",
-  /** Pictures in the "Where I show up" cards on the home page. */
+  /** Pictures in the "My current signals" cards on the home page. */
   communityImage: "/images/community-logo.webp",
   productImage: "/images/surfhold.webp",
   /** Where those cards go when clicked. The podcast card goes to /podcast. */
   communityLink:
-    "https://www.skool.com/signup?ref=f44140d54b0542eabd12ae58c573bb48",
+    "https://www.skool.com/schoolofmentors/about?ref=f44140d54b0542eabd12ae58c573bb48",
   productLink: "https://project-dc-landing-page.vercel.app/",
 
   /**

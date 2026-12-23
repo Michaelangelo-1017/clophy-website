@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { DraftTag } from "@/components/shared/Placeholder";
 import { APP_LOGOS } from "@/lib/app-logos";
 import { disintegrate, type Tile } from "@/lib/disintegrate";
 
@@ -97,15 +96,16 @@ export function MemoryGame() {
     <>
       <div className="bring-top">
         <h2 className="big">
-          What I bring <span className="hl">to the table.</span>
+          Why this is <span className="hl">important.</span>
         </h2>
         <div>
           <p>
-            Conversations, community and tools that help people stay focused and
-            disciplined. <DraftTag />
+            My dream is to get you to your dream, and to get to your dream you
+            have to stay focused on the signal.
           </p>
           <div className="game-note">
-            Mini game: test your focus. Tap two squares to find a matching app.
+            Here&apos;s a mini game to test your focus. Tap two squares to find
+            the matching app.
           </div>
           <div className="game-info" aria-live="polite">
             Moves: {moves} · Pairs found: {matched.length} / {PAIRS}

@@ -60,6 +60,13 @@ const STEPS = [
   },
 ];
 
+/**
+ * Winds from side to side, one bend per step. Each step is 100 units tall and
+ * its stop sits halfway down, on the left (0) or the right (100).
+ */
+const ROAD =
+  "M50 0C50 25 0 20 0 50C0 100 100 100 100 150C100 200 0 200 0 250C0 300 100 300 100 350C100 400 0 400 0 450C0 480 50 475 50 500";
+
 export function FocusPanel() {
   const [current, setCurrent] = useState(0);
 
@@ -79,7 +86,6 @@ export function FocusPanel() {
   return (
     <div className="panelwrap">
       <section className="dark">
-        <div className="vline" />
         <span className="tag">
           How I think about focus <DraftTag />
         </span>
@@ -92,51 +98,85 @@ export function FocusPanel() {
           Most people don&apos;t lack ambition. They lack a simple system for
           staying on course.
         </p>
-        <div className="dialbox" aria-hidden="true">
-          <TickRing
-            className="dial-ring"
-            count={90}
-            radius={110}
-            minor={6}
-            major={12}
-            minorColor="#3A3A40"
-            majorColor="#E3B35A"
-          />
-          <div className="ill">
-            {STEPS.map(({ title, art }, i) => (
-              <svg
-                key={title}
-                viewBox="0 0 110 110"
-                className={i === current ? "on" : undefined}
-              >
-                {art}
-              </svg>
-            ))}
-          </div>
-          <div className="cap">
-            <b>{String(current + 1).padStart(2, "0")} /</b>
-            <span>{STEPS[current].title}</span>
-          </div>
-        </div>
-        <div className="arrows">
-          <button type="button" aria-label="Previous step" onClick={() => move(-1)}>
+        <div className="dialrow">
+          <button
+            type="button"
+            className="round"
+            aria-label="Previous step"
+            onClick={() => move(-1)}
+          >
             ←
           </button>
-          <button type="button" aria-label="Next step" onClick={() => move(1)}>
+          <div className="dialbox" aria-hidden="true">
+            <TickRing
+              className="dial-ring"
+              count={90}
+              radius={110}
+              minor={6}
+              major={12}
+              minorColor="#3A3A40"
+              majorColor="#E3B35A"
+            />
+            <div className="ill">
+              {STEPS.map(({ title, art }, i) => (
+                <svg
+                  key={title}
+                  viewBox="0 0 110 110"
+                  className={i === current ? "on" : undefined}
+                >
+                  {art}
+                </svg>
+              ))}
+            </div>
+            <div className="cap">
+              <b>{String(current + 1).padStart(2, "0")} /</b>
+              <span>{STEPS[current].title}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="round"
+            aria-label="Next step"
+            onClick={() => move(1)}
+          >
             →
           </button>
         </div>
-        <div className="items">
+        <div className="roadmap">
+          <svg
+            className="road"
+            viewBox="0 0 100 500"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path className="tarmac" d={ROAD} />
+            <path className="dashes" d={ROAD} />
+          </svg>
+          <svg
+            className="road lit"
+            viewBox="0 0 100 500"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            // The road only ever runs down, so uncovering it lights it up.
+            style={{
+              clipPath: `inset(-20px -20px ${100 - ((current + 0.5) / STEPS.length) * 100}% -20px)`,
+            }}
+          >
+            <path d={ROAD} />
+          </svg>
           {STEPS.map(({ title, text }, i) => (
             <button
               key={title}
               type="button"
-              className={i === current ? "item on" : "item"}
+              className={`stop${i <= current ? " passed" : ""}${i === current ? " on" : ""}`}
               aria-pressed={i === current}
               onClick={() => setCurrent(i)}
             >
-              <b>{title}</b>
-              <span>{text}</span>
+              <i aria-hidden="true">{i + 1}</i>
+              <span>
+                <b>{title}</b>
+                {text}
+              </span>
             </button>
           ))}
         </div>
