@@ -20,14 +20,16 @@ export function GuestMarquee() {
           Guests on the podcast{" "}
           {missing > 0 ? <Placeholder>TODO: guest names</Placeholder> : null}
         </small>
-        <div className="track" style={{ animationDuration: duration }}>
-          {copies.map((copy) =>
-            names.map((name, i) => (
-              <span key={`${copy}-${i}`} aria-hidden={copy > 0 || undefined}>
-                {name}
-              </span>
-            )),
-          )}
+        <div className="track-view">
+          <div className="track" style={{ animationDuration: duration }}>
+            {copies.map((copy) =>
+              names.map((name, i) => (
+                <span key={`${copy}-${i}`} aria-hidden={copy > 0 || undefined}>
+                  {name}
+                </span>
+              )),
+            )}
+          </div>
         </div>
       </div>
     </div>
