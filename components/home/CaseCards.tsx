@@ -12,8 +12,13 @@ type CaseCard = {
 };
 
 export function CaseCards() {
-  const { communityName, communityMembers, podcastEpisodes, productName } =
-    siteConfig;
+  const {
+    communityName,
+    communityMembers,
+    podcastEpisodes,
+    podcastGuests,
+    productName,
+  } = siteConfig;
 
   const cards: CaseCard[] = [
     {
@@ -22,12 +27,12 @@ export function CaseCards() {
       cardText: "Conversations on focus, discipline and building.",
       title: "The Podcast",
       summary: "Founders, coaches and builders share how they stay focused.",
-      result: isTodo(podcastEpisodes) ? (
+      result: isTodo(podcastEpisodes) || isTodo(podcastGuests) ? (
         <span>
           Episodes and guests <Placeholder>TODO: number</Placeholder>
         </span>
       ) : (
-        `${podcastEpisodes.toLocaleString("en-GB")} episodes and guests`
+        `${podcastEpisodes}+ episodes, ${podcastGuests}+ guests`
       ),
     },
     {
@@ -47,13 +52,13 @@ export function CaseCards() {
           Members <Placeholder>TODO: number</Placeholder>
         </span>
       ) : (
-        `${communityMembers.toLocaleString("en-GB")} members`
+        `${communityMembers.toLocaleString("en-GB")}+ members`
       ),
     },
     {
       key: "product",
       cardTitle: isTodo(productName) ? "The Product" : productName,
-      cardText: "A product to help self-taught learners stay disciplined.",
+      cardText: "Pulls you back to the one thing that matters when you drift.",
       title: isTodo(productName) ? (
         <>
           The product <Placeholder>TODO: name</Placeholder>
@@ -61,7 +66,7 @@ export function CaseCards() {
       ) : (
         productName
       ),
-      summary: "A focus operating system for self-taught learners.",
+      summary: "A focus app for learners and builders in tech.",
       result: "Coming soon",
     },
   ];

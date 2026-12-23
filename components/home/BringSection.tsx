@@ -11,7 +11,7 @@ const COLUMNS = [
   },
   {
     title: "The product",
-    text: "A focus operating system for self-taught learners. Coming soon.",
+    text: "A focus app for learners and builders in tech. Coming soon.",
   },
 ];
 

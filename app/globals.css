@@ -888,17 +888,6 @@ nav .pill {
   color: var(--goldtxt);
   text-decoration: underline;
 }
-.draft-copy {
-  border: 1px dashed #bdbdc4;
-  border-radius: 12px;
-  padding: 24px;
-  max-width: 680px;
-}
-.draft-copy p {
-  color: #4a4a52;
-  font-size: 16px;
-  margin-top: 14px;
-}
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;

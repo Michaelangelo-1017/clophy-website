@@ -11,13 +11,14 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
-/** TODO: replace these prompts with your own story, then remove the tag. */
 const STORY = [
-  "[Where you started. What you were doing before the podcast and the community, and what kept pulling your attention away.]",
-  "[The moment you decided focus was the thing to work on. Keep it to one real story.]",
-  "[How the podcast began, and what the conversations have taught you.]",
-  "[How you came to manage the community, and what you see people struggle with most.]",
-  "[What you are building now, and who it is for.]",
+  "When I started my first business, I was excited to do great work for people (still am btw 😉). However, on the road, I got lost, distracted and focused my efforts doing things that made me \"busy\" instead of \"productive\".",
+  "When I finally realised it, I wanted to kick myself for not being disciplined enough. But after a lot of thinking, I realised that yes, I'm mostly to blame, however our environment has been designed to work against us. Designed to keep on scrolling, to keep on multitasking, to keep on doing the things that don't move us towards our dream!",
+  "I decided enough was enough and to take matters into my own hands and help others who are experiencing the same thing!",
+  "So I started Built On Signal, where I get entrepreneurs to share how they are battling that noise and focusing on their SIGNAL, the thing that truly matters to move them forward.",
+  "Soon enough I became the Community Manager of School of Mentors, where I've spoken with thousands of entrepreneurs, and I've helped some of them in my own time. One went from not knowing how to build a landing page to hosting their first webinar with some guidance from me.",
+  "Most of the people I meet aren't short on ambition. They're buried, the same way I was. Too many things pulling at them, and nobody holding them to the one that matters.",
+  "And now I'm building SurfHold, a focus app for learners and builders in tech (myself being one of them) to focus on one thing that matters in that moment and pull them back to it anytime they drift into the noise.",
 ];
 
 export default function AboutPage() {
@@ -36,8 +37,7 @@ export default function AboutPage() {
 
       <section className="cell about about-page">
         <Portrait />
-        <div className="draft-copy">
-          <Placeholder>TODO: write your story</Placeholder>
+        <div className="prose">
           {STORY.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -60,7 +60,7 @@ export default function AboutPage() {
             {isTodo(communityMembers) ? (
               <Placeholder>TODO: member count</Placeholder>
             ) : (
-              `${communityMembers.toLocaleString("en-GB")} members so far.`
+              `${communityMembers.toLocaleString("en-GB")}+ members so far.`
             )}
           </p>
         </div>

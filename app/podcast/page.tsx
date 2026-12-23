@@ -47,7 +47,8 @@ export default async function PodcastPage() {
               alt={`${podcastLabel} cover art`}
               fill
               priority
-              sizes="320px"
+              // Wider than the 320px box, so landscape art stays sharp when cropped.
+              sizes="640px"
             />
           )}
         </div>

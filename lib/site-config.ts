@@ -25,9 +25,10 @@ type SiteConfig = {
   communityMembers: Maybe<number>;
   podcastName: Maybe<string>;
   podcastEpisodes: Maybe<number>;
+  podcastGuests: Maybe<number>;
   podcastLinks: Record<"spotify" | "apple" | "youtube", Maybe<string>>;
   youtubeChannelId: string;
-  installsCount: Maybe<number>;
+  peopleHelped: Maybe<number>;
   productName: Maybe<string>;
   linkedin: string;
   portrait: string;
@@ -44,20 +45,22 @@ export const siteConfig: SiteConfig = {
   contactEmail: "michael@clophy.com",
 
   communityName: "School of Mentors",
-  communityMembers: TODO, // number, e.g. 4900
+  // The site adds a "+" after each number below, so round down.
+  communityMembers: 4700,
 
   podcastName: "Built On Signal",
-  podcastEpisodes: TODO, // number
+  podcastEpisodes: 20,
+  podcastGuests: 30,
   podcastLinks: {
-    spotify: TODO, // full https:// link
-    apple: TODO, // full https:// link
+    spotify: "https://open.spotify.com/show/0344M0h3QjTuHPQtqKzGcI?si=G-hsvPISQ7W-Nu797UGIvA", // full https:// link
+    apple: "https://podcasts.apple.com/us/podcast/built-on-signal/id6800382819", // full https:// link
     youtube: "https://www.youtube.com/channel/UC1q-aXjgRsFVdUiMk4USb9w",
   },
   /** Used by lib/youtube.ts to list the latest episodes. */
   youtubeChannelId: "UC1q-aXjgRsFVdUiMk4USb9w",
 
-  installsCount: TODO, // number
-  productName: TODO,
+  peopleHelped: 10,
+  productName: "SurfHold",
 
   linkedin:
     "https://www.linkedin.com/in/michaelangelo-agbodike-a91466263",
@@ -69,25 +72,55 @@ export const siteConfig: SiteConfig = {
    */
   portraitCrop: { x: 0.16, y: 0.02, width: 0.66 },
   /** Add the file to public/images, then set "/images/podcast-cover.jpg". */
-  podcastCover: TODO,
+  podcastCover: "/images/podcast-cover.png",
 
   /**
    * Shows small "draft" tags next to copy you have not signed off yet.
    * Set to false once you are happy with the wording. TODO tags stay.
    */
-  showDraftTags: true,
+  showDraftTags: false,
 };
 
 /** Names in the scrolling strip on the home page. */
 export const guests: Maybe<string>[] = [
-  TODO,
-  TODO,
-  TODO,
-  TODO,
-  TODO,
-  TODO,
-  TODO,
-  TODO,
+  "Stella",
+  "Belita Ribeiro",
+  "Paulo Alarcon",
+  "Jaiden Herrera",
+  "Joshua Mermelstein",
+  "Matt Karakilic",
+  "Heavenly Doms",
+  "Riddhima Goel",
+  "Virginia Buika",
+  "Dave Cook",
+  "Kim Wong",
+  "Chaz Horn",
+  "Monika Wiosna",
+  "Dominic Fonseca",
+  "Tony Fonseca",
+  "Peter Ikolo",
+  "Peggy Woods",
+  "Sebastian Montes",
+  "Una Musiwacho",
+  "Jovi Stevenson",
+  "Seyi Soetan",
+  "Chivunda Moses",
+  "Dominique Lafrance",
+  "Tamar Lovindeer-Robinson",
+  "Aurele Denis",
+  "Yufeng Yuan",
+  "Oluyemisi Adebiyi",
+  "Kenny Duran",
+  "Kurtis Mercer",
+  "Stephen Kelly",
+  "Justin Knowles",
+  "Jose Gonzalez",
+  "Nicolas Larrosa Gomez",
+  "Jay Fernando",
+  "Mike Cofone",
+  "Richard Taty",
+  "Tobi Ogunbekun",
+  "Rebekah Taylor",
 ];
 
 export const ENQUIRY_TYPES = [

@@ -6,13 +6,20 @@ import { isTodo, siteConfig, type Maybe } from "@/lib/site-config";
 
 const DURATION_MS = 1600;
 
+const { podcastGuests } = siteConfig;
+
 const STATS: { value: Maybe<number>; label: string }[] = [
   {
     value: siteConfig.communityMembers,
     label: "Entrepreneurs in the community I manage.",
   },
-  { value: siteConfig.podcastEpisodes, label: "Podcast episodes and guests." },
-  { value: siteConfig.installsCount, label: "Installs." },
+  {
+    value: siteConfig.podcastEpisodes,
+    label: isTodo(podcastGuests)
+      ? "Podcast episodes released."
+      : `Podcast episodes released, and ${podcastGuests}+ guests interviewed.`,
+  },
+  { value: siteConfig.peopleHelped, label: "People helped." },
 ];
 
 export function Stats() {
