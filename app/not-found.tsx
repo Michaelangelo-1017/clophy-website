@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { NotFoundContent } from "@/components/not-found/NotFoundContent";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description:
-    "This page doesn't exist. Head home or apply for a Free Pipeline Assessment with Clophy.",
-  robots: {
-    index: false,
-    follow: true,
-  },
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
-  return <NotFoundContent />;
+  return (
+    <section className="cell page-head">
+      <h1>
+        Lost <span className="hl">focus?</span>
+      </h1>
+      <p>This page doesn&apos;t exist, or it moved.</p>
+      <div className="btns">
+        <Link className="pill" href="/">
+          Back to the start
+        </Link>
+      </div>
+    </section>
+  );
 }

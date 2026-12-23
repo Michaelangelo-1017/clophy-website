@@ -1,43 +1,28 @@
-import type { Metadata } from "next";
-import { ContactHero } from "@/components/contact/ContactHero";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { ContactDetailsPanel } from "@/components/contact/ContactDetails";
-import { FinalCTA } from "@/components/home/FinalCTA";
-import { Container } from "@/components/shared/Container";
+import { pageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
-  description:
-    "Get in touch with Clophy — phone, email, WhatsApp, contact form, or apply for a Free Pipeline Assessment.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact | Clophy",
-    description:
-      "Reach Clophy by phone, email, WhatsApp, or apply for a Free Pipeline Assessment.",
-    url: "/contact",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact | Clophy",
-    description:
-      "Reach Clophy by phone, email, WhatsApp, or apply for a Free Pipeline Assessment.",
-  },
-};
+  description: `Get in touch with ${siteConfig.siteName} about speaking, podcast guest spots or collaborations.`,
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
-      <ContactHero />
-      <section className="bg-cream py-20 sm:py-24 lg:py-28">
-        <Container size="wide">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:items-start lg:gap-16 xl:gap-20">
-            <ContactForm />
-            <ContactDetailsPanel />
-          </div>
-        </Container>
+      <header className="cell page-head">
+        <h1>
+          Speaking or <span className="hl">collaborating?</span>
+        </h1>
+        <p>
+          Want me to speak, come on the podcast, or make something together?
+          Tell me about it below.
+        </p>
+      </header>
+      <section className="cell">
+        <ContactForm />
       </section>
-      <FinalCTA />
     </>
   );
 }
