@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Leaderboard, type Player } from "@/components/home/Leaderboard";
+import { Swash } from "@/components/shared/Swash";
 import { APP_LOGOS } from "@/lib/app-logos";
 import { disintegrate, type Tile } from "@/lib/disintegrate";
 import { headline } from "@/lib/fonts";
@@ -105,13 +106,22 @@ export function MemoryGame() {
 
   return (
     <>
-      <div className="game-top">
-        <p>
-          Here&apos;s a mini game to test your focus. Tap two squares to find
-          the matching app.
-        </p>
-        <div className="game-info" aria-live="polite">
-          Moves: {moves} · Pairs found: {matched.length} / {PAIRS}
+      <div className="bring-top">
+        <h2 className={headline.className}>
+          Why this is <Swash>important.</Swash>
+        </h2>
+        <div>
+          <p>
+            My dream is to get you to your dream, and to get to your dream you
+            have to stay focused on the signal.
+          </p>
+          <div className="game-note">
+            Here&apos;s a mini game to test your focus. Tap two squares to find
+            the matching app.
+          </div>
+          <div className="game-info" aria-live="polite">
+            Moves: {moves} · Pairs found: {matched.length} / {PAIRS}
+          </div>
         </div>
       </div>
       <div className="game">

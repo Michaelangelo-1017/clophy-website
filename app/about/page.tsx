@@ -66,15 +66,18 @@ export default function AboutPage() {
             )}
           </p>
           {isTodo(communityLink) ? null : (
-            <a
-              className="pill"
-              href={communityLink}
-              target="_blank"
-              rel="noopener"
-            >
-              Join the community
-              <span className="sr">(opens in a new tab)</span>
-            </a>
+            <>
+              <a
+                className="pill"
+                href={communityLink}
+                target="_blank"
+                rel="noopener sponsored"
+              >
+                Join the community
+                <span className="sr">(opens in a new tab)</span>
+              </a>
+              <small className="aff">Affiliate link</small>
+            </>
           )}
         </div>
         <div>

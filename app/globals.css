@@ -396,52 +396,41 @@ nav .r {
   color: var(--text);
 }
 /* bring + game */
-.why {
+.bring-top {
   display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 48px;
+  grid-template-columns: 1fr 340px;
+  gap: 40px;
   align-items: end;
-  padding-bottom: 68px;
-  background: var(--gold);
+  margin-bottom: 52px;
 }
-.why h2 {
-  font-size: clamp(54px, 9.4vw, 122px);
+/* Big enough to fill the space beside the text. */
+.bring-top h2 {
+  font-size: clamp(54px, 9.8vw, 126px);
   line-height: 0.98;
 }
-.why .swash {
-  color: inherit;
+.bring-top p {
+  color: #4a4a52;
+  font-size: 16px;
 }
-.why .swash svg {
-  fill: var(--text);
-}
-.why p {
-  font-size: 19px;
-  line-height: 1.45;
-}
-/* Draws the line as the block scrolls into view, where browsers can. */
+/* Draws the line as the heading scrolls into view, where browsers can. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .why .swash svg {
+    .bring-top .swash svg {
       animation: underline linear both;
       animation-timeline: view();
       animation-range: entry 100% cover 50%;
     }
   }
 }
-.play {
-  background: #fcf8ee;
-}
-.game-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 30px;
-  margin-bottom: 24px;
+.game-note {
+  color: var(--goldtxt);
+  font-size: 15px;
+  margin-top: 14px;
 }
 .game-info {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
+  margin-top: 8px;
 }
 .game-grid {
   display: grid;
@@ -740,6 +729,12 @@ nav .r {
   border: 1.5px solid #6b6b72;
   border-radius: 3px;
   flex: none;
+}
+.aff {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
 }
 /* cta */
 .ctawrap {
@@ -1697,12 +1692,11 @@ a.case:hover .go {
   }
 }
 @media (max-width: 860px) {
-  .why {
+  .bring-top {
     grid-template-columns: 1fr;
-    gap: 40px;
-    padding-bottom: 44px;
+    margin-bottom: 30px;
   }
-  .why p {
+  .bring-top p {
     max-width: 480px;
   }
 }

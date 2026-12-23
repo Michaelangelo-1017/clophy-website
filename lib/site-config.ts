@@ -38,6 +38,7 @@ type SiteConfig = {
   productImage: Maybe<string>;
   communityLink: Maybe<string>;
   productLink: Maybe<string>;
+  productLive: boolean;
   showDraftTags: boolean;
 };
 
@@ -84,6 +85,8 @@ export const siteConfig: SiteConfig = {
   communityLink:
     "https://www.skool.com/schoolofmentors/about?ref=f44140d54b0542eabd12ae58c573bb48",
   productLink: "https://project-dc-landing-page.vercel.app/",
+  /** While false, the product card says "Coming soon" and is not a link. */
+  productLive: false,
 
   /**
    * Shows small "draft" tags next to copy you have not signed off yet.
